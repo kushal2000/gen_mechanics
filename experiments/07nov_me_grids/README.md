@@ -40,3 +40,15 @@ GPU-hours for the scores.
 
 A fixed training sample (4,096 per iteration, an equal share per cell) for every grid; outcome = the policy on
 held-out hands and held-out tasks, zero-shot and adapted, not the best hand under its own policy. Costed before launch.
+
+## Campaign (7 Nov, the user's call: skip the step-1 gate)
+
+Trade-offs between tasks may appear only once hands differentiate, so step 1 at gen 0 could understate them. Instead,
+four co-evolution arms (`arm.sh` -> `coevolve_mo.py`) fork the same trained gen 0 (the 4-task run above) and run as
+many 1B-step iterations as a 1-day job allows (about 4 on an A100, 4.8 h per iteration): `mtme`, `mome`, `lexicase`,
+and `mean` (v3's rule on the task mean, the control). K = 5 rounds of value-net search per iteration, archive 16 per
+cell (lexicase: the same total, no cells), 4,096 trained per iteration. One seed per arm, so differences are
+descriptive. `eval_arms.sh` scores each iteration's policy on 375 held-out v3 hands (`debug_outputs/me_grids/heldout`,
+one per cell, none in the seeds), each task alone; `plot_arms.py` draws the trained-sample mean and top-10 per task and
+the held-out score per task, per iteration. `conflict.py` reruns on each arm's last iteration for the trade-off
+question.
