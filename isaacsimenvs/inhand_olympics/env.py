@@ -707,7 +707,7 @@ class InHandOlympicsEnv(DirectRLEnv):
         done = ids[d["len"][ids] > 0]
         if len(done):
             row = {"end_step": torch.full((len(done),), d["steps"], dtype=torch.int32, device=self.device),
-                   "env": done.int(), "hand": d["hand"][done].int(),
+                   "env": done.int(), "hand": d["hand"][done].int(), "task": self.task_id[done].int(),
                    "goals": self.successes[done].float(), "length": d["len"][done].clone(),
                    "return": d["ret"][done].clone()}
             for k, v in d["terms"].items():

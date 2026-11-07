@@ -18,7 +18,7 @@
 #   (TASKS goes through the environment: sbatch --export splits on commas)
 #   local smoke: NUM_ENVS=3072 MINIBATCH=12288 EPOCHS=20 WANDB=0 VIEWER_INTERVAL=40 VIEWER_LEN=30 bash <this file>
 set -euo pipefail
-cd /share/portal/kk837/gen_mechanics
+cd "${GM_ROOT:-/share/portal/kk837/gen_mechanics}"
 export OMNI_KIT_ACCEPT_EULA=YES
 NUM_ENVS="${NUM_ENVS:-24576}" MINIBATCH="${MINIBATCH:-114688}" EPOCHS="${EPOCHS:-5000}" SEED="${SEED:-100}"
 TASKS="${TASKS:-pen_spin}" GAMMA="${GAMMA:-0.99}"
@@ -56,8 +56,9 @@ CKPT=()
 RUN_NAME="0_${STUDY}_${SLURM_JOB_ID:-local}"     # rl_games reads the policy index off the front
 # wandb caps a run's name at 128 characters and the logger appends _YYYYMMDD_HHMMSS (16): longer, and the run
 # trains without wandb (13 Oct: init fails "128 limit exceeded for Name", then is skipped after three retries).
-if (( ${#RUN_NAME} + 16 > 128 )); then
-    echo "[olympics] run name is ${#RUN_NAME} characters; wandb allows 112 before its timestamp. Shorten RUN_TAG/HAND_TAG: $RUN_NAME"
+WB_NAME="${WANDB_NAME:-$RUN_NAME}"
+if [[ "${WANDB:-1}" == 1 ]] && (( ${#WB_NAME} + 16 > 128 )); then
+    echo "[olympics] wandb run name is ${#WB_NAME} characters; wandb allows 112 before its timestamp. Shorten RUN_TAG/HAND_TAG or set WANDB_NAME: $WB_NAME"
     exit 1
 fi
 # LOG_GROUP: the folder under debug_outputs/train_logs (another experiment's runs; pass sbatch --output to match)
