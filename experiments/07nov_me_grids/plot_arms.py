@@ -2,7 +2,7 @@
 
     .venv_isaacsim/bin/python experiments/07nov_me_grids/plot_arms.py [--out experiments/07nov_me_grids/plots/arms.png]
 
-Rows: (1) the trained sample's mean goals per episode per task (training logs, last 25% of each iteration: what the
+Rows: (0) the trained sample's mean episode return per task (the selection signal); (1) the trained sample's mean goals per episode per task (training logs, last 25% of each iteration: what the
 loop selects on); (2) the mean of its 10 best hands per task; (3) the iteration's policy on the 375 held-out hands
 (eval_arms.sh), each task alone. Gen 0 is shared by every arm. Prints the table behind the plot.
 """
@@ -15,7 +15,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-CAMP = Path("debug_outputs/me_grids/campaign")
+CAMP = Path("debug_outputs/me_grids/campaign2")
 EVAL = Path("debug_outputs/me_grids/eval")
 ARMS = [("mtme", "MT-ME (per-task elites)", "#2a78d6"), ("mome", "MOME (Pareto front)", "#eb6834"),
         ("lexicase", "Lexicase (no cells)", "#1baf7a"), ("mean", "ME on the task mean (control)", "#eda100")]
@@ -34,8 +34,9 @@ def main():
     ap.add_argument("--out", default="experiments/07nov_me_grids/plots/arms.png")
     a = ap.parse_args()
     tasks = json.loads((CAMP / "gen0/tasks.json").read_text())
-    rows = ["trained sample: mean goals/ep", "trained sample: top-10 hands", "held-out hands: mean goals/ep"]
-    fig, axes = plt.subplots(3, len(tasks), figsize=(4.0 * len(tasks), 9.2), sharex=True)
+    rows = ["trained sample: mean return", "trained sample: mean goals/ep", "trained sample: top-10 goals/ep",
+            "held-out hands: mean goals/ep"]
+    fig, axes = plt.subplots(4, len(tasks), figsize=(4.0 * len(tasks), 12.0), sharex=True)
     table = {}
     for rule, label, col in ARMS:
         S = CAMP / rule / "state.json"
@@ -43,19 +44,20 @@ def main():
             continue
         hist = json.loads(S.read_text())["history"]
         gens = [h["generation"] for h in hist]
+        ret = np.array([h["return_mean"] for h in hist])
         mean = np.array([h["labels_mean"] for h in hist])
         top = np.array([h["labels_top10"] for h in hist])
         for t, task in enumerate(tasks):
             ho = [(g, heldout("gen0" if g == 0 else rule, g, task)) for g in gens]
             ho = [(g, v) for g, v in ho if v is not None]
-            for r, (x, y) in enumerate([(gens, mean[:, t]), (gens, top[:, t]),
+            for r, (x, y) in enumerate([(gens, ret[:, t]), (gens, mean[:, t]), (gens, top[:, t]),
                                         ([g for g, _ in ho], [v for _, v in ho])]):
                 ax = axes[r, t]
                 if len(x):
                     ax.plot(x, y, color=col, lw=2, marker="o", ms=5, mec="white", mew=1.2, label=label)
             table[(rule, task)] = (mean[-1, t] if len(mean) else None, top[-1, t] if len(top) else None,
                                    ho[-1] if ho else None, gens[-1] if gens else None)
-    for r in range(3):
+    for r in range(4):
         for t, task in enumerate(tasks):
             ax = axes[r, t]
             ax.grid(color=GRID, lw=0.8)
@@ -69,7 +71,7 @@ def main():
                 ax.set_title(task, color=INK, fontsize=12, loc="left", fontweight="bold")
             if t == 0:
                 ax.set_ylabel(rows[r], color=MUTED, fontsize=10)
-            if r == 2:
+            if r == 3:
                 ax.set_xlabel("iteration (1B steps each)", color=MUTED, fontsize=10)
     h, l = axes[0, 0].get_legend_handles_labels()
     fig.legend(h, l, loc="upper center", ncol=4, frameon=False, fontsize=10, bbox_to_anchor=(0.5, 1.0))

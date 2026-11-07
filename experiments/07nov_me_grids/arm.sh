@@ -13,7 +13,7 @@ mkdir -p "$OMNI_KIT_CACHE_PATH"
 trap 'rm -rf "$HOME"' EXIT
 P=.venv_isaacsim/bin/python
 C=experiments/07nov_me_grids/coevolve_mo.py
-CAMP=debug_outputs/me_grids/campaign
+CAMP=debug_outputs/me_grids/campaign2
 CONF=debug_outputs/me_grids/conflict
 RUN=$CAMP/$RULE
 MAX_GEN="${MAX_GEN:-12}"
@@ -40,7 +40,7 @@ while :; do
     GD=$RUN/$(printf gen_%04d "$G")
     if [[ "$TRAINED" == 0 ]]; then
         echo "[arm] $RULE gen $G training on $(hostname) from $CKPT, $(date)"
-        LOG_GROUP="me_grids/campaign/$RULE/$(basename "$GD")"
+        LOG_GROUP="me_grids/campaign2/$RULE/$(basename "$GD")"
         rm -rf "debug_outputs/train_logs/$LOG_GROUP"
         env TASKS="$TASKS" PEN_SHAPE=box ARCH=transformer NUM_ENVS=24576 SEED=$((100 + G)) GAMMA=0.99 FINGER_RESET=1.0 \
             KEYPOINT=best_so_far HAND="multi:template:$GD/manifest.json" HAND_TAG=v3 RUN_TAG="${RULE}_g$G" \

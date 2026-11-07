@@ -5,6 +5,8 @@ a design value net with one output per task, and the selection rule as the varia
     python experiments/07nov_me_grids/coevolve_mo.py trained --run <dir> --train-run <dir> --checkpoint <pth>
     python experiments/07nov_me_grids/coevolve_mo.py next --run <dir>
 
+Selection signal: each hand's mean episode RETURN per task (cfg label, default "return"): at 1B steps three of the four
+tasks have no goals at all (7 Nov), while return is reliable on all four (split-half 0.83-0.94); goals stay the outcome.
 Every run starts from the same trained gen 0 (conflict.sh: the v3 seed archive, 16 per cell, its stratified 4,096 trained
 on four tasks). Each iteration: per-task labels from the training logs (each hand's mean goals per task over the last
 25% of the iteration) -> the value net (tasks z-scored, missing hand-task labels masked) -> K rounds, each applying
@@ -82,7 +84,7 @@ def init_gen0(args) -> None:
 
 
 def labels_from_logs(train_run: Path, manifest: dict, T: int) -> dict:
-    """id -> [[mean goals per task (NaN where none)], [episodes per task]]."""
+    """id -> [[mean goals per task], [episodes per task], [mean episode return per task]] (None where no episode)."""
     d = next(Path(train_run).rglob("design_stats"))
     dumps = sorted(d.glob("step_*.npz"))
     if not dumps:
@@ -91,13 +93,19 @@ def labels_from_logs(train_run: Path, manifest: dict, T: int) -> dict:
     hands = json.loads((d / "hands.json").read_text())
     hand = np.concatenate([np.load(f)["hand"] for f in use]).astype(int)
     task = np.concatenate([np.load(f)["task"] for f in use]).astype(int)
-    goals = np.concatenate([np.load(f)["goals"] for f in use]).astype(float)
-    s = np.zeros((len(hands), T)); n = np.zeros((len(hands), T))
-    np.add.at(s, (hand, task), goals)
+    n = np.zeros((len(hands), T))
     np.add.at(n, (hand, task), 1)
-    m = np.where(n > 0, s / np.maximum(n, 1), np.nan)
+    means = []
+    for col in ("goals", "return"):
+        y = np.concatenate([np.load(f)[col] for f in use]).astype(float)
+        s = np.zeros((len(hands), T))
+        np.add.at(s, (hand, task), y)
+        means.append(np.where(n > 0, s / np.maximum(n, 1), np.nan))
     id_of = {h["spec"]: h["id"] for h in manifest["hands"]}
-    return {id_of[sp]: [[None if np.isnan(v) else float(v) for v in m[k]], n[k].astype(int).tolist()]
+
+    def row(m, k):
+        return [None if np.isnan(v) else float(v) for v in m[k]]
+    return {id_of[sp]: [row(means[0], k), n[k].astype(int).tolist(), row(means[1], k)]
             for k, sp in enumerate(hands) if sp in id_of and n[k].sum() > 0}
 
 
@@ -261,7 +269,8 @@ def next_gen(args) -> None:
     lab = labels_from_logs(Path(S["train_run"]), man, T)
     (gd / "labels.json").write_text(json.dumps(lab))
     L = np.array([[np.nan if v is None else v for v in lab[i][0]] for i in lab])
-    hist = {"generation": g, "labels_mean": np.nanmean(L, 0).tolist(), "labels_top10": [
+    R = np.array([[np.nan if v is None else v for v in lab[i][2]] for i in lab])
+    hist = {"generation": g, "return_mean": np.nanmean(R, 0).tolist(), "labels_mean": np.nanmean(L, 0).tolist(), "labels_top10": [
         float(np.sort(L[~np.isnan(L[:, t]), t])[-10:].mean()) for t in range(T)], "tasks": tasks}
     nd.mkdir(parents=True, exist_ok=True)
     hist.update(search(run, cfg, reg, man, archive, lab, g, nd, T))
@@ -281,8 +290,12 @@ def search(run, cfg, reg, man, archive, lab, g, nd, T) -> dict:
     sd = gd / "search"
     sd.mkdir(exist_ok=True)
     ids = [h["id"] for h in man["hands"] if h["id"] in lab]
-    Y = np.array([[np.nan if v is None else v for v in lab[i][0]] for i in ids], dtype=float)
-    mu, sdv = np.nanmean(Y, 0), np.nanstd(Y, 0) + 1e-6
+    col = 2 if cfg.get("label", "return") == "return" else 0
+    Y = np.array([[np.nan if v is None else v for v in lab[i][col]] for i in ids], dtype=float)
+    mu, sdv = np.nanmean(Y, 0), np.nanstd(Y, 0)
+    dead = sdv < 1e-6                                    # a task with no spread in its labels carries no signal:
+    sdv = np.where(dead, 1.0, sdv)                       # z = 0 for every hand, so it cannot steer any rule
+    Y = np.where(dead, mu, Y)
     t = time.time()
     net = fit_multi([reg[i]["design"] for i in ids], (Y - mu) / sdv, seed=cfg["seed"] + g)
     torch.save(net.net.state_dict(), gd / "value_net.pt")

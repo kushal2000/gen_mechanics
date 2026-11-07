@@ -89,8 +89,11 @@ def main():
         r = 2 * r / (1 + r) if r > 0 else 0.0
         rel.append(r)
         print(f"{tasks[t]:14s} {M[:, t].mean():7.3f} {(M[:, t] > 0).mean():5.2f} {r:6.2f}")
-    R = spearmanr(M).statistic if T > 2 else np.array([[1, spearmanr(M[:, 0], M[:, 1]).statistic], [0, 1]])
-    R = np.atleast_2d(R)
+    R = np.eye(T)
+    for i in range(T):
+        for j in range(i + 1, T):
+            r = spearmanr(M[:, i], M[:, j]).statistic if M[:, i].std() > 0 and M[:, j].std() > 0 else 0.0
+            R[i, j] = R[j, i] = 0.0 if np.isnan(r) else r
     D = R.copy()
     for i in range(T):
         for j in range(T):
