@@ -139,6 +139,29 @@ def fit_multi(designs, Y, seed: int, steps: int = 15000, lr: float = 3e-4, wd: f
     return predict
 
 
+def value_net_check(designs, Z, seed: int) -> dict:
+    """The value net refitted on 90% of the hands, scored on the other 10%: per task, Spearman of prediction vs label;
+    and 'profile', the same on each hand's task profile (its z per task minus its own mean over tasks) pooled, i.e.
+    whether the net sees which tasks a hand is relatively good at, not only how good it is overall. Never fatal."""
+    try:
+        from scipy.stats import spearmanr
+        rng = np.random.default_rng(seed)
+        test = rng.random(len(designs)) < 0.1
+        net = fit_multi([d for d, k in zip(designs, test) if not k], Z[~test], seed=seed + 1)
+        P, Y = net([d for d, k in zip(designs, test) if k]), Z[test]
+        per = []
+        for t in range(Z.shape[1]):
+            ok = ~np.isnan(Y[:, t])
+            per.append(round(float(spearmanr(P[ok, t], Y[ok, t]).statistic), 3))
+        full = ~np.isnan(Y).any(1)
+        dp = P[full] - P[full].mean(1, keepdims=True)
+        dy = Y[full] - Y[full].mean(1, keepdims=True)
+        prof = float(spearmanr(dp.ravel(), dy.ravel()).statistic)
+        return {"n_test": int(test.sum()), "spearman": per, "profile_spearman": round(prof, 3)}
+    except Exception as e:                                # noqa: BLE001
+        return {"error": repr(e)}
+
+
 def nondominated_sort(P: np.ndarray) -> list[np.ndarray]:
     """Fronts (index arrays) of P (n x T, larger is better)."""
     n = len(P)
@@ -264,6 +287,10 @@ def search(run, cfg, reg, man, archive, lab, g, nd, T) -> dict:
     net = fit_multi([reg[i]["design"] for i in ids], (Y - mu) / sdv, seed=cfg["seed"] + g)
     torch.save(net.net.state_dict(), gd / "value_net.pt")
     fit_s = time.time() - t
+    vf_check = value_net_check([reg[i]["design"] for i in ids], (Y - mu) / sdv, cfg["seed"] + g)
+    (gd / "value_net_check.json").write_text(json.dumps(vf_check))
+    print(f"[coevolve_mo] value net, 10% held out: per-task Spearman {vf_check.get('spearman')}, task profile "
+          f"{vf_check.get('profile_spearman')}", flush=True)
     members = [i for v in archive.values() for i in v]
     size = len(members)
     niche_of = {i: reg[i]["niche"] for i in members}
@@ -346,7 +373,7 @@ def search(run, cfg, reg, man, archive, lab, g, nd, T) -> dict:
         {"id": i, "spec": reg[i]["spec"], "niche": niche_of[i]} for i in sorted(train, key=lambda i: (niche_of[i], i))]}))
     (nd / "pred_z.json").write_text(json.dumps({i: [float(x) for x in Z[i]] for i in final}))
     cv.save(run, "designs.json", reg)
-    return {"rounds": rounds, "fit_s": fit_s, "build_s": time.time() - t2, "new_designs": len(new),
+    return {"rounds": rounds, "fit_s": fit_s, "value_net_check": vf_check, "build_s": time.time() - t2, "new_designs": len(new),
             "archive": len(final), "cells": len(by_cell), "train": len(train),
             "train_cells": len({niche_of[i] for i in train})}
 
