@@ -50,8 +50,10 @@ def main():
     a = ap.parse_args()
     tasks = json.loads((GEN0 / "tasks.json").read_text())
     T = len(tasks)
-    g0 = next(Path((GEN0 / "train_run.txt").read_text().strip()).rglob("design_stats"))
-    series = {"gen0": curve(g0, T, 0.0)}
+    g0 = next(Path("debug_outputs/train_logs/me_grids", GEN0.name).rglob("design_stats"), None)  # live, before train_run.txt
+    series = {"gen0": curve(g0, T, 0.0) if g0 else []}
+    old = next(Path("debug_outputs/train_logs/me_grids/conflict").rglob("design_stats"), None)
+    ref = curve(old, T, 0.0) if old else []             # gen 0 before per-task reward normalization
     for rule, *_ in ARMS:
         pts = []
         for gd in sorted((LOGS / rule).glob("gen_*")):
@@ -64,6 +66,9 @@ def main():
     for r, (name, k) in enumerate([("goals / episode", 1), ("episode return", 2)]):
         for t, task in enumerate(tasks):
             ax = axes[r, t]
+            if ref:
+                ax.plot([p[0] for p in ref], [p[k][t] for p in ref], color=GRAY, lw=1.5, ls="--",
+                        label="gen 0, no reward normalization")
             if series["gen0"]:
                 ax.plot([p[0] for p in series["gen0"]], [p[k][t] for p in series["gen0"]], color=GRAY, lw=2,
                         label="gen 0 (shared)")
@@ -88,7 +93,7 @@ def main():
             if r == 1:
                 ax.set_xlabel("environment steps (B)", color=MUTED, fontsize=10)
     h, l = axes[0, 0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", ncol=5, frameon=False, fontsize=10, bbox_to_anchor=(0.5, 1.0))
+    fig.legend(h, l, loc="upper center", ncol=6, frameon=False, fontsize=10, bbox_to_anchor=(0.5, 1.0))
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(a.out, dpi=130, facecolor="#fcfcfb")

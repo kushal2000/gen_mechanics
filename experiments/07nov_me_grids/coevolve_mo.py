@@ -373,7 +373,10 @@ def search(run, cfg, reg, man, archive, lab, g, nd, T) -> dict:
         train = order[:cfg["train"]]
     else:
         meanp = {i: float(Z[i].mean()) for i in final}
-        train = cv.stratified(by_cell, meanp, cfg["train"], rng)
+        quota = Counter(niche_of[i] for i in cv.stratified(by_cell, meanp, cfg["train"], rng))   # equal share per cell
+        # each cell's training slots filled by the arm's own rule (8 Nov: before, every rule took its cells' top by the
+        # mean here, so MT-ME's per-task elites and MOME's front could be left untrained); the mean rule is unchanged
+        train = [i for c, q in quota.items() for i in keep_cell(by_cell[c], Z, rule, q)]
     new = [i for i in set(final) if i not in reg]
     for i in new:
         reg[i] = kids_all[i]
