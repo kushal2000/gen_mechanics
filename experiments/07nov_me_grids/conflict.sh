@@ -21,7 +21,7 @@ fi
 if [[ "${SMOKE:-0}" == 1 ]]; then
     RUN=debug_outputs/me_grids/conflict_smoke; NUM_ENVS=768; EPOCHS=40; MINI=3072; SMOKE_ENV="env.log.design_interval_steps=160"
 else
-    RUN=debug_outputs/me_grids/conflict; NUM_ENVS=24576; EPOCHS="${EPOCHS:-2604}"; MINI=16384; SMOKE_ENV=""
+    RUN=debug_outputs/me_grids/conflict_ptn; NUM_ENVS=24576; EPOCHS="${EPOCHS:-2604}"; MINI=16384; SMOKE_ENV=""
 fi
 mkdir -p "$RUN"
 $P - "$SEEDS/train_manifest.json" "$RUN/manifest.json" "${SMOKE:-0}" <<'MK'
@@ -40,7 +40,7 @@ names = '$TASKS'.split(',')
 json.dump([n for n in TASK_NAMES if n in names], open('$RUN/tasks.json', 'w'))"   # the env's task_id order
 OBS="[joint_pos,joint_vel,prev_joint_pos,prev_joint_vel,prev_action_targets,joint_origin,joint_axis,joint_link_vec,joint_lower,joint_upper,joint_enabled,keypoints_rel_ee,keypoints_rel_goal,object_vel,palm_extents,task_onehot]"
 STATE="[joint_pos,joint_vel,prev_joint_pos,prev_joint_vel,prev_action_targets,joint_origin,joint_axis,joint_link_vec,joint_lower,joint_upper,joint_enabled,keypoints_rel_ee,keypoints_rel_goal,object_vel,palm_extents,task_onehot,object_keypoints_rel_joint,palm_keypoints,ee_pos,ee_rot,ee_vel,object_rot,fingertip_pos_rel_palm,closest_keypoint_max_dist,closest_fingertip_dist,progress,successes,reward]"
-ENV="env.goal.first_goal_tolerance=0.03 env.pen_repose.random_first_goal=True env.pen_repose.goal_sampling=uniform env.action.wrist_max_speed_ang=0.0 env.action.finger_target=home env.action.use_action_delay=False env.reset.table_safe=True env.obs.obs_list=$OBS env.obs.state_list=$STATE env.log.group_stats=True env.log.design_stats=True $SMOKE_ENV"
+ENV="env.goal.first_goal_tolerance=0.03 env.pen_repose.random_first_goal=True env.pen_repose.goal_sampling=uniform env.action.wrist_max_speed_ang=0.0 env.action.finger_target=home env.action.use_action_delay=False env.reset.table_safe=True env.obs.obs_list=$OBS env.obs.state_list=$STATE env.log.group_stats=True env.log.design_stats=True env.reward.per_task_norm=True $SMOKE_ENV"
 NET="agent.params.network.token_mode=finger agent.params.network.d_model=128 agent.params.network.n_layers=2 agent.params.network.n_heads=4 agent.params.network.ff_mult=4 agent.params.network.decoder_units=[256] agent.params.network.arm_head_units=[1024,512] agent.params.network.value_head_units=[512,256] agent.params.network.compile_net=true agent.params.network.affine_norm=false agent.params.network.packed_tokens=true agent.params.network.mask_ghost_actions=true agent.params.network.masked_arm_dims=[3,4,5]"
 LEARN="agent.params.config.rollout_autocast=true agent.params.config.minibatch_size=$MINI agent.params.config.mini_epochs=2 agent.params.config.expl_reward_coef_scale=0.001"
 LOG_GROUP="me_grids/$(basename "$RUN")"

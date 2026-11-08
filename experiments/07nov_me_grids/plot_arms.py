@@ -15,7 +15,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-CAMP = Path("debug_outputs/me_grids/campaign2")
+CAMP = Path("debug_outputs/me_grids/campaign_ptn")
 EVAL = Path("debug_outputs/me_grids/eval")
 ARMS = [("mtme", "MT-ME (per-task elites)", "#2a78d6"), ("mome", "MOME (Pareto front)", "#eb6834"),
         ("lexicase", "Lexicase (no cells)", "#1baf7a"), ("mean", "ME on the task mean (control)", "#eda100")]

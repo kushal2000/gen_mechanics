@@ -13,8 +13,8 @@ mkdir -p "$OMNI_KIT_CACHE_PATH"
 trap 'rm -rf "$HOME"' EXIT
 P=.venv_isaacsim/bin/python
 C=experiments/07nov_me_grids/coevolve_mo.py
-CAMP=debug_outputs/me_grids/campaign2
-CONF=debug_outputs/me_grids/conflict
+CAMP=debug_outputs/me_grids/campaign_ptn
+CONF=debug_outputs/me_grids/conflict_ptn
 RUN=$CAMP/$RULE
 MAX_GEN="${MAX_GEN:-12}"
 mkdir -p "$CAMP"
@@ -30,7 +30,7 @@ TASKS=$($P -c "import json; print(','.join(json.load(open('$RUN/tasks.json'))))"
 
 OBS="[joint_pos,joint_vel,prev_joint_pos,prev_joint_vel,prev_action_targets,joint_origin,joint_axis,joint_link_vec,joint_lower,joint_upper,joint_enabled,keypoints_rel_ee,keypoints_rel_goal,object_vel,palm_extents,task_onehot]"
 STATE="[joint_pos,joint_vel,prev_joint_pos,prev_joint_vel,prev_action_targets,joint_origin,joint_axis,joint_link_vec,joint_lower,joint_upper,joint_enabled,keypoints_rel_ee,keypoints_rel_goal,object_vel,palm_extents,task_onehot,object_keypoints_rel_joint,palm_keypoints,ee_pos,ee_rot,ee_vel,object_rot,fingertip_pos_rel_palm,closest_keypoint_max_dist,closest_fingertip_dist,progress,successes,reward]"
-ENV="env.goal.first_goal_tolerance=0.03 env.pen_repose.random_first_goal=True env.pen_repose.goal_sampling=uniform env.action.wrist_max_speed_ang=0.0 env.action.finger_target=home env.action.use_action_delay=False env.reset.table_safe=True env.obs.obs_list=$OBS env.obs.state_list=$STATE env.log.group_stats=True env.log.design_stats=True"
+ENV="env.goal.first_goal_tolerance=0.03 env.pen_repose.random_first_goal=True env.pen_repose.goal_sampling=uniform env.action.wrist_max_speed_ang=0.0 env.action.finger_target=home env.action.use_action_delay=False env.reset.table_safe=True env.obs.obs_list=$OBS env.obs.state_list=$STATE env.log.group_stats=True env.log.design_stats=True env.reward.per_task_norm=True"
 NET="agent.params.network.token_mode=finger agent.params.network.d_model=128 agent.params.network.n_layers=2 agent.params.network.n_heads=4 agent.params.network.ff_mult=4 agent.params.network.decoder_units=[256] agent.params.network.arm_head_units=[1024,512] agent.params.network.value_head_units=[512,256] agent.params.network.compile_net=true agent.params.network.affine_norm=false agent.params.network.packed_tokens=true agent.params.network.mask_ghost_actions=true agent.params.network.masked_arm_dims=[3,4,5]"
 LEARN="agent.params.config.rollout_autocast=true agent.params.config.minibatch_size=16384 agent.params.config.mini_epochs=2 agent.params.config.expl_reward_coef_scale=0.001"
 
@@ -40,7 +40,7 @@ while :; do
     GD=$RUN/$(printf gen_%04d "$G")
     if [[ "$TRAINED" == 0 ]]; then
         echo "[arm] $RULE gen $G training on $(hostname) from $CKPT, $(date)"
-        LOG_GROUP="me_grids/campaign2/$RULE/$(basename "$GD")"
+        LOG_GROUP="me_grids/campaign_ptn/$RULE/$(basename "$GD")"
         rm -rf "debug_outputs/train_logs/$LOG_GROUP"
         env TASKS="$TASKS" PEN_SHAPE=box ARCH=transformer NUM_ENVS=24576 SEED=$((100 + G)) GAMMA=0.99 FINGER_RESET=1.0 \
             KEYPOINT=best_so_far HAND="multi:template:$GD/manifest.json" HAND_TAG=v3 RUN_TAG="${RULE}_g$G" \

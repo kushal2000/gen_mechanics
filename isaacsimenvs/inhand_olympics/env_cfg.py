@@ -398,6 +398,11 @@ class RewardCfg:
     # L1 on joint velocities.
     wrist_action_penalty: float = 0.03
     hand_action_penalty: float = 0.0003
+    # Multi-task runs: divide each task's reward by that task's running std of the discounted return (env.py
+    # _per_task_scaled; the logs keep the raw reward). Off by default.
+    per_task_norm: bool = False
+    per_task_norm_gamma: float = 0.99
+    per_task_norm_rate: float = 0.001
 
 
 @configclass

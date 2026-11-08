@@ -12,7 +12,7 @@ mkdir -p "$OMNI_KIT_CACHE_PATH"
 trap 'rm -rf "$HOME"' EXIT
 P=.venv_isaacsim/bin/python
 read -r RULE G <<< "$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" "$LIST")"
-RUN=debug_outputs/me_grids/campaign2/$RULE
+RUN=debug_outputs/me_grids/campaign_ptn/$RULE
 GD=$RUN/$(printf gen_%04d "$G")
 TRAIN_RUN=$($P -c "import json; print(json.load(open('$RUN/state.json'))['train_runs']['$G'])")
 OUT=debug_outputs/me_grids/eval/${RULE}_g$G
