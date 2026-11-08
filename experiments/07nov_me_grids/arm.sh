@@ -8,7 +8,7 @@ export GM_ROOT=/data/pulkitag/users/ryanbb/worktrees/gen_mechanics/me_grids
 cd "$GM_ROOT"
 export PYTHONPATH="$GM_ROOT:$GM_ROOT/third_party/rl_games"
 export OMNI_KIT_ACCEPT_EULA=YES HOME="/tmp/ryanbb_home_${SLURM_JOB_ID:-local}"
-export OMNI_KIT_CACHE_PATH="$HOME/ov_cache"
+export OMNI_KIT_CACHE_PATH="$HOME/ov_cache" WARP_CACHE_PATH="$HOME/warp_cache" XDG_CACHE_HOME="$HOME/.cache"   # some nodes default to an unwritable /data/pulkitag/misc
 mkdir -p "$OMNI_KIT_CACHE_PATH"
 trap 'rm -rf "$HOME"' EXIT
 P=.venv_isaacsim/bin/python
