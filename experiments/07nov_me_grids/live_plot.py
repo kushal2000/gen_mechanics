@@ -25,8 +25,8 @@ STEPS_PER_ITER = 2604 * 16 * 24576
 ENVS = 24576
 
 
-def curve(design_stats: Path, T: int, offset: float):
-    """[(steps B, goals[T], return[T])] per dump."""
+def curve(design_stats: Path, T: int, offset: float, remap=None):
+    """[(steps B, goals[T], return[T])] per dump. remap: the run's task index -> this plot's column (a one-task run)."""
     out = []
     for f in sorted(design_stats.glob("step_*.npz")):
         try:
@@ -36,6 +36,8 @@ def curve(design_stats: Path, T: int, offset: float):
             continue
         if len(task) == 0:
             continue
+        if remap is not None:
+            task = np.asarray([remap[k] for k in task])
         n = np.bincount(task, minlength=T)
         g = np.bincount(task, goals, minlength=T) / np.maximum(n, 1)
         r = np.bincount(task, ret, minlength=T) / np.maximum(n, 1)
@@ -62,6 +64,12 @@ def main():
             if ds is not None:
                 pts += curve(ds, T, g * STEPS_PER_ITER)
         series[rule] = pts
+    kv = []                                            # Kushal's v3, unchanged: pen_repose only
+    for gd in sorted(Path("debug_outputs/train_logs/me_grids/kushal_v3/k5").glob("gen_*")):
+        ds = next(gd.rglob("design_stats"), None)
+        if ds is not None:
+            kv += curve(ds, T, int(gd.name.split("_")[1]) * STEPS_PER_ITER, remap={0: tasks.index("pen_repose")})
+    series["kushal_v3"] = kv
     fig, axes = plt.subplots(2, T, figsize=(4.0 * T, 6.6), sharex=True)
     for r, (name, k) in enumerate([("goals / episode", 1), ("episode return", 2)]):
         for t, task in enumerate(tasks):
@@ -72,6 +80,9 @@ def main():
             if series["gen0"]:
                 ax.plot([p[0] for p in series["gen0"]], [p[k][t] for p in series["gen0"]], color=GRAY, lw=2,
                         label="gen 0 (shared)")
+            if kv and task == "pen_repose":
+                ax.plot([p[0] for p in kv], [p[k][t] for p in kv], color="#6250d6", lw=2,
+                        label="Kushal v3 (repose only, mean rule)")
             for rule, label, col in ARMS:
                 pts = series[rule]
                 if pts:
@@ -93,7 +104,7 @@ def main():
             if r == 1:
                 ax.set_xlabel("environment steps (B)", color=MUTED, fontsize=10)
     h, l = axes[0, 0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", ncol=6, frameon=False, fontsize=10, bbox_to_anchor=(0.5, 1.0))
+    fig.legend(h, l, loc="upper center", ncol=4, frameon=False, fontsize=10, bbox_to_anchor=(0.5, 1.0))
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(a.out, dpi=130, facecolor="#fcfcfb")
