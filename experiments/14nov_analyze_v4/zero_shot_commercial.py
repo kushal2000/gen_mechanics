@@ -50,6 +50,13 @@ def _resolve_run(policy: str) -> dict:
             "train_run": str(REPO / st["train_runs"][str(int(g))])}
 
 
+def hydra_cfg(train_run) -> Path:
+    """The training run's .hydra/config.yaml -- or rank 0's for a multi-GPU run (28 Nov 2026: v12 trains with torchrun,
+    each rank in <train run>/rank_<r>/)."""
+    d = Path(train_run)
+    return d / ".hydra/config.yaml" if (d / ".hydra/config.yaml").exists() else d / "rank_0/.hydra/config.yaml"
+
+
 def hand_ref(h: str) -> str:
     return h if (h.endswith(".spec.json") or "_handonly" in h) else f"{h}_left_uniform_handonly"
 
@@ -87,7 +94,7 @@ def _evaluate(args) -> dict:
     from isaacsimenvs.inhand_olympics.env_cfg import InHandOlympicsEnvCfg
 
     pols = [resolve(p) for p in args.policies]
-    full = OmegaConf.to_container(OmegaConf.load(Path(pols[0]["train_run"]) / ".hydra/config.yaml"), resolve=True)
+    full = OmegaConf.to_container(OmegaConf.load(hydra_cfg(pols[0]["train_run"])), resolve=True)
     env_d = full["env"]
     for k in ("observation_space", "state_space", "action_space"):
         env_d.pop(k, None)
@@ -108,7 +115,7 @@ def _evaluate(args) -> dict:
     n, n_act = env.num_envs, env.action_space.shape[-1]
     res = {"hand": args.hand, "ref": ref, "envs": n, "hand_joints": int(env.joint_enabled[0].sum()), "policies": {}}
     for p in pols:
-        acfg = OmegaConf.to_container(OmegaConf.load(Path(p["train_run"]) / ".hydra/config.yaml"),
+        acfg = OmegaConf.to_container(OmegaConf.load(hydra_cfg(p["train_run"])),
                                       resolve=True)["agent"]
         acfg["params"]["config"]["multi_gpu"] = False
         acfg["params"]["network"]["robot_spec"] = ref

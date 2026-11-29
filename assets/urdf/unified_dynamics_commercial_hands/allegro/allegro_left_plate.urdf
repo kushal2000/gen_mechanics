@@ -1,16 +1,18 @@
 <robot name="allegro_left"><link name="base_link">
     <inertial>
       <mass value="0.4154" />
-      <origin rpy="0 0 0" xyz="0 0 0" />
+      <origin rpy="0 0 0" xyz="0.00915 0 0.04792" />
       <inertia ixx="1e-4" ixy="0" ixz="0" iyy="1e-4" iyz="0" izz="1e-4" />
     </inertial>
     <visual>
       <geometry>
         <mesh filename="../../unified_commercial_hands/allegro/vendor_left/meshes/base_link_left.obj" />
       </geometry>
-      <origin rpy="-1.570795 0 0" xyz="0 0 0 " />
+      <origin rpy="-1.570795 0 0" xyz="0.00915 0 0.04792" />
     </visual>
-    <collision><origin xyz="-0.009150 0.000000 -0.047920" rpy="0.000000 0.000000 0.000000" /><geometry><box size="0.020 0.1120 0.0946" /></geometry></collision></link> 
+  
+    <collision><origin xyz="-1.73472348e-18 0 6.9388939e-18" rpy="0.000000 0.000000 0.000000" /><geometry><box size="0.020 0.1120 0.0946" /></geometry></collision>
+  </link> 
   <link name="palm"><inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.001" /><inertia ixx="1e-08" ixy="0" ixz="0" iyy="1e-08" iyz="0" izz="1e-08" /></inertial></link>
   <link name="wrist"><inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.001" /><inertia ixx="1e-08" ixy="0" ixz="0" iyy="1e-08" iyz="0" izz="1e-08" /></inertial></link>
   <link name="link_0_0">
@@ -281,7 +283,7 @@
   <joint name="palm_joint" type="fixed">
     <parent link="base_link" />
     <child link="palm" />
-    <origin rpy="0.00000 -0.00000 0.00000" xyz="0 0 -0.065" />
+    <origin rpy="0.00000 -0.00000 0.00000" xyz="0.00915 0 -0.01708" />
   </joint> 
   <joint name="wrist_joint" type="fixed">
     <origin rpy="0 0 0" xyz="0 0 -0.03" />
@@ -293,7 +295,7 @@
     <limit effort="0.5" lower="-0.47" upper="0.47" velocity="5.0" />
     <parent link="base_link" />
     <child link="link_0_0" />
-    <origin rpy="-0.08726646255 0 0" xyz="0 0.0435 -0.001542" />
+    <origin rpy="-0.08726646255 0 0" xyz="0.00915 0.0435 0.046378" />
   <dynamics damping="0.0775033" friction="0" /></joint>
   <joint name="joint_1_0" type="revolute">
     <limit effort="0.5" lower="-0.196" upper="1.61" velocity="5.0" />
@@ -326,7 +328,7 @@
     <limit effort="0.5" lower="-0.47" upper="0.47" velocity="5.0" />
     <parent link="base_link" />
     <child link="link_4_0" />
-    <origin rpy="0.0 0 0" xyz="0 0 0.0007" />
+    <origin rpy="0.0 0 0" xyz="0.00915 0 0.04862" />
   <dynamics damping="0.0775033" friction="0" /></joint>
   <joint name="joint_5_0" type="revolute">
     <limit effort="0.5" lower="-0.196" upper="1.61" velocity="5.0" />
@@ -359,7 +361,7 @@
     <limit effort="0.5" lower="-0.47" upper="0.47" velocity="5.0" />
     <parent link="base_link" />
     <child link="link_8_0" />
-    <origin rpy="0.08726646255 0 0" xyz="0 -0.0435 -0.001542" />
+    <origin rpy="0.08726646255 0 0" xyz="0.00915 -0.0435 0.046378" />
   <dynamics damping="0.0775033" friction="0" /></joint>
   <joint name="joint_9_0" type="revolute">
     <limit effort="0.5" lower="-0.196" upper="1.61" velocity="5.0" />
@@ -392,7 +394,7 @@
     <limit effort="0.5" lower="0" upper="1.133" velocity="5.0" />
     <parent link="base_link" />
     <child link="link_12_0" />
-    <origin xyz="-0.0182 -0.019333 -0.045987" rpy="-2.87859265 -1.48352987 -1.57079633" />
+    <origin xyz="-0.00905 -0.019333 0.001933" rpy="-2.87859265 -1.48352987 -1.57079633" />
   <dynamics damping="0.0775033" friction="0" /></joint>
   <joint name="joint_13_0" type="revolute">
     <axis xyz="0 0 -1" />

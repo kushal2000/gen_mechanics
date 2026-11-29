@@ -157,9 +157,9 @@
   "z->+x"
  ],
  "palm_centre_in_palm_body": [
-  -0.12480000000000001,
-  -0.05502916059230886,
-  0.013895995701400588
+  0.0,
+  0.0,
+  0.0
  ],
  "palm_extents_ours": [
   0.04860800859719883,
@@ -167,9 +167,9 @@
   0.10200000000000001
  ],
  "palm_centre_ours": [
-  -0.013895995701400588,
-  -0.05502916059230886,
-  -0.12480000000000001
+  0.0,
+  0.0,
+  0.0
  ],
  "adjacent_links": {
   "dip": [
@@ -278,5 +278,5 @@
  "velocity_limit": 5.0,
  "link_density_kg_m3": 1750.0,
  "friction": 0.5,
- "notes_plate": "18 Nov: palm collision geometry replaced by a 20 mm plate (palm extents), fingers unchanged"
+ "notes_canon": "canonical joint signs (23nov_replica_gap/make_canon.py): flipped ['j0', 'j4', 'j8']"
 }

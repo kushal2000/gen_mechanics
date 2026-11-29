@@ -1,16 +1,18 @@
 <robot name="leap_left"><link name="palm_lower_left">
     <visual>
-      <origin xyz="-0.0955 -0.1170 0.0207" rpy="1.57079 0 3.14159" />
+      <origin xyz="0.0293 -0.0619708394 0.0068040043" rpy="1.57079 0 3.14159" />
       <geometry>
         <mesh filename="../../unified_commercial_hands/leap/vendor_left/meshes/palm_lower_left.obj" />
       </geometry>
     </visual>
     <inertial>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0.1248 0.0550291606 -0.0138959957" rpy="0 0 0" />
       <mass value="0.235" />
       <inertia ixx="0.000351007" ixy="-0.000001393" ixz="-0.000000694" iyy="0.000523205" iyz="-0.000003085" izz="0.000256996" />
     </inertial>
-  <collision><origin xyz="-0.124800 -0.055029 0.013896" rpy="-0.000000 1.570796 0.000000" /><geometry><box size="0.020 0.1209 0.1020" /></geometry></collision></link>
+  
+    <collision><origin xyz="1.38777878e-17 1.60592309e-07 4.29859941e-09" rpy="-0.000000 1.570796 0.000000" /><geometry><box size="0.020 0.1209 0.1020" /></geometry></collision>
+  </link>
   <link name="mcp_joint">
     <inertial><origin xyz="-0.0225157 0.0338821 0.0163587" rpy="0 0 0" /><mass value="0.06412" /><inertia ixx="1.91782e-05" ixy="6.21671e-06" ixz="7.38918e-07" iyy="1.50117e-05" iyz="-2.35448e-07" izz="2.53562e-05" /></inertial><visual>
       <origin xyz="0.0084 0.0077 0.01465" rpy="0 0 0" />
@@ -514,12 +516,12 @@
     <origin xyz="-0.0122 0.03810 0.01450" rpy="-1.57079 0 1.57079" />
     <parent link="mcp_joint" />
     <child link="pip" />
-    <axis xyz="-0 -0 1" />
+    <axis xyz="0 0 -1" />
     <limit effort="0.5" velocity="5.0" lower="-1.047" upper="1.047" />
     <joint_properties friction="0.0" />
   <dynamics damping="0.0775033" friction="0" /></joint>
   <joint name="j1" type="revolute">
-    <origin xyz="-0.0825 -0.0857 0.0078" rpy="1.57079 1.57079 0" />
+    <origin xyz="0.0423 -0.0306708394 -0.0060959957" rpy="1.57079 1.57079 0" />
     <parent link="palm_lower_left" />
     <child link="mcp_joint" />
     <axis xyz="0 0 -1" />
@@ -546,12 +548,12 @@
     <origin xyz="-0.0122 0.0381 0.0145" rpy="-1.57079 0 1.57079" />
     <parent link="mcp_joint_2" />
     <child link="pip_2" />
-    <axis xyz="-0 -0 1" />
+    <axis xyz="0 0 -1" />
     <limit effort="0.5" velocity="5.0" lower="-1.047" upper="1.047" />
     <joint_properties friction="0.0" />
   <dynamics damping="0.0775033" friction="0" /></joint>
   <joint name="j5" type="revolute">
-    <origin xyz="-0.0825 -0.0403 0.0078" rpy="1.57079 1.57079 0" />
+    <origin xyz="0.0423 0.0147291606 -0.0060959957" rpy="1.57079 1.57079 0" />
     <parent link="palm_lower_left" />
     <child link="mcp_joint_2" />
     <axis xyz="0 0 -1" />
@@ -578,12 +580,12 @@
     <origin xyz="-0.0122 0.0381 0.0145" rpy="-1.57079 0 1.57079" />
     <parent link="mcp_joint_3" />
     <child link="pip_3" />
-    <axis xyz="-0 -0 1" />
+    <axis xyz="0 0 -1" />
     <limit effort="0.5" velocity="5.0" lower="-1.047" upper="1.047" />
     <joint_properties friction="0.0" />
   <dynamics damping="0.0775033" friction="0" /></joint>
   <joint name="j9" type="revolute">
-    <origin xyz="-0.0825 0.0051 0.0078" rpy="1.57079 1.57079 0" />
+    <origin xyz="0.0423 0.0601291606 -0.0060959957" rpy="1.57079 1.57079 0" />
     <parent link="palm_lower_left" />
     <child link="mcp_joint_3" />
     <axis xyz="0 0 -1" />
@@ -607,7 +609,7 @@
     <joint_properties friction="0.0" />
   <dynamics damping="0.0775033" friction="0" /></joint>
   <joint name="j12" type="revolute">
-    <origin xyz="-0.1448 -0.0900 0.0049" rpy="0 1.57079 0" />
+    <origin xyz="-0.02 -0.0349708394 -0.0089959957" rpy="0 1.57079 0" />
     <parent link="palm_lower_left" />
     <child link="thumb_left_temp_base" />
     <axis xyz="-0 -0 1" />

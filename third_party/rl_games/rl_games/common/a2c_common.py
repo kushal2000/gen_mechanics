@@ -1628,8 +1628,12 @@ class ContinuousA2CBase(A2CBase):
                 if self.has_soft_aug:
                     self.writer.add_scalar('losses/aug_loss', np.mean(aug_losses), frame)
 
-                if self.multi_gpu:
+                if self.multi_gpu and os.getenv("RLG_GATHER_STATES", "0") == "1":
                     # gather state from all gpus
+                    # 29 Nov 2026 (gen_mechanics): EVERY epoch, every rank pickled its full state (model + optimizer +
+                    # normalisers) and gather_object'ed it to rank 0, which only uses it in the checkpoint it writes every
+                    # save_frequency epochs -- ~2 s of every ~5 s epoch on 2 GPUs (v12), outside the printed epoch timer.
+                    # Off by default now: rank 0 saves its own state, as a single-GPU run does. RLG_GATHER_STATES=1 restores it.
                     state = self.get_full_state_weights()
                     state_list = [None] * self.world_size
                     dist.gather_object(state, state_list)
@@ -1733,7 +1737,7 @@ class ContinuousA2CBase(A2CBase):
 
                 update_time = 0
             else:
-                if self.multi_gpu:
+                if self.multi_gpu and os.getenv("RLG_GATHER_STATES", "0") == "1":     # must match rank 0's branch
                     state = self.get_full_state_weights()
                     dist.gather_object(state)
 

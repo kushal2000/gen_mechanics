@@ -1,0 +1,21 @@
+#!/bin/bash
+#SBATCH --job-name=ALLF_trial_CD
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=96000
+#SBATCH --time=06:00:00
+#SBATCH --partition=portal
+#SBATCH --exclude=portal-compute-01
+#SBATCH --gres=gpu:1
+#SBATCH --output=/share/portal/kk837/gen_mechanics/debug_outputs/train_logs/28nov_all_fingers/%x-%j.log
+# All-fingers trial arms C (2 cm, 2 s) and D (5 cm, 1 s) as a cluster job (28 Nov 2026): the interactive node's runs die
+# with the session. Both on one GPU, in parallel (two arms fit 48 GB; four did not). run_trial.sh's run() does the rest.
+set -uo pipefail
+cd /share/portal/kk837/gen_mechanics
+source <(sed -n '1,/^}/p' experiments/28nov_all_fingers/run_trial.sh | sed 's/^set -uo pipefail//')
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+run C_whole2cm_2s 1 0.02 2 &
+sleep 120; run D_whole5cm_1s 1 0.05 1 &
+wait
+echo "[trial] C and D done"
