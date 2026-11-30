@@ -71,6 +71,8 @@ YOKE_HALF_MM = np.array([16.5, 12.0, 12.0])     # the next link's bracket around
 TIP_RADIUS_MM = 14.0                            # the fingertip: a 28 mm cylinder ending in a dome (Martin, 11/03: 33 "too thick")
 TIP_FLARE_MM = TIP_RADIUS_MM - 9.5              # a printed fingertip widens from its yoke's 19 mm at 45 degrees: 4.5 mm
 TIP_GAP_MM = 5.0                                # from the last motor's swept front to the dome (`tip_floor_mm`)
+TIP_GRIP_MM = 10                                # our own hands' fingertips: this much cylinder more, for a gel cot to grip
+                                                # (Martin, 11/30; `hand.Rules.tip_grip_mm`: commercial fits may go without)
 BUILD_CLEARANCE_MM = 1.0                        # a floor keeps this much between the swinging front and the wall
 CROSSING_EXTRA_MM = 1.5                         # a crossing's plate: the near horn's 2.4 mm screw head in a 3.5 mm plate
 BEFORE_CROSSING_MM = WALL_MM + 1.0              # a link before a crossing: the next part's housing wall and a gap

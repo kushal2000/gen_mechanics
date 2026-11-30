@@ -141,7 +141,7 @@ def test_a_cut_through_a_base_motor_fails():
     """The line z = 40 leaves the finger at (0, 80) beyond it with its motor's
     housing clear of the seam; at z = 60 the seam runs through that housing.
     (The side fingers sit at z = -40 so the mount is at the palm's centre.)"""
-    js = ((BEND, 50), (BEND, 40))                  # a buildable fingertip (at least 40 mm since 11/02)
+    js = ((BEND, 50), (BEND, 50))                  # a buildable fingertip (at least 43 mm since 11/30)
     h = Hand(fingers=(_finger(0, 80, joints=js), _finger(80, -40, facing=90, joints=js),
                       _finger(-80, -40, facing=270, joints=js)))
     good = replace(h, palm_joints=(PalmJoint(facing=90, offset=40),))

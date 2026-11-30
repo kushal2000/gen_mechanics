@@ -259,7 +259,8 @@ class GrammarViewer:
                      base_distance_mm=(int(self.gui_base_min.value), int(self.gui_base.value)),
                      outward_facing=bool(self.gui_outward.value), buildable_links=bool(self.gui_buildable.value),
                      mount_at_centre=bool(self.gui_centre.value), link_step_mm=int(self.gui_link_step.value),
-                     axis_step_deg=90 if self.gui_axes.value == KINDS_ONLY else 30).clamp()
+                     axis_step_deg=90 if self.gui_axes.value == KINDS_ONLY else 30,
+                     tip_grip_mm=FEETECH_RULES.tip_grip_mm).clamp()     # with servo floors: room for a gel cot
 
     def _show_rules(self, r: Rules) -> None:
         self._suppress = True

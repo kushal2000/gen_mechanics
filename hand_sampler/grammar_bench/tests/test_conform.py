@@ -36,11 +36,12 @@ ROUND_TRIP_KNOWN_LIMITS = {
     # ("feetech", 11) drew such a finger from 2026-10-23 to 11-02; the fingertip floors of 11/02 change its draw
     # ("feetech", 0) drew such a finger on 11/04 until the fine stage's bases went to every 10 mm
     # ("feetech", 7) drew such a finger from 11/04 until the fingertip floors of 11/06
-    ("feetech", 9): "the same equivalences, not exact (2026-11-06 draws): a standing finger comes back with another "
-                    "facing (1.3 mm off) and a twist slid along its finger (3.3 mm), both within the fit target",
+    # ("feetech", 9) drew such a finger from 11/06 until the Feetech rules' fingertip grip of 11/30
+    ("feetech", 10): "the same equivalence, not exact (2026-11-30 draws): a standing finger after a twist comes back "
+                     "with another facing, its 27 mm link (the servo floor) at 30, 3 mm off, within the fit target",
     ("none", 3): "a palm cut that the fit's recentring (the mount to the palm's centre) puts within 30 mm of the "
                  "mount: the fit takes the nearest line allowed (2026-11-04 draws)",
-    ("none", 11): "the same (2026-11-04 draws): the cut 40 mm the wrong side of the recentred mount",
+    # ("none", 11) drew such a cut from 11/04 until the fingertip lengths of 11/30
 }
 
 

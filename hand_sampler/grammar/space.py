@@ -79,7 +79,7 @@ def chains_by_first(rules: Rules, axes: Tuple[Tuple[int, int], ...]) -> Tuple[Tu
         return [(L, short_j if short_j and L < std else "lying") for L in Ls]
 
     def tips(i: int, pose_i: str) -> List[int]:
-        lo = mt.tip_pose_floor_mm(U[i], pose_i) if buildable else 10
+        lo = mt.tip_pose_floor_mm(U[i], pose_i) + rules.tip_grip_mm if buildable else 10
         return mt.lengths_from(lo, top, step)
 
     def types(revolute_before: bool) -> List[Tuple[str, bool]]:

@@ -290,6 +290,8 @@ class Rules:
     mount_at_centre: bool = False
     link_step_mm: int = GRID_MM       # links: the floor, then every this many mm (the coarse stage: 20)
     axis_step_deg: int = GRID_DEG     # joint axes on this grid: 30 (31 directions) or 90 (the three kinds)
+    tip_grip_mm: int = 0              # fingertips this much over their servo floor (the Feetech rules: 10 mm of cylinder
+                                      # for a gel cot, `motor.TIP_GRIP_MM`; Martin, 11/30: commercial hands may break it)
 
     def clamp(self) -> "Rules":
         """The same rules, every field inside the grammar's own limits."""
@@ -310,13 +312,14 @@ class Rules:
             mount_at_centre=bool(self.mount_at_centre),
             link_step_mm=max(GRID_MM, int(self.link_step_mm) // GRID_MM * GRID_MM),
             axis_step_deg=90 if int(self.axis_step_deg) >= 90 else GRID_DEG,
+            tip_grip_mm=max(0, int(self.tip_grip_mm)) if self.buildable_links else 0,
         )
 
 
 NO_RULES = Rules()
 FEETECH_RULES = Rules(joint_types=("hinge",), base_pitch_mm=10, base_distance_mm=(40, 90),
                       outward_facing=True, buildable_links=True, max_finger_length_mm=225, max_link_mm=90,
-                      mount_at_centre=True)
+                      mount_at_centre=True, tip_grip_mm=mt.TIP_GRIP_MM)
 FEETECH_COARSE_RULES = replace(FEETECH_RULES, base_pitch_mm=40, link_step_mm=20, axis_step_deg=90)
 """The coarse stage (Martin, 2026-10-20): the Feetech rules with bases on a
 40 mm grid, joints only on the three kinds and links in 20 mm steps from
@@ -330,7 +333,10 @@ STAGE_RULES = {"coarse": FEETECH_COARSE_RULES, "fine": FEETECH_RULES}
 EVOLUTION_RULES = FEETECH_RULES
 COMMERCIAL_RULES = Rules(buildable_links=True, mount_at_centre=True)
 """The grammar's own limits with servo link lengths: what a commercial hand,
-scaled up until it is buildable from Feetech servos, is fitted under."""
+scaled up until it is buildable from Feetech servos, is fitted under. Its
+fingertips need only their servo floor, not the 10 mm of cylinder the
+Feetech rules add for a gel cot (Martin, 11/30: "allow commercial hands to
+break the minimum fingertip rule")."""
 
 
 def _is_int(v) -> bool:
@@ -568,18 +574,19 @@ def side_mount_ok(f: Finger, j: int, buildable: bool) -> bool:
     return buildable and _side_capable(f, j) and zero_link_ok(f, j, True)
 
 
-def length_floor_mm(f: Finger, j: int, buildable: bool) -> int:
+def length_floor_mm(f: Finger, j: int, buildable: bool, grip: int = 0) -> int:
     """The shortest non-zero length link j may have: before a bend servo,
     the length at which it turns (`turned_servo`), before a spread the one
     at which it flips (`flipped_spread`); before a crossing, room for the
-    servo after it too (`motor.crossing_floor_mm`)."""
+    servo after it too (`motor.crossing_floor_mm`). A fingertip `grip` mm
+    over its servo floor (`Rules.tip_grip_mm`)."""
     n = len(f.joints)
     if not buildable:
         return TIP_MIN_MM if j == n - 1 else LINK_MIN_MM
     a = tuple(f.joints[j].axis)
     pose = short_pose(f, j)
     if j == n - 1:
-        return _tip_pose_floor(a, pose)
+        return _tip_pose_floor(a, pose) + grip
     nxt = f.joints[j + 1]
     b = tuple(nxt.axis)
     # (a 0 mm link between hinges that cannot cross, which only the grammar's own limits allow, raises no floor)
@@ -598,18 +605,20 @@ def length_floor_mm(f: Finger, j: int, buildable: bool) -> int:
     return fl
 
 
-def allowed_lengths(f: Finger, j: int, buildable: bool, max_mm: int = LINK_MAX_MM, step: int = GRID_MM) -> List[int]:
+def allowed_lengths(f: Finger, j: int, buildable: bool, max_mm: int = LINK_MAX_MM, step: int = GRID_MM,
+                    grip: int = 0) -> List[int]:
     """Every length link j of finger f may take, ascending, given its
     neighbours: the floor, then every `step` mm up to `max_mm`
     (`motor.lengths_from`), and 0 where allowed. Without the servo floors the
     grid also takes every servo length off the grid (27, 42 mm), so every
-    buildable hand stays inside the grammar's own limits."""
+    buildable hand stays inside the grammar's own limits. A fingertip
+    starts `grip` mm over its servo floor (`Rules.tip_grip_mm`)."""
     if buildable and _side_capable(f, j):
         # a side mount at any grid length short of the servos' lying floor (where one may be), lying from there on
         side = _side_floor(tuple(f.joints[j].axis), tuple(f.joints[j + 1].axis))
         short = list(range(0, min(side, max_mm + 1), step)) if side_mount_ok(f, j, True) else []
         return short + mt.lengths_from(length_floor_mm(f, j, True), max_mm, step)
-    out = mt.lengths_from(length_floor_mm(f, j, buildable), max_mm, step)
+    out = mt.lengths_from(length_floor_mm(f, j, buildable, grip if buildable else 0), max_mm, step)
     if buildable and out and j < len(f.joints) - 1 and not crossing_link(f, j + 1):
         # where the next servo could turn or flip, also the length from which it lies along the link (off the
         # grid: 42 mm)
@@ -620,6 +629,9 @@ def allowed_lengths(f: Finger, j: int, buildable: bool, max_mm: int = LINK_MAX_M
                                                              f.joints[j + 1].type != "sliding"):
         # every servo length off the grid too (the floor, and where a servo lies along the link: 27, 42 mm)
         extra = [v for v in allowed_lengths(f, j, True, max_mm, step) if v % GRID_MM and out and out[0] <= v]
+        if j == len(f.joints) - 1:
+            # and a fingertip the Feetech rules' shortest (their gel cot's grip, `Rules.tip_grip_mm`: 43 mm)
+            extra += [v for v in allowed_lengths(f, j, True, max_mm, step, mt.TIP_GRIP_MM)[:1] if v % GRID_MM]
         if extra:
             out = sorted(set(out) | set(extra))
     if zero_link_ok(f, j, buildable):
@@ -683,9 +695,9 @@ def check(hand: Hand, rules: Optional[Rules] = None) -> List[str]:
                 out.append(f"{jtag}: axis {jt.axis} not canonical ({canonical_axis(az, el)})")
         if not bad_axis:
             for j, jt in enumerate(f.joints):
-                allowed = allowed_lengths(f, j, r.buildable_links, r.max_link_mm, r.link_step_mm)
+                allowed = allowed_lengths(f, j, r.buildable_links, r.max_link_mm, r.link_step_mm, r.tip_grip_mm)
                 if not _is_int(jt.length) or jt.length not in allowed:
-                    lo_mm = length_floor_mm(f, j, r.buildable_links)
+                    lo_mm = length_floor_mm(f, j, r.buildable_links, r.tip_grip_mm)
                     zero = "0 or " if zero_link_ok(f, j, r.buildable_links) else ""
                     if side_mount_ok(f, j, r.buildable_links):
                         side = _side_floor(tuple(jt.axis), tuple(f.joints[j + 1].axis))

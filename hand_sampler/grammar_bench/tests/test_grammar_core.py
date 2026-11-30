@@ -54,7 +54,7 @@ N_CHAIN = int(os.environ.get("GRAMMAR_CHAIN", "2000"))
 BEND, SPREAD, TWIST = KIND_AXIS["flexion"], KIND_AXIS["abduction"], KIND_AXIS["roll"]
 
 
-def _finger(y, z, facing=0, tilt=0, joints=((BEND, 50), (BEND, 50), (BEND, 40))) -> Finger:
+def _finger(y, z, facing=0, tilt=0, joints=((BEND, 50), (BEND, 50), (BEND, 50))) -> Finger:
     return Finger(y=y, z=z, facing=facing, tilt=tilt, joints=tuple(Joint("hinge", a, L) for a, L in joints))
 
 
@@ -62,7 +62,7 @@ def simple_hand() -> Hand:
     """A buildable hand: a row of four bending fingers and a 2-2-1 thumb
     (spread-bend-spread-bend-bend, both spreads crossing the next bend)."""
     row = [_finger(y, 40) for y in (-80, -40, 0, 40)]
-    thumb = _finger(80, -40, facing=90, joints=((SPREAD, 0), (BEND, 50), (SPREAD, 0), (BEND, 50), (BEND, 40)))
+    thumb = _finger(80, -40, facing=90, joints=((SPREAD, 0), (BEND, 50), (SPREAD, 0), (BEND, 50), (BEND, 50)))
     return Hand(fingers=tuple(row) + (thumb,))
 
 
@@ -126,7 +126,7 @@ def _edit_joints(h: Hand, i: int, joints) -> Hand:
     (lambda h: _edit_finger(h, 2, z=0), "from the palm centre, allowed 40-90"),
     (lambda h: _edit_finger(h, 0, y=-80, z=40, facing=90), "faces back across the palm"),
     (lambda h: _edit_joints(h, 0, ((BEND, 20), (BEND, 40))), "not allowed (27-90"),          # 27-41 turn the next bend servo
-    (lambda h: _edit_joints(h, 0, ((BEND, 40), (BEND, 30))), "fingertip 40-90"),             # after a turned bend servo
+    (lambda h: _edit_joints(h, 0, ((BEND, 40), (BEND, 30))), "fingertip 50-90"),             # after a turned bend servo (and the grip)
     (lambda h: _edit_joints(h, 0, ((SPREAD, 20), (SPREAD, 50))), "not allowed (30-90"),      # 30-40 flip the spread
     (lambda h: _edit_joints(h, 0, ((TWIST, 0), (BEND, 40))), "link length 0 mm not allowed"),  # a twist cannot slide aside
     (lambda h: _edit_joints(h, 0, ((BEND, 0), (SPREAD, 0), (BEND, 30))), "link length 0 mm not allowed"),
@@ -185,6 +185,7 @@ def test_allowed_lengths_follow_the_motor_floors():
     assert allowed_lengths(f, 1, True, 90) == [0, 10, 20, 30, 32, 40] + grid   # bend then twist: may cross (11/04)
     assert allowed_lengths(f, 2, True, 90) == [28, 30, 40, 42] + grid           # twist then bend (28-41 turn it)
     assert allowed_lengths(f, 3, True, 90) == [33, 40] + grid                   # the fingertip (its servo lies along 50 mm)
+    assert allowed_lengths(f, 3, True, 90, grip=FEETECH_RULES.tip_grip_mm) == [43] + grid   # 10 mm for a gel cot (11/30)
     assert not any(turned_servo(f, j) for j in range(4))
     b = _finger(0, 40, joints=((BEND, 40), (BEND, 40), (BEND, 50)))        # 40 mm links turn the bend servos after them
     assert [turned_servo(b, j) for j in range(3)] == [False, True, True]
@@ -192,7 +193,7 @@ def test_allowed_lengths_follow_the_motor_floors():
     assert [allowed_lengths(b, j, True, 90)[0] for j in range(3)] == [27, 34, 40]
     # the grammar's own limits: every 10 mm, and every servo length off the grid
     assert allowed_lengths(f, 0, False, 90) == [0, 10, 20, 30, 40, 41] + grid
-    assert allowed_lengths(f, 3, False, 90) == [10, 20, 30, 33, 40] + grid
+    assert allowed_lengths(f, 3, False, 90) == [10, 20, 30, 33, 40, 43] + grid    # 43: the Feetech rules' shortest
     assert allowed_lengths(f, 3, False)[-1] == NO_RULES.max_link_mm              # the grammar's own longest link
     g = _finger(0, 40, joints=((SPREAD, 0), (BEND, 50), (SPREAD, 50), (BEND, 30)))
     assert 0 not in allowed_lengths(g, 1, True)                              # bend then spread, but link 0 is 0 mm
@@ -583,11 +584,13 @@ def test_parameter_steps_change_one_value_by_one_step():
                     continue
                 if op.name == "length":       # one link one step; links after it may grow (a short link turns a servo)
                     (step,) = [x for x in d if x[1] == mv[1]]
-                    # and a link stepped to 0 mm (a crossing) may raise the link before it to its crossing floor
+                    # and a link stepped to 0 mm (a crossing) may raise the link before it to its crossing floor, one
+                    # stepped below a flipped spread's body may raise it to the spread's lying floor (seed 8's
+                    # 11/30 draw: 52 to 40 mm, the link before 30 to 41)
                     assert all(x[2] == "length" and x[0] == mv[0] and
-                               (x[1] > mv[1] or (step[4] == 0 and x[1] == mv[1] - 1 and x[4] > x[3]))
+                               (x[1] > mv[1] or (x[1] == mv[1] - 1 and x[4] > x[3]))
                                for x in d if x is not step)
-                    allowed = allowed_lengths(h.fingers[mv[0]], mv[1], True)
+                    allowed = allowed_lengths(h.fingers[mv[0]], mv[1], True, grip=rules.tip_grip_mm)
                     assert abs(allowed.index(step[3]) - allowed.index(step[4])) == 1
                     continue
                 assert len(d) == 1, (op.name, d)
@@ -621,8 +624,9 @@ def test_length_steps_follow_the_allowed_lengths():
 def test_fit_lengths_moves_links_to_their_nearest_allowed_length():
     f = _finger(0, 40, joints=((BEND, 30), (TWIST, 0), (BEND, 10)))
     g = ops.fit_lengths(f, FEETECH_RULES)
-    # 30 stays (a side mount into the twist, 2026-11-04); 28 turns the last bend servo, whose tip needs 40
-    assert [j.length for j in g.joints] == [30, 28, 40]
+    # 30 stays (a side mount into the twist, 2026-11-04); 28 turns the last bend servo, whose tip needs 40, and
+    # 10 mm for a gel cot under the Feetech rules (11/30)
+    assert [j.length for j in g.joints] == [30, 28, 50]
     assert ops.fit_lengths(g, FEETECH_RULES) == g
 
 
@@ -678,14 +682,14 @@ def test_structural_inverse_pairs():
 
 
 def test_split_keeps_the_finger_length_when_the_floors_allow():
-    h = Hand(fingers=(_finger(0, 40, joints=((BEND, 90), (BEND, 40))), _finger(0, -40, facing=180)))
+    h = Hand(fingers=(_finger(0, 40, joints=((BEND, 90), (BEND, 50))), _finger(0, -40, facing=180)))
     child = ops.OPERATOR_BY_NAME["split"].apply(h, (0, 0, 50, "abduction"), FEETECH_RULES)
-    # spread then bend at 40 mm: a side mount (2026-11-04), its bend servo lying, so its fingertip keeps its 40
-    assert [(j.axis, j.length) for j in child.fingers[0].joints] == [(BEND, 50), (SPREAD, 40), (BEND, 40)]
+    # spread then bend at 40 mm: a side mount (2026-11-04), its bend servo lying, so its fingertip keeps its 50
+    assert [(j.axis, j.length) for j in child.fingers[0].joints] == [(BEND, 50), (SPREAD, 40), (BEND, 50)]
     child = ops.OPERATOR_BY_NAME["split"].apply(h, (0, 0, 40, "abduction"), FEETECH_RULES)
-    assert [j.length for j in child.fingers[0].joints] == [40, 50, 40]      # bend then spread at 40: a side mount
+    assert [j.length for j in child.fingers[0].joints] == [40, 50, 50]      # bend then spread at 40: a side mount
     child = ops.OPERATOR_BY_NAME["split"].apply(h, (0, 1, 10, "flexion"), FEETECH_RULES)
-    assert [j.length for j in child.fingers[0].joints] == [90, 27, 40]      # 27 turns the new servo; its tip needs 40
+    assert [j.length for j in child.fingers[0].joints] == [90, 27, 50]      # 27 turns the new servo; its tip needs 50
     moves = ops.OPERATOR_BY_NAME["split"].moves(h, FEETECH_RULES)
     assert {m[2] for m in moves if m[:2] == (0, 0)} == set(range(0, 91, 10))
 
@@ -793,8 +797,8 @@ def test_chain_counts_match_the_grammar_s_own_lengths():
 
     # the grid, and every length off it these chains take: floors where the next servo turns (27, 28, 34), flips
     # (31) or lies (31, 32, 41, 42; 52 after a flipped one; 38, 39 and 49 beside a turned one), fingertips (33, 34,
-    # 40, 44), and before a crossing (44, 45)
-    vals = sorted(set(range(0, 91, 10)) | {27, 28, 31, 32, 33, 34, 38, 39, 41, 42, 44, 45, 49, 52})
+    # 40, 44; 43, 44, 50, 54 with the Feetech rules' grip), and before a crossing (44, 45)
+    vals = sorted(set(range(0, 91, 10)) | {27, 28, 31, 32, 33, 34, 38, 39, 41, 42, 43, 44, 45, 49, 52, 54})
     counts = space.chains(FEETECH_RULES, space.AXES_KINDS)
     for n in (1, 2, 3):
         tot = 0
@@ -803,7 +807,8 @@ def test_chain_counts_match_the_grammar_s_own_lengths():
                 if sum(Ls) > FEETECH_RULES.max_finger_length_mm:
                     continue
                 f = Finger(y=0, z=40, facing=0, tilt=0, joints=tuple(Joint("hinge", a, L) for a, L in zip(ax, Ls)))
-                tot += all(L in allowed_lengths(f, j, True, FEETECH_RULES.max_link_mm, FEETECH_RULES.link_step_mm)
+                tot += all(L in allowed_lengths(f, j, True, FEETECH_RULES.max_link_mm, FEETECH_RULES.link_step_mm,
+                                                FEETECH_RULES.tip_grip_mm)
                            for j, L in enumerate(Ls))
         assert tot == counts[n - 1]
 
@@ -828,16 +833,18 @@ def test_search_space_counts():
     10^70.2 with the fine stage's bases still every 40 mm). 2026-11-06:
     fingertips the last servo's swing, a 5 mm gap and the dome (33 mm after
     a bend, 40 after a turned bend, 44 after a flipped servo; 5 mm under
-    the pad's): 10^43.0 and 10^77.3, four-finger hands 10^37.8."""
+    the pad's): 10^43.0 and 10^77.3, four-finger hands 10^37.8. 2026-11-30:
+    the Feetech rules' fingertips 10 mm longer, a cylinder for a gel cot
+    (43 mm after a bend): 10^42.1 and 10^75.6, four-finger hands 10^37.1."""
     from hand_sampler.grammar import space
     from hand_sampler.grammar.hand import FEETECH_COARSE_RULES
 
     assert len(space.AXES_ALL) == 31
     assert space.rule_axes(FEETECH_COARSE_RULES) == space.AXES_KINDS and space.rule_axes(FEETECH_RULES) == space.AXES_ALL
-    assert space.chains(FEETECH_RULES, space.AXES_KINDS) == (21, 585, 14224, 213789, 1485191)
-    assert space.hands_log10(FEETECH_RULES, space.AXES_KINDS)[4] == pytest.approx(37.75, abs=0.01)
-    assert space.total_log10(FEETECH_RULES) == pytest.approx(77.28, abs=0.01)
-    assert space.total_log10(FEETECH_COARSE_RULES) == pytest.approx(42.96, abs=0.01)
+    assert space.chains(FEETECH_RULES, space.AXES_KINDS) == (18, 500, 12017, 167368, 1004361)
+    assert space.hands_log10(FEETECH_RULES, space.AXES_KINDS)[4] == pytest.approx(37.10, abs=0.01)
+    assert space.total_log10(FEETECH_RULES) == pytest.approx(75.55, abs=0.01)
+    assert space.total_log10(FEETECH_COARSE_RULES) == pytest.approx(42.10, abs=0.01)
     assert space.total_log10(NO_RULES) > space.total_log10(FEETECH_RULES) + 20
 
 
@@ -868,11 +875,12 @@ def test_a_bend_first_finger_has_tilt_0():
 def test_five_joint_fingers_fit_the_length_cap():
     """Five joints on the three kinds, each link at its shortest from the palm
     out (a link that short turns the next bend servo; none a side mount): at
-    most 199 mm (bends and spreads in turn: 42 + 41 + 42 + 41 + 33), inside the
-    Feetech cap (225 mm); five bends need 169 (27 + 34 + 34 + 34 + a 40 mm
-    fingertip, each servo after the first turned)."""
+    most 209 mm (bends and spreads in turn: 42 + 41 + 42 + 41 + 43), inside the
+    Feetech cap (225 mm); five bends need 179 (27 + 34 + 34 + 34 + a 50 mm
+    fingertip, each servo after the first turned; 10 mm of each fingertip the
+    gel cot's grip, 11/30)."""
     tot = {}
     for kinds in itertools.product(("flexion", "abduction", "roll"), repeat=5):
         js = [Joint("hinge", KIND_AXIS[k], 90) for k in kinds]
         tot[kinds] = ops._shortest_rest_mm(Finger(y=0, z=40), js, -1, 0, FEETECH_RULES)
-    assert max(tot.values()) == 199 <= FEETECH_RULES.max_finger_length_mm and tot[("flexion",) * 5] == 169
+    assert max(tot.values()) == 209 <= FEETECH_RULES.max_finger_length_mm and tot[("flexion",) * 5] == 179

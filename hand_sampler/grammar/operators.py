@@ -122,7 +122,7 @@ def fit_lengths(f: Finger, rules: Rules) -> Finger:
         moved = False
         for j in range(len(js)):
             allowed = allowed_lengths(replace(f, joints=tuple(js)), j, rules.buildable_links, rules.max_link_mm,
-                                      rules.link_step_mm)
+                                      rules.link_step_mm, rules.tip_grip_mm)
             L = want[j] if want[j] in allowed else _nearest(allowed, want[j])
             if L != js[j].length:
                 js[j] = replace(js[j], length=L)
@@ -136,7 +136,7 @@ def step_length(f: Finger, j: int, s: int, rules: Rules) -> Optional[int]:
     """Link j's next allowed length up (s = +1) or down (s = -1): 10 mm
     steps, the floor down to 0 where a 0 mm link is allowed. None at the
     ends."""
-    allowed = allowed_lengths(f, j, rules.buildable_links, rules.max_link_mm, rules.link_step_mm)
+    allowed = allowed_lengths(f, j, rules.buildable_links, rules.max_link_mm, rules.link_step_mm, rules.tip_grip_mm)
     L = f.joints[j].length
     if L in allowed:
         k = allowed.index(L) + s
@@ -708,7 +708,7 @@ def _shortest_rest_mm(base: Finger, js: List[Joint], j: int, v: int, rules: Rule
         js[j] = replace(js[j], length=v)
     total = 0
     for k in range(j + 1, len(js)):
-        L = length_floor_mm(replace(base, joints=tuple(js)), k, rules.buildable_links)
+        L = length_floor_mm(replace(base, joints=tuple(js)), k, rules.buildable_links, rules.tip_grip_mm)
         js[k] = replace(js[k], length=L)
         total += L
     return total
@@ -722,7 +722,8 @@ def _keeps_last(base: Finger, js: List[Joint], j: int, v: int, rules: Rules) -> 
     if j == 0:
         return True
     g = replace(base, joints=tuple(js[:j]) + (replace(js[j], length=v),) + tuple(js[j + 1:]))
-    return all(js[k].length in allowed_lengths(g, k, rules.buildable_links, rules.max_link_mm, rules.link_step_mm)
+    return all(js[k].length in allowed_lengths(g, k, rules.buildable_links, rules.max_link_mm, rules.link_step_mm,
+                                               rules.tip_grip_mm)
                for k in range(j))
 
 
@@ -744,7 +745,8 @@ def _draw_joints(rng: np.random.Generator, rules: Rules, first: str, base: Finge
         ok = True
         for j in range(n):
             f = replace(base, joints=tuple(js))
-            values = [v for v in allowed_lengths(f, j, rules.buildable_links, rules.max_link_mm, rules.link_step_mm)
+            values = [v for v in allowed_lengths(f, j, rules.buildable_links, rules.max_link_mm, rules.link_step_mm,
+                                                 rules.tip_grip_mm)
                       if v + _shortest_rest_mm(base, js, j, v, rules) <= budget and _keeps_last(base, js, j, v, rules)]
             if not values:
                 ok = False

@@ -470,7 +470,7 @@ def _neighbours(f: Finger, mount_fixed: bool = False, rules: Rules = NO_RULES) -
         for s in (-GRID_DEG, GRID_DEG):
             out.append(ops.fit_lengths(put(replace(jt, axis=canonical_axis(jt.axis[0] + s, jt.axis[1]))), rules))
             out.append(ops.fit_lengths(put(replace(jt, axis=canonical_axis(jt.axis[0], jt.axis[1] + s))), rules))
-        allowed = allowed_lengths(f, j, rules.buildable_links, rules.max_link_mm)
+        allowed = allowed_lengths(f, j, rules.buildable_links, rules.max_link_mm, grip=rules.tip_grip_mm)
         if jt.length in allowed:
             k = allowed.index(jt.length)
             for kk in (k - 1, k + 1):
