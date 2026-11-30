@@ -154,7 +154,8 @@ class GrammarViewer:
 
             if self._finishing is not None:
                 self._finishing.join()                 # one kit written at a time (the same hand: one folder)
-            kit = gcad.build_parts(hand, progress=say)
+            name = str(self.gui_name.value).strip() or time.strftime("hand_%Y%m%d_%H%M%S")
+            kit = gcad.build_parts(hand, progress=say, name=name)
             with self.lock:
                 self.kit, self.kit_hand = kit, hand
                 self._build_printed()
@@ -327,11 +328,12 @@ class GrammarViewer:
     def _required_ok(self, v: gvb.Viability) -> bool:
         return (not self.gui_c1.value or v.c1.ok) and (not self.gui_c2.value or v.c2.ok)
 
-    def load_hand(self, hand: Hand, wait: bool = False) -> bool:
+    def load_hand(self, hand: Hand, wait: bool = False, name: str = "") -> bool:
         """Show `hand` (e.g. a generated design's hand.json, `--hand-file`):
         the same hand again after the rules change what a seed draws."""
         def job():
             self._set_hand(hand, history="reset", commercial=None, viability=gvb.viability(hand), frame=True)
+            self._name(name)
             self.md_random.content = "loaded from a file"
         return self.run_job("load", job, wait)
 
@@ -348,6 +350,7 @@ class GrammarViewer:
             self.overlay.set_visible(bool(self.gui_meshes.value))
             self._set_hand(rec["hand"], history="reset", commercial=rec, viability=gvb.viability(rec["hand"]),
                            frame=True)
+            self._name(hand_id)
             self._suppress = True
             self.gui_hand.value = hand_id
             self._suppress = False
@@ -415,6 +418,11 @@ class GrammarViewer:
         self._frame_camera()
 
     # ------------------------------------------------------------------ state
+    def _name(self, name: str) -> None:
+        """The design name the Build folder starts from (the kit's folder)."""
+        if hasattr(self, "gui_name"):
+            self.gui_name.value = name
+
     def _set_hand(self, hand: Hand, history: str, commercial: Optional[dict], viability: gvb.Viability,
                   frame: bool) -> None:
         with self.lock:
@@ -423,6 +431,8 @@ class GrammarViewer:
                 self.history = [hand]
             elif history == "push":
                 self.history.append(hand)
+            if hand != self.kit_hand and hasattr(self, "gui_name"):
+                self.gui_name.value = ""           # another hand: its own name, if it is loaded with one
             if hand != self.kit_hand:
                 self.printed.clear()
                 self.kit, self.kit_hand = None, None
@@ -673,6 +683,9 @@ class GrammarViewer:
                 self.op_buttons[op.name] = g.add_button(op.label, hint=op.hover)
 
         with g.add_folder("Build"):
+            self.gui_name = g.add_text("design name", "",
+                                       hint="The kit's folder and zip in outputs/designs: the file or commercial "
+                                            "hand's name when one is loaded; empty gives hand_<date>_<time>.")
             btn_design = g.add_button("Generate full design",
                                       hint="This hand's printable parts for Feetech HL-3915 servos: OpenSCAD source, "
                                            "STLs turned for strength, the parts list and the assembly steps, "
@@ -766,7 +779,8 @@ def main(argv=None) -> int:
     if args.hand:
         app.load_commercial(args.hand, wait=True)
     elif args.hand_file:
-        app.load_hand(hand_from_json(Path(args.hand_file).read_text()), wait=True)
+        app.load_hand(hand_from_json(Path(args.hand_file).read_text()), wait=True,
+                      name=Path(args.hand_file).name.split(".")[0])
     if args.generate:
         app.generate_design()
     print(f"grammar viewer at http://{args.host}:{args.port}", flush=True)

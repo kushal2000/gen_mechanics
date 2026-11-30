@@ -14,6 +14,7 @@ the assembly steps, the check report, all in one folder and a zip.
 from __future__ import annotations
 
 import hashlib
+import re
 import json
 import math
 import shutil
@@ -41,6 +42,14 @@ INFILL_SHARE = 0.5            # filament as a share of the solid volume (walls a
 
 def design_id(hand: Hand) -> str:
     return hashlib.sha1(hand_to_json(hand).encode()).hexdigest()[:10]
+
+
+def kit_name(name: Optional[str], hand: Hand) -> str:
+    """The kit's folder name: `name` (Martin, 11/30: "name the designs
+    instead of it being a random string of characters") made safe for a
+    path, or the hand's hash when no name is given."""
+    safe = re.sub(r"[^A-Za-z0-9._-]+", "_", (name or "").strip()).strip("._")
+    return safe or design_id(hand)
 
 
 @dataclass
@@ -74,18 +83,21 @@ class Kit:
         return out
 
 
-def generate(hand: Hand, out_root: Path = DESIGNS_DIR, progress: Optional[Callable[[str], None]] = None) -> Kit:
-    """Design, render, check and package `hand`."""
-    return finish(build_parts(hand, out_root, progress), progress)
+def generate(hand: Hand, out_root: Path = DESIGNS_DIR, progress: Optional[Callable[[str], None]] = None,
+             name: Optional[str] = None) -> Kit:
+    """Design, render, check and package `hand` into the folder `name`
+    (`kit_name`)."""
+    return finish(build_parts(hand, out_root, progress, name), progress)
 
 
-def build_parts(hand: Hand, out_root: Path = DESIGNS_DIR, progress: Optional[Callable[[str], None]] = None) -> Kit:
+def build_parts(hand: Hand, out_root: Path = DESIGNS_DIR, progress: Optional[Callable[[str], None]] = None,
+                name: Optional[str] = None) -> Kit:
     """What drawing the parts needs: the design and every part rendered
     (a link that came out in pieces is joined again). `finish` does the
     rest."""
     say = progress or (lambda s: None)
     t0 = time.time()
-    did = design_id(hand)
+    did = kit_name(name, hand)
     folder = Path(out_root) / did
     if folder.exists():
         shutil.rmtree(folder)
@@ -283,7 +295,10 @@ def bom(d: Design, rep: checks.Report) -> str:
     for n, info in rep.parts.items():
         ext = info.get("print_extent_mm", info.get("extent_mm", []))
         lines.append(f"| `{n}` | {grams.get(n, 0)} | {' x '.join(str(x) for x in ext)} |")
-    lines += ["", f"About {sum(grams.values()):.0f} g of filament in all.", ""]
+    lines += ["", f"About {sum(grams.values()):.0f} g of filament in all.", "",
+              f"{len(rep.parts)} parts, one file each in `print/`: print every file once. No part is printed twice; "
+              "parts that look alike (links of one length on different fingers) are separate files, each fitted "
+              "to its own place.", ""]
     return "\n".join(lines)
 
 
