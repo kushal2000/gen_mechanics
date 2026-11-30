@@ -68,6 +68,10 @@ YOKE_REACH_MM = 20.0          # how far a yoke turning round its axis reaches fr
 FACE_TRIM_MM = BRIDGE_HALF_MM + PART_CLEAR    # the face stops this far behind a lying base servo's axis (its arms turning)
 ARM_R_MM = 9.5                # an arm's disc round the axis (library ARM_R)
 REACH_MM = 1.2                # pieces that join reach this far into each other (library REACH)
+TIP_COVER_MM = 1.75           # a silicone gel finger cot over each fingertip (Martin, 11/30: size L, 32 mm wide flat,
+                              # 2.25 mm wall, so about 15.9 mm inside): the printed core is the simulator's 28 mm
+                              # tip less this all round, 24.5 mm, which stretches the cot about 54% round it and
+                              # thins its wall to 1.6-1.8 mm, its outside 27.6-28.1 mm (the simulator's 28 kept)
 ROUND_MM = 0.8                # every part's outer edges, rounded on its whole body (render.round_body)
 BLOCK_MIN_MM = 6.0            # a right-angle connector at least this thick (Martin, 10/26: not a thin plate)
 GUSSET_MM = 16.0              # a gusset's legs (library GUSSET)
@@ -795,6 +799,9 @@ class Design:
             # where the yoke starts, a flare to the simulator's 28 mm cylinder (Martin, 11/03; 33 until then), which
             # runs on to the dome; the flare runs on 1.2 mm into the cylinder, so they overlap (the floors leave room
             # for both)
+            # the printed core is the simulator's tip less the cot over it (`TIP_COVER_MM`): the cot's outside is
+            # what touches, at the simulator's 28 mm
+            r = r - TIP_COVER_MM
             a1 = float(p1[0])
             x_f = max(x_cut, min(x_cut + mt.TIP_FLARE_MM, a1))
             a1 = max(a1, x_f + 0.01)

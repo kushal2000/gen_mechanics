@@ -26,10 +26,11 @@ from typing import Callable, Dict, List, Optional
 import numpy as np
 
 from hand_sampler.grammar import derive as dv
+from hand_sampler.grammar import motor as mt
 from hand_sampler.grammar.hand import Hand, finger_section, hand_to_json
 
 from . import checks, render, scad, step
-from .design import MOUNT_DEPTH_MM, MOUNT_R_MM, Design, Part, ServoSpot
+from .design import MOUNT_DEPTH_MM, MOUNT_R_MM, TIP_COVER_MM, Design, Part, ServoSpot
 from .servo import HL3915
 
 DESIGNS_DIR = Path("outputs/designs")
@@ -269,6 +270,8 @@ def bom(d: Design, rep: checks.Report) -> str:
              f"| 3-pin 1.25 mm (PicoBlade) servo cable | {n_servo} | one per servo, chained along each finger |",
              "| Palm Hub rev B.2 | 1 | the board: "
              + ("screwed to the palm's back |" if d.board else "no room on the palm's back: it floats on its cables |")]
+    lines.append(f"| Silicone gel finger cot, size L (MasterMo) | {len(d.hand.fingers)} | one over each fingertip, "
+                 f"stretched over its {2 * (mt.TIP_RADIUS_MM - TIP_COVER_MM):.1f} mm core; cut to length |")
     if d.board:
         lines.append("| M2 x 8 pan head | 4 | the board, into the 1.8 mm holes in its standoffs |")
     if d.mount:
@@ -413,6 +416,8 @@ def assembly(d: Design, orders: Optional[Dict] = None, steps: Optional[Dict] = N
           "servo, part and all, into its housing from the front and screw the case to the side plates.", "",
           "A flipped servo lies along the link after its joint: that link holds its case, and the link before "
           "it carries its horns (so that link has a yoke at each end). A turned one stands on the finger's back.", "",
+          "Last, roll a gel finger cot (size L) onto each fingertip, stretched over its core to the dome, and cut "
+          "it off where the fingertip narrows to its yoke. The simulator's fingertip is the cot's outside.", "",
           "## 5. Cables", "",
           "Each finger's servos are chained on the finger's back: board port -> base servo -> next servo. Leave "
           "about 25 mm of slack across each joint and tie the cable to the links. The palm's cables run in its "
