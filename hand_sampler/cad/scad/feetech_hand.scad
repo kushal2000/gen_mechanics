@@ -20,13 +20,20 @@
 // ---------------------------------------------------------------- settings
 FIT = 0.1;          // printed socket around a servo case (Martin, 10/24: 0.1 mm a side)
 PALM_FIT = 0.2;     // the palm's servo sockets (Martin, 12/01, the printed LEAP: "too tight, relax by like 0.1mm")
+BUTT_FIT = 0.6;     // in the palm, a slid-in case's end to the wall it stops at (Martin, 12/01: at FIT "the holes
+                    // end up about 0.5mm offset"; the fingers' sockets fit); its back wall 1.5 mm
 CASE_CLEAR = 0.5;   // a turning servo case to a printed part
 PART_CLEAR = 1.0;   // two printed parts that turn against each other
 WALL = 2.0;         // housing plates, back wall, bridge
 ARM_GAP = 0;        // each yoke arm's inner face to its horn's face: the U 29 mm inside, snug (Martin, 11/04)
-ARM_T = 3.0;        // each yoke arm, on either horn (4 x M2 x 5; Martin, 11/03: both alike)
+ARM_T = 3.0;        // each yoke arm, on either horn (4 x M2 x 4, counterbored; Martin, 11/03: both alike)
 ARM_R = 9.5;        // an arm's disc around the axis
-HEAD_SEAT = 0.6;    // case screws: counterbore depth in the side plates
+SCREW_LEN = 4.0;    // every M2 pan head: 4 mm of thread under a 3.5 mm head 1.4 mm tall (Martin, 12/01)
+SCREW_GRIP = 1.3;   // plastic under a horn screw's head: 2.7 mm of its thread in the 3 mm horn, its tip 0.3 mm short
+                    // of the horn's back (Martin, 12/01: "make the counterbore deeper"); its head 0.8 mm under a
+                    // crossing plate's face (3.5 mm: the next servo slides past it), 0.3 under a 3 mm arm's
+HEAD_SEAT = 0.6;    // case screws: counterbore depth in the side plates (1.5 mm under the head, 2.5 of a 4 mm
+                    // screw in the case; deeper, a flange cup's bosses fall under the checks' 70%)
 SWEEP_STEP = 5;     // degrees between swept copies
 CROSS_STEP = 10;    // the same about both joints of a crossing
 HORN_REACH = 18.5;  // how far out along the axis the horns' clearance reaches (an arm's outer face and a gap)
@@ -57,7 +64,7 @@ CONN_Y = [6.1, 11.85];        // the 3-pin sockets, one in each Z face
 CONN_X = [-7.7, -4.4];
 
 M2_CLEAR = 2.4;
-M2_HEAD = 4.0;                // pan head 3.5 mm, with room
+M2_HEAD = 4.4;                // pan head 3.5 mm, with room for a rough print (Martin, 12/01; 4.0 until then)
 M2_PILOT = 1.7;
 M3_CLEAR = 3.4;
 M3_NUT = 5.7;                 // across flats (5.5), with room
@@ -128,11 +135,11 @@ module servo_model(idler_horn = true) {
 // the arm screws a yoke takes (for the assembly pictures)
 module arm_screws(single = false) {
     color("goldenrod") {
-        for (a = [45, 135, 225, 315]) translate([ARM_X0 + ARM_T, HORN_HOLE_R * sin(a), HORN_HOLE_R * cos(a)]) {
-            cyl_x(1.75, 0, 1.4); cyl_x(1.0, -5, 0);
+        for (a = [45, 135, 225, 315]) translate([ARM_X0 + SCREW_GRIP, HORN_HOLE_R * sin(a), HORN_HOLE_R * cos(a)]) {
+            cyl_x(1.75, 0, 1.4); cyl_x(1.0, -SCREW_LEN, 0);
         }
-        if (!single) for (a = [45, 135, 225, 315]) translate([-ARM_X0 - ARM_T, HORN_HOLE_R * sin(a), HORN_HOLE_R * cos(a)]) {
-            cyl_x(1.75, -1.4, 0); cyl_x(1.0, 0, 5);
+        if (!single) for (a = [45, 135, 225, 315]) translate([-ARM_X0 - SCREW_GRIP, HORN_HOLE_R * sin(a), HORN_HOLE_R * cos(a)]) {
+            cyl_x(1.75, -1.4, 0); cyl_x(1.0, 0, SCREW_LEN);
         }
     }
 }
@@ -141,8 +148,8 @@ module arm_screws(single = false) {
 module case_screws(flange = false) {
     color("goldenrod") for (yz = flange ? concat(FAR_HOLES, NEAR_HOLES) : FAR_HOLES, s = flange ? [-1] : [-1, 1])
         translate([s * (HOUSING_X - HEAD_SEAT), yz[0], yz[1]]) {
-            if (s > 0) { cyl_x(1.75, 0, 1.4); cyl_x(1.0, -3.5, 0); }
-            else { cyl_x(1.75, -1.4, 0); cyl_x(1.0, 0, 3.5); }
+            if (s > 0) { cyl_x(1.75, 0, 1.4); cyl_x(1.0, -SCREW_LEN, 0); }
+            else { cyl_x(1.75, -1.4, 0); cyl_x(1.0, 0, SCREW_LEN); }
         }
 }
 
@@ -233,9 +240,11 @@ module socket_gusset(face, s, L = GUSSET, g = 0) {
 // sides, only needs its own front clear. `back`: the case's way in from
 // behind instead, for a crossing's servo standing in the palm's open back;
 // it goes in with its finger on, the finger up through its pocket; `fit`:
-// the socket's play a side, `PALM_FIT` in the palm)
-module housing_keepout(single = false, cable = 0, channel = 80, back = 0, fit = FIT) {
-    box_lh([CASE_X[0] - fit, CASE_Y[0] - channel, CASE_Z[0] - fit], [CASE_X[1] + fit, CASE_Y[1] + fit + back, CASE_Z[1] + fit]);
+// the socket's play a side, `PALM_FIT` in the palm; `butt`: at the end the
+// case stops at, `BUTT_FIT` in the palm)
+module housing_keepout(single = false, cable = 0, channel = 80, back = 0, fit = FIT, butt = FIT) {
+    box_lh([CASE_X[0] - fit, CASE_Y[0] - (channel > 0 ? channel : butt), CASE_Z[0] - fit],
+           [CASE_X[1] + fit, CASE_Y[1] + (back > 0 ? back : butt), CASE_Z[1] + fit]);
     // the driven horn: a keyhole through the plate, open to the front (or the back, the case's way in)
     hull() for (y = [-channel, 0, back]) translate([0, y, 0]) cyl_x(HORN_R + PART_CLEAR, DRIVEN_X[0] - FIT, HORN_REACH);
     if (single) {
@@ -303,21 +312,32 @@ module arm_slab(s, g = 0) {
     else box_lh([-ARM_X0 - t - g, -200, -200], [-ARM_X0 + g, 200, 200]);
 }
 
-// what an arm leaves empty: the centre screw head, the horn screws (4 holes
-// on each arm), and a way in for the
-// screwdriver: each hole runs on outward through whatever else is there
+// what an arm leaves empty: the centre screw head through it, the four horn
+// screws through SCREW_GRIP of it (a 3 mm arm left 1 mm of a 4 mm screw in
+// the horn), each head in its own counterbore out to 1 mm past the arm's face
+// (a crossing's 3.5 mm plate too: the heads flush, the plate whole between
+// them), and from there the screwdriver's way in through whatever else is
+// there: one contour round the four heads and the centre (Martin, 12/01: four
+// round ways and a centre one through a wall were "awkward, just make it one
+// large contour"; only for a way through, not the counterbores)
 SCREWDRIVER_REACH = 25;
-module arm_keepout(s, holes) {
+module arm_keepout(s, holes, merged = true) {
     t = ARM_T;
     x0 = s > 0 ? ARM_X0 - 1 : -ARM_X0 - t - SCREWDRIVER_REACH;
     x1 = s > 0 ? ARM_X0 + t + SCREWDRIVER_REACH : -ARM_X0 + 1;
     xa0 = s > 0 ? ARM_X0 - 1 : -ARM_X0 - t;            // the arm's own thickness
     xa1 = s > 0 ? ARM_X0 + t : -ARM_X0 + 1;
+    xg0 = s > 0 ? ARM_X0 + SCREW_GRIP : x0;            // the counterbores: from SCREW_GRIP into the arm
+    xg1 = s > 0 ? x1 : -ARM_X0 - SCREW_GRIP;
+    xw0 = s > 0 ? ARM_X0 + t + 1 : x0;                 // the way through: from 1 mm past the arm's face
+    xw1 = s > 0 ? x1 : -ARM_X0 - t - 1;
     cyl_x(HEAD_CLEAR / 2, xa0, xa1);
-    cyl_x(HEAD_CLEAR / 2, s > 0 ? ARM_X0 + t : x0, s > 0 ? x1 : -ARM_X0 - t);
-    for (a = holes) {
-        cyl_x_at(HORN_HOLE_R * sin(a), HORN_HOLE_R * cos(a), M2_CLEAR / 2, xa0, xa1);
-        cyl_x_at(HORN_HOLE_R * sin(a), HORN_HOLE_R * cos(a), M2_HEAD / 2, s > 0 ? ARM_X0 + t : x0, s > 0 ? x1 : -ARM_X0 - t);
+    for (a = holes) cyl_x_at(HORN_HOLE_R * sin(a), HORN_HOLE_R * cos(a), M2_CLEAR / 2, xa0, xa1);
+    cyl_x(HEAD_CLEAR / 2, xg0, xg1);
+    for (a = holes) cyl_x_at(HORN_HOLE_R * sin(a), HORN_HOLE_R * cos(a), M2_HEAD / 2, xg0, xg1);
+    if (merged) hull() {        // (round ways, as above, where one contour would reach a case screw's boss)
+        cyl_x(HEAD_CLEAR / 2, xw0, xw1);
+        for (a = holes) cyl_x_at(HORN_HOLE_R * sin(a), HORN_HOLE_R * cos(a), M2_HEAD / 2, xw0, xw1);
     }
 }
 

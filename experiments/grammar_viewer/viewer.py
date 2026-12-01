@@ -194,6 +194,7 @@ class GrammarViewer:
         the rigid body it moves with and its frame there (mm)."""
         import trimesh
 
+        from hand_sampler.cad import package as gcad_pkg
         from hand_sampler.cad import servo_mesh
 
         class _Set:
@@ -202,7 +203,7 @@ class GrammarViewer:
 
         pieces, colors, frames = {}, {}, {}
         for n, (body, M) in self.kit.part_frames().items():
-            path = self.kit.folder / "stl" / f"{n}.stl"
+            path = self.kit.folder / gcad_pkg.PARTS_DIR / f"{n}.stl"
             if path.exists():
                 pieces[n] = [trimesh.load(str(path), force="mesh")]
                 colors[n] = PRINTED_PALM_RGB if body[0] == "palm" else PRINTED_LINK_RGB

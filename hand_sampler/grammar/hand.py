@@ -540,6 +540,11 @@ def servo_poses(f: Finger) -> Tuple[str, ...]:
             a = tuple(f.joints[k].axis)
             if k == n - 1:
                 fl = _tip_pose_floor(a, poses[k])
+                if poses[k] != base[k] and f.joints[k].length >= _tip_pose_floor(a, base[k]) + mt.TIP_GRIP_MM:
+                    # a fingertip with the gel cot's grip keeps it when a servo moves in (2026-12-01: since the grip
+                    # left the servo floors on 11/30, a 50 mm fingertip took a flipped servo, 6 mm left to grip);
+                    # one without (a commercial fit's) takes the servo as before
+                    fl += mt.TIP_GRIP_MM
             else:
                 fl = _pose_floor(a, tuple(f.joints[k + 1].axis), poses[k], poses[k + 1])
             if f.joints[k].length < fl:

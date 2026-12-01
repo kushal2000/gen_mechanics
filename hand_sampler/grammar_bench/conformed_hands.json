@@ -8,42 +8,42 @@
    "fingers": [
     {
      "axis_deg": [
-      32.762,
-      29.122
+      8.882,
+      21.338
      ],
      "joint_mm": [
-      10.631,
-      4.618
+      13.405,
+      17.436
      ],
-     "map_rms_mm": 14.314,
-     "map_worst_mm": 32.627,
-     "tip_mm": 33.233
+     "map_rms_mm": 11.489,
+     "map_worst_mm": 15.088,
+     "tip_mm": 15.369
     },
     {
      "axis_deg": [
-      22.245,
-      54.049
+      4.056,
+      4.056
      ],
      "joint_mm": [
-      12.94,
-      4.949
+      1.586,
+      4.969
      ],
-     "map_rms_mm": 13.075,
-     "map_worst_mm": 23.887,
-     "tip_mm": 24.554
+     "map_rms_mm": 7.236,
+     "map_worst_mm": 7.988,
+     "tip_mm": 6.614
     },
     {
      "axis_deg": [
-      26.177,
-      26.177
+      4.458,
+      25.841
      ],
      "joint_mm": [
-      8.369,
-      22.797
+      2.858,
+      2.292
      ],
-     "map_rms_mm": 8.071,
-     "map_worst_mm": 13.054,
-     "tip_mm": 13.569
+     "map_rms_mm": 4.501,
+     "map_worst_mm": 9.266,
+     "tip_mm": 9.412
     },
     {
      "axis_deg": [
@@ -51,35 +51,35 @@
       2.039
      ],
      "joint_mm": [
-      5.165,
-      5.884
+      3.045,
+      4.213
      ],
-     "map_rms_mm": 12.622,
-     "map_worst_mm": 14.117,
-     "tip_mm": 10.418
+     "map_rms_mm": 5.531,
+     "map_worst_mm": 6.505,
+     "tip_mm": 4.49
     },
     {
      "axis_deg": [
       12.969,
-      3.712
+      3.573
      ],
      "joint_mm": [
-      9.399,
-      15.888
+      3.236,
+      19.972
      ],
-     "map_rms_mm": 10.282,
-     "map_worst_mm": 17.542,
-     "tip_mm": 17.741
+     "map_rms_mm": 10.73,
+     "map_worst_mm": 24.686,
+     "tip_mm": 25.502
     }
    ],
    "hand": {
     "fingers": [
      {
-      "facing": 30,
+      "facing": 0,
       "joints": [
        {
         "axis": [
-         30,
+         0,
          0
         ],
         "length": 60,
@@ -88,7 +88,7 @@
        {
         "axis": [
          30,
-         30
+         0
         ],
         "length": 40,
         "type": "coupled"
@@ -96,30 +96,6 @@
       ],
       "tilt": 0,
       "y": 60,
-      "z": 30
-     },
-     {
-      "facing": 30,
-      "joints": [
-       {
-        "axis": [
-         30,
-         30
-        ],
-        "length": 50,
-        "type": "hinge"
-       },
-       {
-        "axis": [
-         30,
-         -30
-        ],
-        "length": 50,
-        "type": "coupled"
-       }
-      ],
-      "tilt": 0,
-      "y": 20,
       "z": 60
      },
      {
@@ -127,10 +103,34 @@
       "joints": [
        {
         "axis": [
-         150,
+         0,
          0
         ],
-        "length": 80,
+        "length": 50,
+        "type": "hinge"
+       },
+       {
+        "axis": [
+         0,
+         0
+        ],
+        "length": 40,
+        "type": "coupled"
+       }
+      ],
+      "tilt": 0,
+      "y": 20,
+      "z": 50
+     },
+     {
+      "facing": 0,
+      "joints": [
+       {
+        "axis": [
+         0,
+         0
+        ],
+        "length": 50,
         "type": "hinge"
        },
        {
@@ -138,12 +138,12 @@
          150,
          0
         ],
-        "length": 33,
+        "length": 50,
         "type": "coupled"
        }
       ],
       "tilt": 0,
-      "y": -70,
+      "y": -60,
       "z": 40
      },
      {
@@ -167,7 +167,7 @@
        }
       ],
       "tilt": 0,
-      "y": -30,
+      "y": -20,
       "z": 50
      },
      {
@@ -178,7 +178,7 @@
          0,
          0
         ],
-        "length": 60,
+        "length": 50,
         "type": "hinge"
        },
        {
@@ -186,24 +186,24 @@
          60,
          0
         ],
-        "length": 80,
+        "length": 100,
         "type": "hinge"
        }
       ],
       "tilt": 0,
-      "y": 20,
-      "z": -40
+      "y": 30,
+      "z": -50
      }
     ],
     "grammar": "hand_grammar/2.0",
     "palm_joints": []
    },
    "id": "ability_right",
-   "max_axis_deg": 54.049,
-   "max_joint_mm": 22.797,
-   "max_map_rms_mm": 14.314,
-   "max_map_worst_mm": 32.627,
-   "max_tip_mm": 33.233,
+   "max_axis_deg": 25.841,
+   "max_joint_mm": 19.972,
+   "max_map_rms_mm": 11.489,
+   "max_map_worst_mm": 24.686,
+   "max_tip_mm": 25.502,
    "name_map": {
     "f0_j0": "index_q1",
     "f0_j1": "index_q2",
@@ -221,26 +221,26 @@
     "middle_q2: coupled x1.06 to middle_q1 in the URDF; x1.1 to the joint before it here",
     "pinky_q2: coupled x1.06 to pinky_q1 in the URDF; x1.1 to the joint before it here",
     "ring_q2: coupled x1.06 to ring_q1 in the URDF; x1.1 to the joint before it here",
-    "scaled up 1.35 x so Feetech servos fit (servo link lengths, no collisions)"
+    "scaled up 1.4 x so Feetech servos fit (servo link lengths, no collisions)"
    ],
    "palm_T": [
     [
      -0.022765062,
      -0.999450095,
      0.024109308,
-     0.001760886
+     0.001808245
     ],
     [
      0.976092269,
      -0.027434295,
      -0.215618276,
-     -0.003916404
+     -0.003901739
     ],
     [
      0.216161128,
      0.018624346,
      0.976180055,
-     0.08872656
+     0.091289632
     ],
     [
      0.0,
@@ -252,19 +252,19 @@
    "palm_axis_deg": [],
    "palm_joint_mm": [],
    "q_off": [
-    0.34915039,
-    0.384065429,
-    0.447033498,
-    0.491736847,
-    0.336045811,
-    0.369650392,
-    0.181931998,
-    0.200125198,
-    -0.174242726,
-    0.572588677
+    0.315048235,
+    0.346553058,
+    0.148707441,
+    0.163578185,
+    0.161269491,
+    0.17739644,
+    0.163635442,
+    0.179998986,
+    -0.187955798,
+    0.530567745
    ],
-   "root_out_of_plate_mm": -15.32,
-   "scale": 1.35,
+   "root_out_of_plate_mm": -15.88,
+   "scale": 1.4,
    "section": [],
    "source_sha256": "64b393cd404a8e058a3ec575d59ca2f7955d337c13bb6d6d5d50928dd522673f",
    "thumbs": [

@@ -47,7 +47,7 @@ class Screw:
 
 
 M2_BOX = Screw("M2 x 3.5 pan head (in the servo box)", 2.0, 3.5, 3.5, 1.4, 2.4, 1.7)
-M2X5 = Screw("M2 x 5 pan head", 2.0, 5.0, 3.5, 1.4, 2.4, 1.7)
+M2X4 = Screw("M2 x 4 pan head", 2.0, 4.0, 3.5, 1.4, 2.4, 1.7)     # Martin, 12/01: the screws are 4 mm (M2 x 5 until then)
 M3X10 = Screw("M3 x 10 socket head", 3.0, 10.0, 5.5, 3.0, 3.4, 2.6)
 M4X50 = Screw("M4 x 50 socket head", 4.0, 50.0, 7.0, 4.0, 4.5, 3.4)
 

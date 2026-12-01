@@ -163,17 +163,21 @@ def test_servo_poses_turn_the_fewest():
     the one with the fewest turned (standing on the finger's back), then the
     fewest flipped (lying along the link after their joint); the lengths a
     finger may take do not change."""
-    f = _finger(0, 40, joints=((BEND, 50), (BEND, 40), (BEND, 50)))
+    f = _finger(0, 40, joints=((BEND, 50), (BEND, 40), (BEND, 60)))
     assert servo_poses(f) == ("lying", "lying", "flipped")                  # 40 mm: two yokes, the body in the tip
+    f = _finger(0, 40, joints=((BEND, 50), (BEND, 40), (BEND, 50)))
+    assert servo_poses(f) == ("lying", "lying", "turned")                   # a 50 mm tip keeps its cot's grip (12/01)
     f = _finger(0, 40, joints=((BEND, 50), (BEND, 40), (BEND, 40)))
     assert servo_poses(f) == ("lying", "lying", "turned")                   # a 40 mm tip cannot hold the body (50)
     f = _finger(0, 40, joints=((BEND, 50), (BEND, 30), (BEND, 50)))
     assert servo_poses(f) == ("lying", "lying", "turned")                   # 30 mm: two yokes need 31
-    f = _finger(0, 40, joints=((BEND, 50), (BEND, 40), (BEND, 50), (BEND, 50)))
+    f = _finger(0, 40, joints=((BEND, 50), (BEND, 40), (BEND, 50), (BEND, 60)))
     assert servo_poses(f) == ("lying", "lying", "flipped", "flipped")       # a cradle and a yoke in 50 mm
+    f = _finger(0, 40, joints=((BEND, 50), (BEND, 40), (BEND, 50), (BEND, 50)))
+    assert servo_poses(f) == ("lying", "lying", "turned", "lying")          # the 50 mm tip keeps its grip (12/01)
     f = _finger(0, 40, joints=((BEND, 50), (BEND, 40), (BEND, 60), (BEND, 40)))
     assert servo_poses(f) == ("lying", "lying", "flipped", "lying")         # two cradles in 60 mm
-    f = _finger(0, 40, joints=((BEND, 70), (BEND, 40), (TWIST, 30), (BEND, 40), (BEND, 50)))
+    f = _finger(0, 40, joints=((BEND, 70), (BEND, 40), (TWIST, 30), (BEND, 40), (BEND, 60)))
     assert servo_poses(f) == ("lying", "lying", "lying", "turned", "flipped")   # 30 mm after a twist: turned
 
 
@@ -189,7 +193,8 @@ def test_allowed_lengths_follow_the_motor_floors():
     assert not any(turned_servo(f, j) for j in range(4))
     b = _finger(0, 40, joints=((BEND, 40), (BEND, 40), (BEND, 50)))        # 40 mm links turn the bend servos after them
     assert [turned_servo(b, j) for j in range(3)] == [False, True, True]
-    assert servo_poses(b) == ("lying", "turned", "flipped")                 # where a link has room, one flips instead
+    assert servo_poses(b) == ("lying", "flipped", "turned")                 # where a link has room, one flips instead
+    # (the middle one: the 50 mm fingertip keeps its cot's grip, 12/01)
     assert [allowed_lengths(b, j, True, 90)[0] for j in range(3)] == [27, 34, 40]
     # the grammar's own limits: every 10 mm, and every servo length off the grid
     assert allowed_lengths(f, 0, False, 90) == [0, 10, 20, 30, 40, 41] + grid

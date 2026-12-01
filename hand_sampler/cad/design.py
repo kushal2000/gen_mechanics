@@ -43,7 +43,7 @@ from scipy.spatial import ConvexHull, QhullError
 
 from hand_sampler.grammar import derive as dv
 from hand_sampler.grammar import motor as mt
-from hand_sampler.grammar.hand import (MOUNT_DEPTH_MM, PLATE_HALF_MM, SEAM_MM, Hand, crossing_link, cut_side_mm,
+from hand_sampler.grammar.hand import (PLATE_HALF_MM, SEAM_MM, Hand, crossing_link, cut_side_mm,
                                       finger_section)
 
 from .servo import HL3915
@@ -58,6 +58,7 @@ BRIDGE_HALF_MM = 9.5         # a U's bridge, either side of the axis across the 
 ARM_X0 = 14.5                 # an arm's inner face from the servo's mid-plane, on its horn's face (Martin, 11/04: 29 mm inside, snug)
 ARM_MM = 3.0                  # each arm of a yoke, on either horn (Martin, 11/03: both alike; the idler's was 2 mm)
 CASE_CLEAR, PART_CLEAR, WALL, FIT = 0.5, 1.0, 2.0, 0.2
+BUTT_FIT = 0.6                # in the palm, a slid-in case's end to the wall it stops at (library BUTT_FIT)
 HORN_HOLES_DRIVEN = (45.0, 135.0, 225.0, 315.0)   # degrees from +Z about X (the 12 mm circle)
 HORN_HOLES_IDLER = (45.0, 135.0, 225.0, 315.0)     # four screws on every horn (Martin, 10/26); it has 8, every 45 degrees
 SCREWDRIVER_MM = 25.0         # an arm screw's screwdriver way out from the arm (library SCREWDRIVER_REACH)
@@ -129,22 +130,10 @@ GAP_FILL_MM = 8.0
 """Gaps narrower than this between what stands under the face (the wall,
 housings, pocket walls, ribs) are filled solid (Martin, 10/30: material, not
 slots)."""
-MOUNT_R_MM = 22.0
-"""The back mount (Martin, 11/04: "add a simple back mount"; neither the
-mount nor the board has any say in a hand's fit): the grammar's mount, a
-column at the palm's origin standing `MOUNT_DEPTH_MM` (40 mm) behind the
-back face (the plan of 10/23: "the hand's 40 mm column bolts to whichever
-disc"), 44 mm across, rooted in a boss through the tray up into the plate
-(less the case screws' lanes and whatever the palm gives way to). Four M5
-heat-set inserts in its end on a 31.5 mm circle (ISO 9409-1-31.5-4-M5,
-whose flange is 40 mm across) take an arm's flange or an adapter to one.
-Where something stands or turns behind the back face across the column,
-there is no column and the inserts go into the boss from the back face,
-the pattern turned (5 degree steps) to keep as much material round them as
-it can (`MOUNT_WALL_MM`)."""
-MOUNT_PCD_MM = 31.5
-MOUNT_INSERT_MM = (6.4, 11.0)     # an M5 heat-set insert's hole: across, deep from the back face
-MOUNT_WALL_MM = 1.5               # less material than this round an insert is noted
+# No back mount (Martin, 12/01: "forget the threaded inserts and focus on the hand itself"). Until then four M5
+# heat-set inserts on ISO 9409-1-31.5 stood at the end of the grammar's 40 mm column behind the palm ("we dont need
+# this long ass tall cylinder"), and in the palm's back face the base servos' pockets and screwdrivers' ways left
+# them 1 mm of plastic at best (LEAP); the simulator still mounts the hand at that column's end.
 BOARD_MM = (69.5, 38.0)
 """The board (Palm Hub rev B.2, every part on its top side, its back flat)
 lies on the palm's back face, screwed to four standoffs where it finds room
@@ -152,8 +141,7 @@ lies on the palm's back face, screwed to four standoffs where it finds room
 it, if not ... just assume the board will be floating"): inside the palm's
 outline, its standoffs clear of the pockets, the servos and their ways in
 and the case screws' lanes, the board and the room in front of its plugs
-clear of the back mount's flange and of what stands or turns behind the
-back face (`_board_spot`). Board coordinates as its mechanical README: from
+clear of what stands or turns behind the back face (`_board_spot`). Board coordinates as its mechanical README: from
 its corner at the USB-C, x along the long edge, y toward CH1-CH3."""
 BOARD_HOLES = ((2.6, 2.6), (66.9, 2.6), (2.6, 35.4), (66.9, 35.4))
 BOARD_PLUGS = (((33.0, 38.0), (64.0, 46.0)),      # the room the plugs and their cables need: CH1-CH3 (8 mm),
@@ -167,9 +155,22 @@ NEAR_HOLES = ((-7.5, -8.0), (-7.5, 8.0))  # the idler face's other two (a flange
 DRIVER_R_MM = 2.0
 """The way a case screw's screwdriver takes (the checks' 3.2 mm shaft, with
 room), along the servo's axis from either side plate (a flange cup's servo:
-from its idler face): the back mount and the board's standoffs leave it
-clear, run on past the column's end so a long-shafted driver passes."""
+from its idler face): the board's standoffs leave it clear."""
 LANE_MM = (30.0, 5.0)         # a lying servo's case screws: a screwdriver's way along its axis (reach, half-width)
+CONTOUR_R_MM = 6.0 + 2.2      # an arm's one contour over its screws: how far it reaches from the axis (library
+                              # HORN_HOLE_R + M2_HEAD / 2), along the screwdriver's way through other walls
+CONTOUR_X_MM = (ARM_X0 + ARM_MM + 1.0, ARM_X0 + ARM_MM + 25.0)   # from 1 mm past the arm's face (library SCREWDRIVER_REACH)
+BOSS_R_MM = 3.5               # a case screw's boss (checks._bosses)
+TONGUE_MM = ((ARM_X0 + 0.5, ARM_X0 + 12.0), (8.0, 26.0), 3.0)
+"""A finger's abduction stop (`Design._end_stops`), in the servo's frame: the
+tongue on the pivoting part, along the axis (from the driven horn's face, in
+the crossing's plate, whose arm disc it starts in: on a side mount it stood
+apart from the rest), out from the axis toward the base link, and its
+half-width across."""
+LUG_MM = ((13.0, 30.0), (ARM_X0 - 1.0, ARM_X0 + ARM_MM))
+"""The lugs on the base link the tongue meets (servo frame): out from the axis
+toward the base link, and across either side, from the arms of its own U."""
+LUG_PAST_MM = 4.0             # a lug runs this far past the tongue both ways along the axis
 CAP_SHARE = 0.25
 """A lying base servo's face stops along its trim line, out to the palm's
 outline, where what lies ahead of the line is at most this share of the
@@ -346,6 +347,26 @@ class ServoSpot:
         return self.yoke == "u"
 
 
+def _contour_clear(y: "ServoSpot", s: int, cases: List["ServoSpot"]) -> bool:
+    """Whether arm `s` of yoke `y` takes one contour over its screws and the
+    centre (Martin, 12/01: four round ways and a centre one were "awkward,
+    just make it one large contour"), the screwdriver's way through it clear
+    of every case screw's boss of the servos `cases` the same part holds;
+    else round ways (a wide way cut into a neighbouring housing's bosses)."""
+    Si = np.linalg.inv(y.S_child)
+    t = np.linspace(0.0, 2.0 * math.pi, 12, endpoint=False)
+    for c in cases:
+        for yy, zz in FAR_HOLES + (NEAR_HOLES if c.flange else ()):
+            for side in ((-1,) if c.flange else (1, -1)):
+                P = np.array([[side * xx, yy + r * math.cos(a), zz + r * math.sin(a), 1.0]
+                              for xx in (11.6, 12.6, 13.6) for r in (0.0, BOSS_R_MM) for a in (t if r else [0.0])])
+                Q = (Si @ c.S_parent @ P.T).T
+                along, rad = s * Q[:, 0], np.hypot(Q[:, 1], Q[:, 2])
+                if np.any((along >= CONTOUR_X_MM[0]) & (along <= CONTOUR_X_MM[1]) & (rad <= CONTOUR_R_MM)):
+                    return False
+    return True
+
+
 def _servo_frame(a: np.ndarray, v: np.ndarray, origin: np.ndarray, flip: bool) -> np.ndarray:
     a, v = np.asarray(a, float), np.asarray(v, float)
     w = np.cross(a, v)
@@ -438,6 +459,7 @@ class Part:
     holds: List[ServoSpot] = field(default_factory=list)  # servos whose case it holds
     carries: List[ServoSpot] = field(default_factory=list)  # servos whose horns it holds (two where the next is flipped)
     clip: Optional[str] = None                 # a convex body the part stays inside (its simulator body, grown)
+    stops: List[str] = field(default_factory=list)       # links: an abduction stop's tongue, past the clip (`_end_stops`)
     swept_by: Dict[int, List[str]] = field(default_factory=dict)   # palm parts: each finger's sweeps
     kept: List[Tuple[int, str]] = field(default_factory=list)      # palm parts: (finger, pocket walls kept from other fingers)
     tunnels: List[str] = field(default_factory=list)                # screwdrivers' ways in (never through a kept housing)
@@ -458,6 +480,8 @@ class Part:
         solid = "union() {\n        " + ("\n        ".join(self.positive) or "cube(0.001);") + "\n        }"
         if self.clip:
             solid = f"intersection() {{\n    {solid}\n    {self.clip}\n    }}"
+        if self.stops:
+            solid = "union() {\n    " + solid + "\n    " + "\n    ".join(self.stops) + "\n    }"
         reliefs = "union() {\n    " + "\n    ".join(self.relief) + "\n    }" if self.relief else ""
         pieces = f"difference() {{\n    solid_{n}();\n    reliefs_{n}();\n    }}" if self.relief else f"solid_{n}();"
         neg = "\n    ".join(self.negative + [x for xs in self.swept_by.values() for x in xs] + self.tunnels)
@@ -683,7 +707,6 @@ class Design:
         self.entry: Dict[Tuple, int] = {}         # a palm-held servo's way in: from its front (-1) or its back (+1)
         self.tunnelled: List[Tuple] = []          # servos whose case screws are reached through a tunnel (`_screw_ways`)
         self.notes: List[str] = []                # what the design had to give up (the checks report them)
-        self.mount: Optional[Dict] = None         # the back mount's inserts: turned from 45 degrees, material round them
         self.board: Optional[Dict] = None         # where the board lies on the palm's back (`_board_spot`), or None
         pose = dv.fk(hand)
         for i, f in enumerate(hand.fingers):
@@ -695,7 +718,7 @@ class Design:
                 self.parts[("link", i, j)] = Part(f"f{i}_l{j}" if j < len(f.joints) - 1 else f"f{i}_tip",
                                                   ("link", i, j), Tl)
         self.parts[("palm", -1)] = Part("palm", ("palm", -1), np.eye(4))
-        self.extras: List[Part] = []          # parts fixed to the main palm (the bay and the mount: later)
+        self.extras: List[Part] = []          # parts fixed to the main palm (the bay: later)
         h = hinge_servo(hand)
         if h is not None:
             self.servos[h.key] = h
@@ -709,6 +732,7 @@ class Design:
         self._palm(-1)
         if h is not None:
             self._palm(0)
+        self._end_stops()
         self._sweeps()
 
     # ---------------------------------------------------------------- links
@@ -923,7 +947,8 @@ class Design:
             swung = ([(nxt, mt.swept_front_mm(fg.axes[j + 1], nxt.turned) + CASE_CLEAR)]
                      if y.yoke == "crossing" and nxt.yoke == "u" else [])
             self._horn_holes(y, cases, swung)
-            part.negative += [f"{S} arm_keepout({s}, {list(y.holes[s])});" for s in ((1, -1) if y.yoke == "u" else (1,))]
+            part.negative += [f"{S} arm_keepout({s}, {list(y.holes[s])}, {str(_contour_clear(y, s, cases)).lower()});"
+                              for s in ((1, -1) if y.yoke == "u" else (1,))]
         for c in cases:
             Sc = mm(c.S_parent)
             part.tunnels.append(f"{Sc} case_screw_tunnels(40, {str(c.flange).lower()});")
@@ -1205,11 +1230,12 @@ class Design:
                        for o in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1))]
                 behind.append(_ccw(dv._hull2d(np.vstack(pts))))
             ch, back = (0, 80) if from_back else ((80, 0) if (crossing or not at_plate) else (CRADLE_CHANNEL_MM, 0))
-            keepout = f"{Sp} housing_keepout({str(sp.yoke != 'u').lower()}, {sp.cable}, {ch}, {back}, PALM_FIT);"
+            keepout = f"{Sp} housing_keepout({str(sp.yoke != 'u').lower()}, {sp.cable}, {ch}, {back}, PALM_FIT, BUTT_FIT);"
             part.negative.append(keepout)
             # (the case, its horns' keyholes and its way in, seen from the face: no insert or standoff goes there)
             r = HL3915.horn_r + PART_CLEAR
-            ways = [(np.array([-11.5 - FIT, -9.5 - FIT - ch, -10.0 - FIT]), np.array([11.5 + FIT, 24.5 + FIT + back, 10.0 + FIT])),
+            ways = [(np.array([-11.5 - FIT, -9.5 - (ch or BUTT_FIT), -10.0 - FIT]),
+                     np.array([11.5 + FIT, 24.5 + (back or BUTT_FIT), 10.0 + FIT])),
                     (np.array([-ARM_X0 - ARM_MM - 1.0, -r - ch, -r]), np.array([ARM_X0 + ARM_MM + 1.0, r + back, r]))]
             case_voids += self._footprints(sp.S_parent, ways, xb, x0)
             r = DRIVER_R_MM
@@ -1299,11 +1325,10 @@ class Design:
         back: List[Piece] = []
         stops: List[np.ndarray] = []
         if sec == -1:
-            # the back mount and the board's standoffs: the ribs end on them, the fills join them
+            # the board's standoffs: the ribs end on them, the fills join them
             back, outl = self._back(part, outline, x0, voids + case_voids, lanes, behind, drivers)
             walls += outl
             owners += [("back",)] * len(outl)
-            stops += outl[:1]
         ribs, feet = self._ribs(outline, x0, walls, voids + housings + stops, lanes)
         inside = ribs + self._fills(outline, x0, walls + feet, voids, lanes) + back
         pieces += bridge_up
@@ -1996,20 +2021,17 @@ class Design:
 
     def _back(self, part: Part, outline: np.ndarray, x0: float, cuts, lanes, behind,
               drivers) -> Tuple[List[Piece], List[np.ndarray]]:
-        """The palm's back (Martin, 11/04): the back mount (`MOUNT_R_MM`) and,
-        where the board finds room (`_board_spot`), its four standoffs; else
-        the board floats on its cables (a note). `cuts`: the pockets, the
-        servos' cases and their ways in, seen from the face; `behind`: what
-        stands or turns behind the back face; `drivers`: the case screws'
-        screwdrivers' ways (boxes in their servos' frames), which the mount
-        leaves clear (`DRIVER_R_MM`). The pieces and their outlines (y, z),
-        the boss's first; the inserts and screw holes go into
-        `part.negative`."""
+        """The palm's back (Martin, 11/04): where the board finds room
+        (`_board_spot`), its four standoffs; else the board floats on its
+        cables (a note). `cuts`: the pockets, the servos' cases and their ways
+        in, seen from the face; `behind`: what stands or turns behind the back
+        face; `drivers`: the case screws' screwdrivers' ways (boxes in their
+        servos' frames), which the standoffs leave clear (`DRIVER_R_MM`). The
+        pieces and their outlines (y, z); the screw holes go into
+        `part.negative`. No back mount (12/01)."""
         import manifold3d as m3
 
         xb, xt = -PLATE_HALF_MM, x0 + REACH_MM
-        tray = m3.CrossSection([_ccw(outline).tolist()])
-        plate = tray.offset(-PLATE_ROUND_MM, m3.JoinType.Miter).offset(PLATE_ROUND_MM, m3.JoinType.Round, 2.0, 32)
         cuts = [_ccw(q) for q in cuts]
 
         def circle(c, r: float, n: int = 32) -> np.ndarray:
@@ -2025,8 +2047,6 @@ class Design:
             P = "[" + ",".join(f"[{float(y):.3f},{float(z):.3f}]" for y, z in pts) + "]"
             return lambda gg, P=P, paths=str(paths): f"prism_yz({P}, {paths}, {lo}, {xt}, {gg});"
 
-        carve = " ".join(f"{mm(S)} cyl_x_at({(lo[1] + hi[1]) / 2.0:.3f}, {(lo[2] + hi[2]) / 2.0:.3f}, {DRIVER_R_MM}, "
-                         f"{lo[0]:.3f}, {hi[0]:.3f});" for S, lo, hi in drivers)
 
         def ways_between(xa: float, xz: float, reach: float = math.inf) -> List[np.ndarray]:
             # the screwdrivers' ways between palm x = xa and xz (the first `reach` mm of each), seen from the face
@@ -2042,81 +2062,9 @@ class Design:
 
         pieces: List[Piece] = []
         outl: List[np.ndarray] = []
-        d, h = MOUNT_INSERT_MM
-        end = xb - MOUNT_DEPTH_MM
-        far = [_ccw(q) for q in ways_between(end - 1.0, end + h)]
-        disc = circle((0.0, 0.0), MOUNT_R_MM, 64)
-        O = _ccw(outline)
-
-        def turned(c, region, near) -> Tuple[float, int, np.ndarray]:
-            # the inserts round c turned to keep the most material round them: (room to the nearest cut, turn, centres)
-            best = None
-            for rot in range(0, 90, 5):
-                ts = np.radians(rot + 45.0 + 90.0 * np.arange(4))
-                P = np.asarray(c) + 0.5 * MOUNT_PCD_MM * np.column_stack([np.cos(ts), np.sin(ts)])
-                room = min([_depth_in(p, region) for p in P] + [self._dist_out(p, q) for p in P for q in near])
-                if best is None or room > best[0] + 1e-9:
-                    best = (room, rot, P)
-            return best
-
-        # the column at the origin, given way where something stands or turns behind the palm across it, as long as
-        # its inserts keep their material and half of it is left; else the nearest place clear of all that, wholly
-        # inside this palm part; else no column, the inserts in the boss from the back face
-        hit = [q for q in behind if _overlap2d(disc, q) > 0.5]
-        left = m3.CrossSection([disc.tolist()])
-        for q in hit:
-            left = left - m3.CrossSection([q.tolist()])
-        at, best = None, turned((0.0, 0.0), [disc], far + hit)
-        if best[0] - d / 2.0 >= MOUNT_WALL_MM and left.area() >= 0.5 * math.pi * MOUNT_R_MM ** 2:
-            at = np.zeros(2)
-        else:
-            for r in np.arange(2.0, 80.0, 2.0):
-                for t in np.linspace(0.0, 2.0 * math.pi, max(8, int(math.pi * r)), endpoint=False):
-                    c = r * np.array([math.cos(t), math.sin(t)])
-                    # (all of it on this palm part: a column crossing a cut met the part beyond it as that turned)
-                    if self._dist_out(c, O) <= -MOUNT_R_MM and all(_overlap2d(disc + c, q) <= 0.5 for q in behind):
-                        at = c
-                        break
-                if at is not None:
-                    break
-            if at is not None:
-                best = turned(at, [disc + at], far)
-                self.notes.append(f"the back mount stands {float(np.linalg.norm(at)):.0f} mm off the palm's centre (at "
-                                  f"y {at[0]:.0f}, z {at[1]:.0f}; the simulator mounts the hand at the centre): a finger "
-                                  f"turns or a servo goes in behind the palm there")
-        ring = disc + (at if at is not None else 0.0)
-        boss = m3.CrossSection([ring.tolist()]) ^ plate
-        for q in lanes:
-            boss = boss - m3.CrossSection([_ccw(q).tolist()])
-        loops = [np.asarray(q, float) for q in boss.to_polygons()]
-        if boss.area() > 1.0:
-            box = prism(loops, xb)
-            pieces.append(lambda gg, box=box: f"difference() {{ {box(gg)} {carve} }}")
-            outl += [q for q in loops if _area2d(q) > 0.0]
-        if at is None and boss.area() > 1.0:
-            self.notes.append("no room behind the palm for the back mount's column: its inserts go into the palm's "
-                              "back face")
-            best = turned((0.0, 0.0), loops, cuts + [_ccw(q) for q in ways_between(xb - 1.0, xb + h)])
-        if at is None and boss.area() <= 1.0:
-            self.notes.append("the palm has no room for the back mount at its origin")
-        else:
-            room, rot, P = best
-            x_in = end if at is not None else xb
-            if at is not None:
-                cy, cz = at
-                pieces.append(lambda gg: (f"difference() {{ cyl_x_at({cy:.3f}, {cz:.3f}, {MOUNT_R_MM} + ({gg}), "
-                                          f"{end} - ({gg}), {xb + REACH_MM} + ({gg}), $fn = 64); {carve} }}"))
-            ways = sum(_overlap2d(ring, q) > 0.5 for q in ways_between(end, xb - 0.5)) if at is not None else 0
-            self.mount = {"column": at is not None, "at": [round(float(v), 1) for v in (at if at is not None else (0, 0))],
-                          "turn_deg": rot, "wall_mm": round(room - d / 2.0, 1), "ways": ways}
-            if room - d / 2.0 < MOUNT_WALL_MM:
-                self.notes.append(f"the back mount's inserts keep {max(room - d / 2.0, 0.0):.1f} mm of material "
-                                  f"round them (a pocket, a servo or its way in, a screwdriver's way, or the mount's edge)")
-            part.negative += [f"cyl_x_at({y:.3f}, {z:.3f}, {d / 2.0}, {x_in - 1.0}, {x_in + h});" for y, z in P]
         # (the standoffs leave a screwdriver as much room as a lane does: the checks' 25 mm shaft, and a little)
         ways = ways_between(xb - STANDOFF_MM[1], x0, LANE_MM[0])
-        self.board = self._board_spot(outline, cuts + [_ccw(q) for q in lanes + ways], [_ccw(q) for q in behind],
-                                      np.array(self.mount["at"]) if self.mount else np.zeros(2))
+        self.board = self._board_spot(outline, cuts + [_ccw(q) for q in lanes + ways], [_ccw(q) for q in behind])
         if self.board is None:
             self.notes.append("the board finds no room on the palm's back: it floats on its cables")
         else:
@@ -2128,18 +2076,18 @@ class Design:
                 part.negative.append(f"cyl_x_at({y:.3f}, {z:.3f}, {d / 2.0}, {xb - out - 1.0}, {xb - out + h});")
         return pieces, outl
 
-    def _board_spot(self, outline: np.ndarray, cuts, behind, mount: np.ndarray) -> Optional[Dict]:
+    def _board_spot(self, outline: np.ndarray, cuts, behind) -> Optional[Dict]:
         """Where the board lies on the palm's back (`BOARD_MM`): turned in 15
         degree steps, its centre on a 2 mm grid, its standoffs inside the
         outline and 0.5 mm clear of `cuts`, the board reaching at most
         `BOARD_OVER_MM` past the outline, the board and the room in front of
-        its plugs 2 mm clear of the back mount's column and clear of `behind`
+        its plugs clear of `behind`
         (where a finger turns behind the palm, past its edge too); of those,
         the one nearest the palm's origin. Its centre, angle (the board's x
         from the palm's y), holes (y, z) and the way its USB-C edge faces, or
         None. Seen from the face the board is mirrored (its top faces away).
-        The servos stand round the palm's edge and the column in its middle,
-        so on most hands there is no such place (LOG, 11/04)."""
+        The servos stand round the palm's edge, so on most hands there is no
+        such place (LOG, 11/04)."""
         O = _ccw(outline)
         E = [(a, nrm / np.linalg.norm(nrm)) for a, _, nrm in _edges(O)]
         lo, hi = O.min(axis=0) - BOARD_OVER_MM, O.max(axis=0) + BOARD_OVER_MM
@@ -2148,7 +2096,6 @@ class Design:
         mid = np.array(BOARD_MM) / 2.0
         r_s = STANDOFF_MM[0] / 2.0
         rects = [((0.0, 0.0), BOARD_MM)] + list(BOARD_PLUGS)
-        flange = MOUNT_R_MM + 2.0
 
         def depth(P, Q):
             # signed distance outside a convex ccw polygon Q (a lower bound past its corners), for points P (..., 2)
@@ -2167,12 +2114,6 @@ class Design:
             ok = np.max(np.stack([(corners - a) @ n for a, n in E]), axis=0).max(axis=1) <= BOARD_OVER_MM
             holes = place(BOARD_HOLES)
             ok &= np.max(np.stack([(holes - a) @ n for a, n in E]), axis=0).max(axis=1) <= -r_s
-            # the column's axis in the board's frame, and how far each rectangle keeps from it
-            q = (mount - C) @ M + mid
-            for (x0, y0), (x1, y1) in rects:
-                dx = np.maximum(np.maximum(x0 - q[:, 0], q[:, 0] - x1), 0.0)
-                dy = np.maximum(np.maximum(y0 - q[:, 1], q[:, 1] - y1), 0.0)
-                ok &= np.hypot(dx, dy) >= flange
             idx = np.flatnonzero(ok)                              # the rest only where these leave room
             for Q in cuts:
                 if len(idx):
@@ -2228,6 +2169,39 @@ class Design:
                     parent.relief.append(stmt)
             if sp.yoke == "crossing":
                 self._crossing_sweeps(sp)
+
+    def _end_stops(self) -> None:
+        """A finger's abduction stops (Martin, 12/01: "can we please have it
+        on all the fingers so abduction isnt too crazy", of a ridge on one
+        finger's base link that the pivoting part "can kind of slide over").
+        The pivoting part's face toward the base link sweeps everything near
+        the servo's mid-plane over the range, so only its corners reach past
+        that, and a ridge left there is a sliver they ride over; and the base
+        link's nearest wall stands about 25 mm from the axis and 17.5 either
+        side, inside anything's sweep there. So the part after the joint gets
+        a tongue toward the part before it, on the mid-plane (`TONGUE_MM`,
+        servo frame), and the part before gets a lug either side (`LUG_MM`),
+        from the arms of its own U toward the axis: the relief over the range
+        (the tongue's sweep, the corners') carves each lug's face, which the
+        tongue meets a few degrees past either end of the range."""
+        (x0, x1), (y0, y1), hw = TONGUE_MM
+        (ly0, ly1), (lz0, lz1) = LUG_MM
+        for sp in self.servos.values():
+            if not (sp.yoke == "crossing" and sp.parent[0] == "link"
+                    and dv.joint_kind(self.hand, *sp.key[1:]) == "abduction"):
+                continue
+            child, parent = self.parts[sp.child], self.parts[sp.parent]
+            S = mm(sp.S_child)
+            piece: Piece = lambda g, S=S: (f"{S} box_lh([{x0} - ({g}), {y0} - ({g}), {-hw} - ({g})], "
+                                           f"[{x1} + ({g}), {y1} + ({g}), {hw} + ({g})]);")
+            child.pieces.append(piece)
+            child.stops.append(piece("0"))
+            Sp = mm(sp.S_parent)
+            for sgn in (1, -1):
+                z0, z1 = (lz0, lz1) if sgn > 0 else (-lz1, -lz0)
+                # (running LUG_PAST_MM past the tongue both ways along the axis, where only the corners turn, so the
+                # face the relief leaves stays joined to the U's arm: 1 mm left it an island on one finger)
+                parent.stops.append(f"{Sp} box_lh([{x0 - LUG_PAST_MM}, {ly0}, {z0}], [{x1 + LUG_PAST_MM}, {ly1}, {z1}]);")
 
     def _crossing_sweeps(self, sp: ServoSpot) -> None:
         """Across a 0 mm link (joints j and j + 1 at one point): the part

@@ -172,41 +172,42 @@ def test_every_part_renders_and_every_check_passes(name, tmp_path):
     import trimesh
 
     for n in kit.parts:
-        printed = trimesh.load(kit.folder / "print" / f"{n}.stl", force="mesh")     # its vertices joined, as a slicer
+        printed = trimesh.load(kit.folder / "stl" / f"{n}.stl", force="mesh")     # its vertices joined, as a slicer
         assert printed.is_watertight and len(printed.split(only_watertight=False)) == 1
-        P = np.asarray(printed.vertices)
-        across = max(np.ptp(P[:, :2] @ [np.cos(t), np.sin(t)]) for t in np.linspace(0.0, np.pi, 12, endpoint=False))
-        assert abs(printed.bounds[0, 2]) < 1e-6 and printed.extents[2] <= across + 1e-6     # never on its long side
+        assert abs(printed.bounds[0, 2]) < 1e-6                                     # on the bed
         solids, faces, _, closed = _step_shell(kit.folder / "step" / f"{n}.step")
         assert solids == 1 and faces > 0 and closed
 
 
-def test_each_part_prints_the_way_up_it_is_strongest():
-    """Print orientation (Martin, 11/06: for strength, not supports): a link
-    stands on the axis most of the torques it carries turn about (its own
-    joint's and every joint's beyond it), never on its long side; the palm
+def test_each_part_prints_with_its_fit_surfaces_free(tmp_path):
+    """Print orientation (Martin, 12/01: support on a fit surface "leaves
+    behind material that thickens the walls effectively making the screw
+    not go in"; 11/06: then strength): of the ways up tried, the least
+    support on fit surfaces (`package.fit_faces`: a socket's walls, a yoke
+    arm over its horn), then the link's length within its layers. A plain
+    bend fingertip lies with its U flat on the bed (up square to the joint's
+    axis and to the finger), next to nothing on its fit surfaces; the palm
     lies on its face."""
+    _openscad()
+    import trimesh
+
+    from hand_sampler.cad import scad, step
+
     h = kinds_hand()
     d = Design(h)
+    names = ["f1_tip", "palm"]
+    res = render.render_all(scad.write(d, tmp_path / "scad"), names, tmp_path / "parts")
+    by_name = {p.name: p for p in d.part_list()}
     ups = {}
-    for p in d.part_list():
-        if p.body[0] == "palm":
-            ups[p.name] = package.print_up(d, p, np.zeros((1, 3)))
-            continue
-        _, i, j = p.body
-        verts, _ = dv.shape_points(dv.link_shape_mm(h.fingers[i], j))     # the simulator's body stands in for the mesh
-        ups[p.name] = package.print_up(d, p, np.asarray(verts, float))
-    z, y = [0.0, 0.0, 1.0], [0.0, 1.0, 0.0]
-    assert np.allclose(ups["palm"], [1.0, 0.0, 0.0])
-    # bend, spread (a side mount), bend, twist: the bends carry most, the twist's axis runs along the fingertip
-    assert all(np.allclose(np.abs(ups[f"f0_l{j}"]), z) for j in range(3)) and np.allclose(np.abs(ups["f0_tip"]), z)
-    # a turned bend, then a bend fingertip
-    assert np.allclose(np.abs(ups["f1_l0"]), z) and np.allclose(np.abs(ups["f1_tip"]), z)
-    # a spread-only finger stands on the spread axis
-    g = _finger(0, 40, (("hinge", ABD, 60), ("hinge", ABD, 50)), facing=90, tilt=90)
-    dg = Design(Hand(fingers=(g, _finger(0, -40, BENDS, facing=180))))
-    p = dg.parts[("link", 0, 0)]
-    assert np.allclose(np.abs(package.print_up(dg, p, np.asarray(dv.link_box_mm(g, 0).corners(), float))), y)
+    for n in names:
+        assert res[n].ok
+        m = trimesh.Trimesh(*step.opened(*step.part_mesh(tmp_path / "parts" / f"{n}.stl")), process=False)
+        ups[n] = package.print_up(d, by_name[n], m)
+    assert np.allclose(np.abs(ups["palm"][0]), [1.0, 0.0, 0.0])
+    up, info = ups["f1_tip"]
+    sp = by_name["f1_tip"].carries[0]
+    assert sp.yoke == "u" and abs(float(up @ sp.S_child[:3, 0])) < 1e-6 and abs(float(up[0])) < 1e-6
+    assert info["fit_support_cm2"] < 1.0
 
 
 def _step_shell(path):
@@ -247,10 +248,10 @@ def test_the_parts_list_adds_up(tmp_path):
     used = package._count_screws(d)["box"]
     assert used <= HL3915.box_screws * n                      # the servos' own screws are enough
     arms = sum(2 if sp.yoke == "u" else 1 for sp in d.servos.values())
-    assert package._count_screws(d)["M2x5"] == 4 * arms                 # four on every arm (and crossing plate)
+    assert package._count_screws(d)["M2x4"] == 4 * arms                 # four on every arm (and crossing plate)
     steps = (kit.folder / "ASSEMBLY.md").read_text()
     assert "| 11 |" in steps and "CH1" in steps and "CH2" in steps
-    assert "M5 heat-set insert" in bom and "floats on its cables" in bom and "column" in steps
+    assert "M5 heat-set insert" not in bom and "floats on its cables" in bom and "M2 x 4" in steps
 
 
 def test_the_ribs_are_one_grid(monkeypatch):
@@ -325,33 +326,21 @@ def test_the_fills_under_the_face_leave_no_slit_and_no_sharp_inside_corner():
     assert (cs(box(70.0, 5.4 + D.REACH_MM + 0.1, 80.0, 20.0)) ^ U).area() < 0.01   # the lane past it, clear
 
 
-def test_the_back_mount_and_the_board():
-    """The back mount (Martin, 11/04): the grammar's mount column, 44 mm
-    across and 40 mm long, behind the main palm, its four M5 inserts in its
-    end 3 mm inside it. On the startup hand two case screws of finger 4's
-    base servo are driven through it (it leaves their ways clear), and the
-    board lies on the palm's back, its standoffs inside the outline and
-    clear of the column. A knuckle crossing at its base goes in from behind
-    with its finger on (its spread servo slid out behind the palm), so the
-    column keeps off its way in: it moves aside, wholly on the palm, where
-    there is room (a note); with none its inserts go into the back face (a
-    note). The board floats where its standoffs find no room (a note)."""
-    from hand_sampler.cad.design import MOUNT_INSERT_MM, MOUNT_R_MM, STANDOFF_MM, _ccw
+def test_the_board_on_the_palm_back():
+    """No back mount (Martin, 12/01: "forget the threaded inserts and focus
+    on the hand itself"): nothing on the palm's back but the board's
+    standoffs. On the startup hand the board lies there, its standoffs
+    inside the outline; where they find no room it floats on its cables (a
+    note)."""
+    from hand_sampler.cad.design import STANDOFF_MM, _ccw
 
     d = Design(startup_hand())
-    assert d.mount == {"column": True, "at": [0.0, 0.0], "turn_deg": 0, "wall_mm": 3.0, "ways": 2} and not d.notes
+    assert not hasattr(d, "mount") and d.board is not None
     palm = d.parts[("palm", -1)]
     for p in d.board["holes"]:
         assert Design._dist_out(np.array(p), _ccw(palm.face)) <= -STANDOFF_MM[0] / 2.0
-        assert np.hypot(*p) > MOUNT_R_MM + 2.0
-    assert sum(f", {MOUNT_INSERT_MM[0] / 2.0}, " in n for n in palm.negative) == 4
     knuckle = (("hinge", ABD, 0), ("hinge", FLEX, 50), ("hinge", FLEX, 40))
-    d = Design(Hand(fingers=(_finger(0, 40, knuckle), _finger(-80, -40, BENDS, facing=180),
-                             _finger(80, -40, BENDS, facing=180))))
-    assert d.mount["column"] and np.hypot(*d.mount["at"]) > MOUNT_R_MM and d.mount["wall_mm"] == 3.0
-    assert any("off the palm's centre" in n for n in d.notes)
     d = Design(Hand(fingers=(_finger(0, 40, knuckle), _finger(0, -40, BENDS, facing=180))))
-    assert not d.mount["column"] and any("back face" in n for n in d.notes)
     assert d.board is None and any("floats" in n for n in d.notes)
 
 
