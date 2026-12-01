@@ -951,7 +951,11 @@ class Design:
             swung = ([(nxt, mt.swept_front_mm(fg.axes[j + 1], nxt.turned) + CASE_CLEAR)]
                      if y.yoke == "crossing" and nxt.yoke == "u" else [])
             self._horn_holes(y, cases, swung)
-            part.negative += [f"{S} arm_keepout({s}, {list(y.holes[s])}, {str(_contour_clear(y, s, cases)).lower()});"
+            # (a fingertip keeps round ways: on a twist the way runs out through its whole length and its dome, where
+            # one contour opened a 12.8 mm hole under the gel cot, the dome 1.5 mm shorter; 12/01)
+            tip = j == len(self.hand.fingers[i].joints) - 1
+            part.negative += [f"{S} arm_keepout({s}, {list(y.holes[s])}, "
+                              f"{str(not tip and _contour_clear(y, s, cases)).lower()});"
                               for s in ((1, -1) if y.yoke == "u" else (1,))]
         for c in cases:
             Sc = mm(c.S_parent)
