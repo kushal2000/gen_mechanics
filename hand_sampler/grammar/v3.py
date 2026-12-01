@@ -70,16 +70,22 @@ def configure(variant: str) -> None:
     is a flexion. With equal ranges, flipping every kind of a finger and adding 90 deg to its roll is the same finger,
     so the last-joint rule drops the duplicate encoding and nothing else; it is the vendor classifier's convention
     (descriptors_v3.joint_kinds: flexion = parallel to the finger's last joint). Specs built under v4 say "V4"."""
-    global VARIANT
-    if variant not in ("v3", "v4", "v5", "v6", "v7", "v8", "v9"):
-        raise ValueError(f"grammar variant must be v3 - v9, got {variant!r}")
+    global VARIANT, BASE_PITCH_MM, LINKS_MM, ROLLS, SEED_ROLLS, EDGE_SPACINGS_MM
+    if variant not in ("v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10"):
+        raise ValueError(f"grammar variant must be v3 - v10, got {variant!r}")
     VARIANT = variant
+    # v10 (29 Nov 2026): the finer grids the exact commercial replicas need (see V10_NOTES); v3 - v9 keep theirs
+    BASE_PITCH_MM = 5 if variant == "v10" else 20
+    EDGE_SPACINGS_MM = (25, 30, 40) if variant == "v10" else (20, 30, 40)
+    LINKS_MM = tuple(range(15, 61, 5)) if variant == "v10" else (30, 40, 50)
+    ROLLS = tuple(range(-165, 181, 15)) if variant == "v10" else tuple(range(-150, 181, 30))
+    SEED_ROLLS = tuple(range(-90, 91, 15)) if variant == "v10" else (-90, -60, -30, 0, 30, 60, 90)
     KIND_RANGE_DEG["abd"] = (-30.0, 90.0) if variant in ("v4", "v5", "v6") else (-30.0, 30.0)
     # v7 (18 Nov 2026), from the replica-fidelity probes (a policy trained on the commercial hands, ~1 goal / episode on
     # them, scored ~0 on their grammar replicas until the replicas had real joint axes, real limits and the vendor
     # palm filtering): abduction back to +-30 deg, a twist ("roll", axis along the finger) joint allowed as a non-knuckle
     # finger's FIRST joint (Allegro's), and the palm filtered against each finger's first TWO links (build).
-    if variant in ("v7", "v8", "v9"):
+    if variant in ("v7", "v8", "v9", "v10"):
         KIND_RANGE_DEG["roll"] = (-30.0, 30.0)
     else:
         KIND_RANGE_DEG.pop("roll", None)
@@ -91,6 +97,32 @@ def configure(variant: str) -> None:
 # commercial replicas measure 58-71 mm. Layout cells are labelled by the spread of the facings (360 - the largest gap):
 # spread0-120 is the human-like, one-sided layout.
 PALM_MIN_WIDTH_MM = 50.0
+
+V10_NOTES = """v10 (29 Nov 2026, the user's call: make the commercial hands expressible). The exact replicas (vendor positions,
+lengths and axes in grammar parts, debug_outputs/coevolve/v9/commercial_exact_axes_canon) need what v9 cannot say:
+Wuji's 15 mm knuckle links and fanned facings (352/1/8/14 deg), its thumb's skewed CMC axes ((24, 38) and (120, -3) deg
+from the roll), LEAP's 19 / 22 / 62 mm thumb links, XHand's -75 deg roll, Tesollo's / Allegro's elevated and twist axes;
+and v9's snapped Wuji replica packed four fingers shoulder to shoulder (20 mm links on a 20 mm pitch, abduction blocked
+at 1 deg). v10 = v9 plus:
+  * facing, tilt and roll on a 15 deg grid (ANGLE_GRID_DEG; 30 before);
+  * bases on a 5 mm grid (BASE_PITCH_MM; 20 before) -- with 20 mm links and the 2 mm finger gap below, a 10 mm grid
+    leaves Wuji's 22.5 mm pitch only 30 mm; seeds' side-by-side spacings 25 / 30 / 40 mm (20 / 30 / 40 before);
+  * links 15-60 mm in 5 mm steps (LINKS_MM; 30 / 40 / 50 before), under 25 mm only as a finger's first link (a base
+    stub; all-15 mm fingers drew 22% stubs), the knuckle's 0 mm unchanged;
+  * any joint but the last may be SKEWED: its axis anywhere on the 30 deg grid relative to the finger's roll,
+    (roll + a, e) with e in -60..60 (kind "skew"; its range that of the nearest of flexion / abduction, kind_near), or a
+    twist (roll joint, e = +-90) at any position but the last; the last joint stays a flexion;
+  * solids of different fingers at least FINGER_GAP_MM = 2 mm apart at q = 0 (touching was allowed)."""
+FINGER_GAP_MM = 2.0
+SHORT_LINK_MM = 25           # v10: a link under this only as a finger's FIRST link (a base stub: Wuji 15, Allegro 16, XHand 18)
+SKEW_REL_DEG = (30, 60, 120, 150)          # v10 seeds / add_joint: a skew joint's azimuth past the roll (elevation 0)
+SKEW_EL_DEG = (-60, -30, 30, 60)           # ... or a flexion / abduction tipped toward the link by this much
+P_SKEW_SEED = 0.15                         # v10 seeds: each non-base, non-last joint skewed with this probability
+
+
+def angle_grid() -> int:
+    """The angle grid for facing / tilt / roll: 15 deg under v10, the grammar's 30 before."""
+    return 15 if VARIANT == "v10" else gh.GRID_DEG
 EDGE_DEPTHS_MM = (0, 20, 40, 60)          # v5: each base of a clustered layout set back by one of these (a curved row)
 
 
@@ -225,13 +257,36 @@ def axis_for(kind: str, roll: int) -> Tuple[int, int]:
 
 
 def kind_of(f, jt) -> str:
-    """'flex' / 'abd' relative to the finger's roll, or 'bad' (off the two lines, or tipped toward the link)."""
-    if jt.axis[1] == 90:
+    """'flex' / 'abd' relative to the finger's roll, or 'bad' (off the two lines, or tipped toward the link). v10: also
+    'roll' at elevation -90, and 'skew' for any other axis on the 30 deg grid with |elevation| <= 60."""
+    if jt.axis[1] == 90 or (VARIANT == "v10" and jt.axis[1] == -90):
         return "roll"
     if jt.axis[1] != 0:
+        if VARIANT == "v10" and int(jt.axis[1]) % 30 == 0 and abs(int(jt.axis[1])) <= 60 and int(jt.axis[0]) % 30 == 0:
+            return "skew"
         return "bad"
     rel = (int(jt.axis[0]) - roll_of(f)) % 180
+    if VARIANT == "v10" and rel not in (0, 90):
+        return "skew" if (int(jt.axis[0]) - roll_of(f)) % 30 == 0 else "bad"
     return "flex" if rel == 0 else ("abd" if rel == 90 else "bad")
+
+
+def kind_near(f, jt) -> str:
+    """v10: a joint's nearest kind -- 'roll' past 45 deg elevation, else 'flex' / 'abd' by the azimuth past the roll
+    (ties to flexion). Equal to kind_of for every non-skew joint."""
+    k = kind_of(f, jt)
+    if k != "skew":
+        return k
+    if abs(int(jt.axis[1])) > 45:
+        return "roll"
+    rel = (int(jt.axis[0]) - roll_of(f)) % 180
+    return "flex" if min(rel, 180 - rel) <= abs(rel - 90) else "abd"
+
+
+def range_kind(f, jt) -> str:
+    """The KIND_RANGE_DEG key a joint's limits come from: kind_of, or a skew joint's nearest kind (v10)."""
+    k = kind_of(f, jt)
+    return kind_near(f, jt) if k == "skew" else k
 
 
 def as_v3(f, roll: Optional[int] = None, width: Optional[int] = None, part: Optional[str] = None) -> Finger:
@@ -364,7 +419,8 @@ def clear(hand: gh.Hand, gap_mm: float = -CONTACT_TOL_MM) -> bool:
                     continue
                 if abs(ja - jb) == 2 and hand.fingers[ia].joints[lo + 1].length == 0:
                     continue                             # neighbours across a co-located knuckle
-            if gjk_distance(pa, pb) - ra - rb < gap_mm:
+            g = FINGER_GAP_MM if (VARIANT == "v10" and ia != ib) else gap_mm
+            if gjk_distance(pa, pb) - ra - rb < g:
                 return False
     return True
 
@@ -373,7 +429,7 @@ def clear(hand: gh.Hand, gap_mm: float = -CONTACT_TOL_MM) -> bool:
 def base_type(f: gh.Finger) -> str:
     j = f.joints
     if len(j) >= 2 and j[0].length == KNUCKLE_LINK_MM:
-        k0, k1 = kind_of(f, j[0]), kind_of(f, j[1])
+        k0, k1 = (kind_near(f, j[0]), kind_near(f, j[1])) if VARIANT == "v10" else (kind_of(f, j[0]), kind_of(f, j[1]))
         if (k0, k1) == ("flex", "abd"):
             return "knFA"
         if (k0, k1) == ("abd", "flex"):
@@ -395,17 +451,18 @@ def violations(hand: gh.Hand, slack_deg: float = 0.0, max_base_mm: float = BASE_
     for i, f in enumerate(hand.fingers):
         if not (MIN_JOINTS <= len(f.joints) <= MAX_JOINTS):
             out.append(f"finger {i}: {len(f.joints)} joints ({MIN_JOINTS}-{MAX_JOINTS})")
-        if f.facing % gh.GRID_DEG or f.tilt % gh.GRID_DEG:
-            out.append(f"finger {i}: facing / tilt off the {gh.GRID_DEG} deg grid")
+        if f.facing % angle_grid() or f.tilt % angle_grid():
+            out.append(f"finger {i}: facing / tilt off the {angle_grid()} deg grid")
         t = base_type(f)
         types.add(t)
         if t == "bad":
             out.append(f"finger {i}: a 0 mm base link that is not a flexion / abduction knuckle")
         if roll_of(f) not in ROLLS:
             out.append(f"finger {i}: roll {roll_of(f)} (one of {ROLLS})")
-        if VARIANT in ("v4", "v5", "v6", "v7", "v8", "v9") and f.joints and kind_of(f, f.joints[-1]) != "flex":
+        if VARIANT in ("v4", "v5", "v6", "v7", "v8", "v9", "v10") and f.joints and kind_of(f, f.joints[-1]) != "flex":
             out.append(f"finger {i}: last joint {kind_of(f, f.joints[-1])} (v4: a flexion)")
-        if f.tilt != 0 and not (t == "kn1dof" and f.joints and kind_of(f, f.joints[0]) == "abd"):
+        first = (kind_near if VARIANT == "v10" else kind_of)(f, f.joints[0]) if f.joints else None
+        if f.tilt != 0 and not (t == "kn1dof" and first == "abd"):
             out.append(f"finger {i}: tilt {f.tilt} on a {t} base (only a 1-DOF base with an abduction first)")
         if not (0 <= f.tilt <= MAX_TILT_DEG):
             out.append(f"finger {i}: tilt {f.tilt} outside 0-{MAX_TILT_DEG}")
@@ -415,8 +472,10 @@ def violations(hand: gh.Hand, slack_deg: float = 0.0, max_base_mm: float = BASE_
             out.append(f"finger {i}: base shared with another finger")
         bases.add((f.y, f.z))
         for j, jt in enumerate(f.joints):
-            if kind_of(f, jt) == "roll" and not (VARIANT in ("v7", "v8", "v9") and j == 0 and jt.length != 0):
-                out.append(f"finger {i} joint {j}: a twist joint (v7: only a non-knuckle finger's first joint)")
+            if kind_of(f, jt) == "roll" and not (VARIANT in ("v7", "v8", "v9") and j == 0 and jt.length != 0) \
+                    and not (VARIANT == "v10" and j < len(f.joints) - 1):
+                out.append(f"finger {i} joint {j}: a twist joint (v7: only a non-knuckle finger's first joint; "
+                           f"v10: any but the last)")
             if jt.type != "hinge" or kind_of(f, jt) == "bad":
                 out.append(f"finger {i} joint {j}: {jt.type} {jt.axis} at roll {roll_of(f)} "
                            f"(flexion / abduction hinges only)")
@@ -424,14 +483,16 @@ def violations(hand: gh.Hand, slack_deg: float = 0.0, max_base_mm: float = BASE_
                 out.append(f"finger {i} joint {j}: 0 mm link off the base knuckle")
             elif jt.length != 0 and jt.length not in LINKS_MM:
                 out.append(f"finger {i} joint {j}: link {jt.length} mm (one of {LINKS_MM})")
+            elif VARIANT == "v10" and 0 < jt.length < SHORT_LINK_MM and j != 0:
+                out.append(f"finger {i} joint {j}: link {jt.length} mm (v10: under {SHORT_LINK_MM} mm only as the first)")
     if len(types) > 1:
         out.append(f"mixed base types {sorted(types)}")
-    if VARIANT == "v9" and len(hand.fingers) >= 3 and palm_aspect(hand) < PALM_MIN_ASPECT - 1e-6:
+    if VARIANT in ("v9", "v10") and len(hand.fingers) >= 3 and palm_aspect(hand) < PALM_MIN_ASPECT - 1e-6:
         out.append(f"palm aspect {palm_aspect(hand):.2f} (v9: >= {PALM_MIN_ASPECT})")
-    if VARIANT == "v9" and sum(o < OUTWARD_MIN for o in outwardness(hand)) > 1:
+    if VARIANT in ("v9", "v10") and sum(o < OUTWARD_MIN for o in outwardness(hand)) > 1:
         out.append(f"{sum(o < OUTWARD_MIN for o in outwardness(hand))} fingers not pointing away from the palm "
                    f"(v9: at most one, the thumb)")
-    if VARIANT in ("v5", "v6", "v7", "v8", "v9") and len(hand.fingers) >= 3 and palm_min_width_mm(hand) < PALM_MIN_WIDTH_MM - 1e-6:
+    if VARIANT in ("v5", "v6", "v7", "v8", "v9", "v10") and len(hand.fingers) >= 3 and palm_min_width_mm(hand) < PALM_MIN_WIDTH_MM - 1e-6:
         out.append(f"palm {palm_min_width_mm(hand):.0f} mm across at its narrowest (v5: >= {PALM_MIN_WIDTH_MM:.0f})")
     return out
 
@@ -496,7 +557,7 @@ def _joint_counts(rng, n, lo, hi) -> Optional[List[int]]:
 
 def _facings(rng, n, g0, g1) -> Optional[List[int]]:
     """n facings on the 30 deg grid whose largest neighbouring gap G is in [g0, g1) (all other gaps <= G)."""
-    step = gh.GRID_DEG
+    step = angle_grid()
     Gs = [G for G in range(0, 361, step) if g0 <= G < g1 and G * n >= 360]
     if not Gs or n < 2:
         return None
@@ -542,7 +603,7 @@ def _edge_bases(rng, facings) -> Optional[List[Tuple[int, int]]]:
     pos = [None] * len(facings)
     for k, i in enumerate(np.argsort(rel)):
         q = r * d + (k - (len(facings) - 1) / 2.0) * s * t
-        if VARIANT in ("v5", "v6", "v7", "v8", "v9"):                       # a curved / staggered row, so the palm has width
+        if VARIANT in ("v5", "v6", "v7", "v8", "v9", "v10"):                       # a curved / staggered row, so the palm has width
             q = q - float(rng.choice(EDGE_DEPTHS_MM)) * d
         pos[i] = (_snap(q[0]), _snap(q[1]))
     return pos if len(set(pos)) == len(pos) else None
@@ -576,24 +637,38 @@ def _chain(rng, nj: int, base: str, roll: int = 0) -> List[gh.Joint]:
     elif base == "knAF":
         kinds, lens = ["abd", "flex"], [KNUCKLE_LINK_MM]
     else:
-        if VARIANT in ("v7", "v8", "v9") and rng.random() < 0.25:
+        if VARIANT in ("v7", "v8", "v9", "v10") and rng.random() < 0.25:
             kinds, lens = ["roll"], []
         else:
             kinds, lens = ["flex" if rng.random() < 0.5 else "abd"], []
     while len(kinds) < nj:
         kinds.append("flex" if rng.random() < 0.5 else "abd")   # 50 / 50 after the base
-    if VARIANT in ("v4", "v5", "v6", "v7", "v8", "v9"):
+    if VARIANT in ("v4", "v5", "v6", "v7", "v8", "v9", "v10"):
         kinds[-1] = "flex"                                        # v4: the last joint a flexion (a knFA finger: 3+ joints)
     while len(lens) < nj:
         lens.append(int(rng.choice(LINKS_MM)))
-    return [gh.Joint("hinge", axis_for(k, roll), L) for k, L in zip(kinds, lens)]
+    axes = [axis_for(k, roll) for k in kinds]
+    if VARIANT == "v10":                                          # v10: some middle joints skewed (never the base pair / last)
+        start = 2 if base in ("knFA", "knAF") else 1
+        for j in range(start, nj - 1):
+            if rng.random() < P_SKEW_SEED:
+                axes[j] = skew_axis(rng, kinds[j], roll)
+    return [gh.Joint("hinge", ax, L) for ax, L in zip(axes, lens)]
+
+
+def skew_axis(rng, kind: str, roll: int) -> Tuple[int, int]:
+    """v10: a skew axis near `kind` -- the azimuth turned past the roll (SKEW_REL_DEG) or the axis tipped toward the link
+    (SKEW_EL_DEG), half and half."""
+    if rng.random() < 0.5:
+        return (int(roll) + int(rng.choice(SKEW_REL_DEG)), 0)
+    return (axis_for(kind, roll)[0], int(rng.choice(SKEW_EL_DEG)))
 
 
 def _tilt(rng, base: str, first_kind: str) -> int:
     """0 unless the base is 1-DOF with an abduction first; then 0 / 30 / 60."""
     if base != "kn1dof" or first_kind != "abd":
         return 0
-    return int(rng.choice(range(0, MAX_TILT_DEG + 1, gh.GRID_DEG)))
+    return int(rng.choice(range(0, MAX_TILT_DEG + 1, angle_grid())))
 
 
 def _centred_bases(bases) -> np.ndarray:
@@ -616,9 +691,9 @@ def _bases_ok(B: np.ndarray, facings, width: float = LINK_WIDTH_MM) -> bool:
             return False
     d = np.linalg.norm(B[:, None, :] - B[None, :, :], axis=-1)
     np.fill_diagonal(d, 1e9)
-    if VARIANT in ("v5", "v6", "v7", "v8", "v9") and len(B) >= 3 and palm_min_width_mm(B) < PALM_MIN_WIDTH_MM - 1e-6:
+    if VARIANT in ("v5", "v6", "v7", "v8", "v9", "v10") and len(B) >= 3 and palm_min_width_mm(B) < PALM_MIN_WIDTH_MM - 1e-6:
         return False                                      # v5's palm rule depends on the bases only: checked here
-    if VARIANT == "v9" and len(B) >= 3 and palm_aspect(B) < PALM_MIN_ASPECT - 1e-6:
+    if VARIANT in ("v9", "v10") and len(B) >= 3 and palm_aspect(B) < PALM_MIN_ASPECT - 1e-6:
         return False                                      # v9: no rakes (bases only, so here too)
     return bool(d.min() >= width)
 
@@ -640,15 +715,35 @@ def _tip_dist(b, fa, tilt, L) -> float:
     return float(np.linalg.norm(np.array([0.0, b[0], b[1]]) + L * u))
 
 
-def _totals(n_links: int) -> List[int]:
-    """Every total length n_links links of LINKS_MM can make (on the 10 mm grid)."""
+def _totals(n_links: int, short_first: bool = True) -> List[int]:
+    """Every total length n_links links of LINKS_MM can make (on the 10 mm grid; v10: 5 mm, and only the first link
+    may be short -- `short_first` False when the first link follows a 0 mm knuckle)."""
+    if VARIANT == "v10":
+        if not n_links:
+            return [0]
+        lo = (min(LINKS_MM) if short_first else SHORT_LINK_MM) + SHORT_LINK_MM * (n_links - 1)
+        return list(range(lo, max(LINKS_MM) * n_links + 1, 5))
     return list(range(min(LINKS_MM) * n_links, max(LINKS_MM) * n_links + 1, 10)) if n_links else [0]
 
 
-def _split(rng, total: int, n_links: int) -> List[int]:
-    """n_links links of LINKS_MM summing to `total`, uniformly among the ordered splits."""
-    splits = [c for c in __import__("itertools").product(LINKS_MM, repeat=n_links) if sum(c) == total]
+def _split(rng, total: int, n_links: int, short_first: bool = True) -> List[int]:
+    """n_links links of LINKS_MM summing to `total`, uniformly among the ordered splits (v10: only the first may be
+    short, and only with `short_first`)."""
+    splits = _splits(total, n_links)
+    if VARIANT == "v10":
+        splits = [c for c in splits if all(L >= SHORT_LINK_MM for L in c[(1 if short_first else 0):])]
     return list(splits[int(rng.integers(len(splits)))])
+
+
+_SPLITS: dict = {}
+
+
+def _splits(total: int, n_links: int) -> list:
+    """Every ordered n_links-tuple of LINKS_MM summing to total (cached per grid: v10 has 10 lengths)."""
+    key = (LINKS_MM, total, n_links)
+    if key not in _SPLITS:
+        _SPLITS[key] = [c for c in __import__("itertools").product(LINKS_MM, repeat=n_links) if sum(c) == total]
+    return _SPLITS[key]
 
 
 def random_hand_in_cell(rng: np.random.Generator, cell: str, attempts: int = 200) -> Optional[gh.Hand]:
@@ -665,7 +760,7 @@ def random_hand_in_cell(rng: np.random.Generator, cell: str, attempts: int = 200
     c = parse_cell(cell)
     n, (mlo, mhi), (g0, g1), base, (r0, r1) = c["fingers"], c["motors"], c["gap"], c["base"], c["reach"]
     nlinks = (lambda nj: nj - 1) if base in ("knFA", "knAF") else (lambda nj: nj)
-    jmin = 3 if (VARIANT in ("v4", "v5", "v6", "v7", "v8", "v9") and base == "knFA") else MIN_JOINTS    # v4: F, A, ..., F
+    jmin = 3 if (VARIANT in ("v4", "v5", "v6", "v7", "v8", "v9", "v10") and base == "knFA") else MIN_JOINTS    # v4: F, A, ..., F
     comps = [js for js in __import__("itertools").product(range(jmin, MAX_JOINTS + 1), repeat=n)
              if mlo <= sum(js) <= mhi]
     if not comps:
@@ -694,7 +789,8 @@ def random_hand_in_cell(rng: np.random.Generator, cell: str, attempts: int = 200
         allowed = []
         for (y, z), fa, t, nj in zip(B, fac, tilts, js):
             Lmax = _length_range(np.array([y, z]), fa, t, r1)
-            allowed.append([T for T in _totals(nlinks(nj)) if T <= Lmax - 1e-6 and (T > 0 or nlinks(nj) == 0)])
+            allowed.append([T for T in _totals(nlinks(nj), base not in ("knFA", "knAF")) if T <= Lmax - 1e-6
+                            and (T > 0 or nlinks(nj) == 0)])
         if any(not a for a in allowed):
             continue
         reachers = [i for i, ((y, z), fa, t, a) in enumerate(zip(B, fac, tilts, allowed))
@@ -708,7 +804,7 @@ def random_hand_in_cell(rng: np.random.Generator, cell: str, attempts: int = 200
             totals.append(int(rng.choice(opts)))
         fingers = []
         for (y, z), fa, t, ch, T, nj, r_ in zip(B, fac, tilts, chains, totals, js, rolls):
-            links = _split(rng, T, nlinks(nj))
+            links = _split(rng, T, nlinks(nj), base not in ("knFA", "knAF"))
             lens = ([KNUCKLE_LINK_MM] if base in ("knFA", "knAF") else []) + links
             joints = tuple(replace(jt, length=L) for jt, L in zip(ch, lens))
             fingers.append(Finger(y=int(y), z=int(z), facing=int(fa), tilt=int(t), joints=joints, roll=int(r_), width=W))
@@ -805,7 +901,7 @@ def build(hand: gh.Hand, name: str, out_dir: Path, rules_name: Optional[str] = N
             body = f"f{i}_link{j}"
             link = ET.SubElement(root, "link", name=body)
             L = Ljit[j] * MM
-            kd = kind_of(f, jt)
+            kd = range_kind(f, jt)                         # kind_of, or a v10 skew joint's nearest kind
             rgba = FLEX_RGBA if kd == "flex" else ABD_RGBA
             if L <= 0:
                 _inertial(link, 1e-4, [0, 0, 0], [1e-9, 1e-9, 1e-9])
@@ -857,7 +953,7 @@ def build(hand: gh.Hand, name: str, out_dir: Path, rules_name: Optional[str] = N
             limits[jn] = [lo, hi]
             adj.setdefault(body, set()).add(parent)
             adj.setdefault(parent, set()).add(body)
-            if j == 0 or (j == 1 and (f.joints[0].length == 0 or VARIANT in ("v7", "v8", "v9"))):   # palm + first body (+ 2nd: knuckle / v7)
+            if j == 0 or (j == 1 and (f.joints[0].length == 0 or VARIANT in ("v7", "v8", "v9", "v10"))):   # palm + first body (+ 2nd: knuckle / v7)
                 adj["palm"].add(body)
                 adj[body].add("palm")
             if j >= 2 and f.joints[j - 1].length == 0:     # neighbours across a co-located knuckle
@@ -893,6 +989,6 @@ def build(hand: gh.Hand, name: str, out_dir: Path, rules_name: Optional[str] = N
             "joints": len(joints), "joints_per_finger": [len(f.joints) for f in hand.fingers]}
 
 
-__all__ = ["Finger", "LINK_WIDTH_MM", "PALM_THICKNESS_MM", "ROLLS", "TIP_RADIUS_MM", "axis_for", "build", "clear",
+__all__ = ["FINGER_GAP_MM", "V10_NOTES", "angle_grid", "kind_near", "range_kind", "skew_axis", "Finger", "LINK_WIDTH_MM", "PALM_THICKNESS_MM", "ROLLS", "TIP_RADIUS_MM", "axis_for", "build", "clear",
            "design_features", "hand_from_dict", "hand_to_dict", "kind_of", "parse_cell", "random_hand_in_cell",
            "roll_of", "valid", "violations"]

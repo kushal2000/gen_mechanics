@@ -34,7 +34,7 @@ LAYOUT_SPREAD_NAMES = ("spread240-360", "spread180-240", "spread120-180", "sprea
 
 def layout_names() -> tuple:
     from hand_sampler.grammar import v3
-    return LAYOUT_SPREAD_NAMES if v3.VARIANT in ("v5", "v6", "v7", "v8", "v9") else LAYOUT_NAMES
+    return LAYOUT_SPREAD_NAMES if v3.VARIANT in ("v5", "v6", "v7", "v8", "v9", "v10") else LAYOUT_NAMES
 REACH_EDGES = (0.0, 120.0, 175.0, 1e9)            # MAX reach: tiny (no commercial hand) / Dex3 135, Wuji 145,
                                                   # Tesollo 151, Shadow 153, XHand 165 / LEAP 185, Allegro 202 + longer
 REACH_NAMES = ("tiny", "mid", "large")
@@ -96,7 +96,7 @@ def _design_knuckles(spec_path: str):
     if not str(spec_path).endswith(".spec.json") or not p.exists():
         return None
     d = json.loads(p.read_text())
-    if d.get("rules") not in ("V3", "V4", "V5", "V6", "V7", "V8", "V9") or "design" not in d:   # V4-V8: v3.configure(...)
+    if d.get("rules") not in ("V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10") or "design" not in d:   # V4-V8: v3.configure(...)
         return None
     from hand_sampler.grammar import v3
     h = v3.hand_from_dict(d["design"])

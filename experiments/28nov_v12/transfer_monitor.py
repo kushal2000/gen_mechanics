@@ -25,7 +25,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 ZS = REPO / "experiments/14nov_analyze_v4/zero_shot_commercial.py"
-VENDORS = ("wuji2", "tesollo", "xhand", "leap", "dex3", "allegro", "shadow")
+VENDORS = ("wuji2", "tesollo", "xhand", "leap", "dex3", "allegro", "shadow", "sharpa")   # sharpa: 30 Nov 2026
 VENDOR_CELLS = {"wuji2": "f5_m18-20_{l}_kn1dof_mid", "xhand": "f5_m10-13_{l}_kn1dof_mid",
                 "leap": "f4_m12-16_{l}_kn1dof_large", "dex3": "f3_m6-9_{l2}_kn1dof_mid"}
 RUN_NAMES = {"k5_none": "MAP-Elites", "k5_global": "Greedy", "hod": "House of Dextra",
@@ -43,12 +43,32 @@ def hand_sets(campaign: str) -> dict[str, list[str]]:
             p = cd / "seeds/hands" / f"{c.format(l=l, l2=l2)}_{i}" / f"{c.format(l=l, l2=l2)}_{i}.spec.json"
             if p.exists():
                 seeds.append(str(p.relative_to(REPO)))
-    return {"vendor": list(VENDORS), "replica": reps, "seed": seeds}
+    vlim = sorted(str(p.relative_to(REPO)) for p in (cd / "commercial_snapped_vlimits").glob("*/*.spec.json"))
+    glim = [f"{h}_left_uniform_handonly_glim" for h in VENDORS              # vendor URDF, grammar joint limits
+            if (REPO / f"assets/urdf/unified_dynamics_commercial_hands/{h}/{h}_left_glim.spec.json").exists()]
+    exact = sorted(str(p.relative_to(REPO)) for p in                       # vendor positions / lengths / axes (24 Nov)
+                   (REPO / "debug_outputs/coevolve/v9/commercial_exact_axes_canon").glob("*/*.spec.json"))
+    # calibrated vendor hands (30 Nov 2026, the user's call: sign / origin conventions are calibration, not the hand):
+    # grammar joint signs (make_canon.py) + palm body origin at the grammar's palm centre (make_mount.py); Shadow has no
+    # grammar-centred variant, so its canonmount. Vendor limits, geometry and mass unchanged. The headline vendor score.
+    D = REPO / "assets/urdf/unified_dynamics_commercial_hands"
+    cal = [f"{h}_left_uniform_handonly_canoncmount" if (D / h / f"{h}_left_canoncmount.spec.json").exists()
+           else f"{h}_left_uniform_handonly_canonmount" for h in VENDORS]
+    return {"vendor": list(VENDORS), "vendor_cal": cal, "vendor_glim": glim, "replica": reps, "replica_vlim": vlim, "replica_exact": exact,
+            "seed": seeds}
 
 
 def set_of(hand: str) -> str:
     if hand in VENDORS:
         return "vendor"
+    if hand.endswith("_uniform_handonly_canoncmount") or hand.endswith("_uniform_handonly_canonmount"):
+        return "vendor_cal"
+    if hand.endswith("_uniform_handonly_glim"):
+        return "vendor_glim"
+    if "commercial_exact_axes_canon" in hand:            # exact replica: the vendor's kinematics in grammar parts
+        return "replica_exact"
+    if "commercial_snapped_vlimits" in hand:              # replica with the vendor's joint limits (29 Nov 2026)
+        return "replica_vlim"
     return "replica" if "commercial_snapped" in hand else "seed"
 
 
@@ -79,25 +99,31 @@ def summarise(results: Path, out_dir: Path, campaign: str) -> None:
             rows.setdefault((run, int(g)), {}).setdefault(set_of(hand), []).append(x["goals_per_episode"])
     with open(out_dir / "summary.csv", "w", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["run", "generation", "vendor_mean", "vendor_hands_ge1", "replica_mean", "seed_mean", "n_vendor"])
+        w.writerow(["run", "generation", "vendor_mean", "vendor_hands_ge1", "replica_mean", "seed_mean", "n_vendor", "replica_vlim_mean", "vendor_glim_mean", "replica_exact_mean", "vendor_cal_mean"])
         for (run, g) in sorted(rows):
             s = rows[(run, g)]
             ven = s.get("vendor", [])
             w.writerow([run, g, f"{sum(ven) / len(ven):.3f}" if ven else "", sum(x >= 1 for x in ven),
                         f"{sum(s['replica']) / len(s['replica']):.3f}" if s.get("replica") else "",
-                        f"{sum(s['seed']) / len(s['seed']):.3f}" if s.get("seed") else "", len(ven)])
+                        f"{sum(s['seed']) / len(s['seed']):.3f}" if s.get("seed") else "", len(ven),
+                        f"{sum(s['replica_vlim']) / len(s['replica_vlim']):.3f}" if s.get("replica_vlim") else "",
+                        f"{sum(s['vendor_glim']) / len(s['vendor_glim']):.3f}" if s.get("vendor_glim") else "",
+                        f"{sum(s['replica_exact']) / len(s['replica_exact']):.3f}" if s.get("replica_exact") else "",
+                        f"{sum(s['vendor_cal']) / len(s['vendor_cal']):.3f}" if s.get("vendor_cal") else ""])
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     colors = {"hod": "#2a78d6", "k5_none": "#eb6834", "k5_global": "#1baf7a", "k5_anchor": "#6250d6"}
-    fig, axs = plt.subplots(1, 3, figsize=(13, 3.8), facecolor="white", sharey=True)
-    for ax, hs in zip(axs, ("vendor", "replica", "seed")):
+    fig, axs = plt.subplots(1, 7, figsize=(29, 3.8), facecolor="white", sharey=True)
+    for ax, hs in zip(axs, ("vendor_cal", "vendor", "vendor_glim", "replica_exact", "replica", "replica_vlim", "seed")):
         for run in colors:
             pts = sorted((g, sum(s[hs]) / len(s[hs])) for (rn, g), s in rows.items() if rn == run and s.get(hs))
             if pts:
                 ax.plot(*zip(*pts), color=colors[run], lw=2, marker="o", ms=3, label=RUN_NAMES[run])
         ax.axhline(1.0, color="#6b6a64", lw=1, ls=(0, (4, 3)))
-        ax.set_title({"vendor": "commercial hands (vendor URDFs)", "replica": "replicas in the grammar",
+        ax.set_title({"vendor_cal": "commercial hands, calibrated (signs + origin)", "vendor": "commercial hands (raw vendor URDFs)", "vendor_glim": "vendor URDFs, grammar limits",
+                      "replica_exact": "exact replicas (vendor kinematics)", "replica": "replicas, grammar limits",
+                      "replica_vlim": "replicas, vendor limits",
                       "seed": "gen-0 seeds (vendor cells)"}[hs], fontsize=10, loc="left")
         ax.set_xlabel("generation")
         ax.grid(axis="y", color="#e4e3df")
@@ -127,24 +153,28 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     results = out_dir / "transfer.json"
     sets = hand_sets(a.campaign)
-    hands = sets["vendor"] + sets["replica"] + sets["seed"]
-    print(f"[monitor] {a.campaign}: {len(sets['vendor'])} vendor, {len(sets['replica'])} replica, "
+    hands = sets["vendor_cal"] + sets["vendor"] + sets["vendor_glim"] + sets["replica_exact"] + sets["replica"] + sets["replica_vlim"] + sets["seed"]
+    print(f"[monitor] {a.campaign}: {len(sets['vendor_cal'])} calibrated vendor, {len(sets['vendor'])} vendor, {len(sets['replica'])} replica, "
+          f"{len(sets['replica_vlim'])} vendor-limit replica, {len(sets['vendor_glim'])} grammar-limit vendor, "
+          f"{len(sets['replica_exact'])} exact replica, "
           f"{len(sets['seed'])} seed hands; runs {runs}", flush=True)
     while True:
-        done = set()
+        done, per = set(), {}
         if results.exists():
             r = json.loads(results.read_text())
-            per = {}
             for h, v in r.items():
                 for lab in v["policies"]:
                     per.setdefault(lab, set()).add(h)
             done = {lab for lab, hs in per.items() if set(hands) <= hs}
         todo = pending(a.campaign, runs, done)
-        todo.sort(key=lambda lab: (int(lab.split(":")[1]), lab))      # oldest generations first
-        todo = todo[: a.max_batch]
+        # new policies first (newest generation), then backfills of hands added later (29 Nov: vendor-limit replicas)
+        todo.sort(key=lambda lab: (lab in per, -int(lab.split(":")[1]), lab))       # newest first, both kinds
+        fresh = [lab for lab in todo if lab not in per]
+        todo = (fresh or todo)[: a.max_batch]
         if todo:
-            print(f"[monitor] {time.strftime('%H:%M')} scoring {todo}", flush=True)
-            subprocess.run([sys.executable, str(ZS), "--hands", *hands, "--policies", *todo, "--envs", str(a.envs),
+            need = [h for h in hands if any(h not in per.get(lab, set()) for lab in todo)]   # only the missing hands
+            print(f"[monitor] {time.strftime('%H:%M')} scoring {todo} on {len(need)} hands", flush=True)
+            subprocess.run([sys.executable, str(ZS), "--hands", *need, "--policies", *todo, "--envs", str(a.envs),
                             "--results", str(results)], cwd=REPO,
                            stdout=open(out_dir / "monitor_eval.log", "a"), stderr=subprocess.STDOUT)
             summarise(results, out_dir, a.campaign)

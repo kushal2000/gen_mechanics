@@ -11,6 +11,7 @@
   add_joint      insert a joint (kind 50 / 50) carrying a new 30-50 mm link (<= 4 joints; never inside a knuckle)
   remove_joint   remove a joint and its link (>= 2 joints; never a knuckle joint)
   roll_finger    a finger's roll about its own length +-30 deg (the full circle), every joint axis turning with it
+  skew           (v10) one joint's axis a 30 deg step off flexion / abduction (azimuth or elevation); no moves before v10
   base_type      every finger's base switched together: 1-DOF <-> FE->AbAd <-> AbAd->FE. To a knuckle: the first joint
                  becomes the co-located pair (+1 joint; a finger at 4 joints drops its last); FA <-> AF: the pair's
                  axes swap; to 1-DOF: the 0 mm joint goes (a finger left with 1 joint gets a 30 mm link appended)
@@ -29,8 +30,17 @@ import numpy as np
 from . import hand as gh
 from . import v3
 
-GRID = v3.BASE_PITCH_MM
-LINKS = v3.LINKS_MM
+# read at call time (v10 changes the grids in v3.configure, which may run after this import)
+def _grid() -> int:
+    return v3.BASE_PITCH_MM
+
+
+def _links() -> tuple:
+    return v3.LINKS_MM
+
+
+def _ang() -> int:
+    return v3.angle_grid()
 
 
 def _set_finger(hand: gh.Hand, i: int, f: gh.Finger) -> gh.Hand:
@@ -46,7 +56,8 @@ def _knuckle_len(f: gh.Finger) -> int:
 
 # ---- the operators: moves(hand) -> list, apply(hand, move) -> hand
 def _move_moves(h):
-    return [(i, dy, dz) for i in range(len(h.fingers)) for dy, dz in ((GRID, 0), (-GRID, 0), (0, GRID), (0, -GRID))]
+    G = _grid()
+    return [(i, dy, dz) for i in range(len(h.fingers)) for dy, dz in ((G, 0), (-G, 0), (0, G), (0, -G))]
 
 
 def _move(h, mv):
@@ -56,7 +67,7 @@ def _move(h, mv):
 
 
 def _turn_moves(h):
-    return [(i, s) for i in range(len(h.fingers)) for s in (30, -30)]
+    return [(i, s) for i in range(len(h.fingers)) for s in (_ang(), -_ang())]
 
 
 def _turn(h, mv):
@@ -68,8 +79,9 @@ def _turn(h, mv):
 def _tilt_moves(h):
     out = []
     for i, f in enumerate(h.fingers):
-        if v3.base_type(f) == "kn1dof" and v3.kind_of(f, f.joints[0]) == "abd":
-            out += [(i, s) for s in (30, -30) if 0 <= f.tilt + s <= v3.MAX_TILT_DEG]
+        first = (v3.kind_near if v3.VARIANT == "v10" else v3.kind_of)(f, f.joints[0])
+        if v3.base_type(f) == "kn1dof" and first == "abd":
+            out += [(i, s) for s in (_ang(), -_ang()) if 0 <= f.tilt + s <= v3.MAX_TILT_DEG]
     return out
 
 
@@ -84,6 +96,9 @@ def _length_moves(h):
     for i, f in enumerate(h.fingers):
         for j, jt in enumerate(f.joints):
             if jt.length == 0:
+                continue
+            LINKS = _links()
+            if jt.length not in LINKS:
                 continue
             k = LINKS.index(jt.length)
             out += [(i, j, LINKS[k + s]) for s in (1, -1) if 0 <= k + s < len(LINKS)]
@@ -106,14 +121,14 @@ def _kind(h, mv):
     i, j = mv
     f = h.fingers[i]
     js = list(f.joints)
-    cur = v3.kind_of(f, js[j])
-    if v3.VARIANT in ("v7", "v8", "v9") and j == 0 and js[0].length != 0:      # v7: a non-knuckle base cycles flex -> abd -> roll
+    cur = v3.kind_of(f, js[j]) if v3.VARIANT != "v10" else v3.kind_near(f, js[j])
+    if v3.VARIANT in ("v7", "v8", "v9", "v10") and j == 0 and js[0].length != 0:      # v7: a non-knuckle base cycles flex -> abd -> roll
         new = {"flex": "abd", "abd": "roll", "roll": "flex"}.get(cur, "flex")
     else:
         new = "flex" if cur == "abd" else "abd"
     js[j] = replace(js[j], axis=v3.axis_for(new, v3.roll_of(f)))
     g = replace(f, joints=tuple(js))
-    tilt = f.tilt if v3.kind_of(g, js[0]) == "abd" else 0
+    tilt = f.tilt if (v3.kind_near if v3.VARIANT == "v10" else v3.kind_of)(g, js[0]) == "abd" else 0
     return _set_finger(h, i, replace(g, tilt=tilt))
 
 
@@ -121,7 +136,8 @@ def _add_finger_moves(h):
     if len(h.fingers) >= 6:
         return []
     taken = {(f.y, f.z) for f in h.fingers}
-    spots = [(y, z) for y in range(-100, 101, GRID) for z in range(-100, 101, GRID)
+    G = _grid()
+    spots = [(y, z) for y in range(-100, 101, G) for z in range(-100, 101, G)
              if (y, z) not in taken and 20 <= math.hypot(y, z) <= 100]
     return [(i, y, z) for i in range(len(h.fingers)) for (y, z) in spots]
 
@@ -130,7 +146,7 @@ def _add_finger(h, mv):
     i, y, z = mv
     f = h.fingers[i]
     rel = f.facing - math.degrees(math.atan2(f.y, f.z)) if (f.y or f.z) else 0.0   # angle to the outward direction
-    fa = int(round((math.degrees(math.atan2(y, z)) + rel) / gh.GRID_DEG) * gh.GRID_DEG) % 360
+    fa = int(round((math.degrees(math.atan2(y, z)) + rel) / _ang()) * _ang()) % 360
     return gh.Hand(fingers=h.fingers + (replace(f, y=y, z=z, facing=fa),))
 
 
@@ -148,7 +164,7 @@ def _add_joint_moves(h):
         if len(f.joints) >= v3.MAX_JOINTS:
             continue
         for pos in range(max(_knuckle_len(f), 1), len(f.joints) + 1):    # after the base (and the knuckle)
-            out += [(i, pos, k, L) for k in ("flex", "abd") for L in LINKS]
+            out += [(i, pos, k, L) for k in ("flex", "abd") for L in _links()]
     return out
 
 
@@ -175,7 +191,8 @@ def _remove_joint(h, mv):
     f = h.fingers[i]
     js = [jt for k, jt in enumerate(f.joints) if k != j]
     g = replace(f, joints=tuple(js))
-    tilt = f.tilt if (js and v3.kind_of(g, js[0]) == "abd" and v3.base_type(g) == "kn1dof") else 0
+    kf = v3.kind_near if v3.VARIANT == "v10" else v3.kind_of
+    tilt = f.tilt if (js and kf(g, js[0]) == "abd" and v3.base_type(g) == "kn1dof") else 0
     return _set_finger(h, i, replace(g, tilt=tilt))
 
 
@@ -203,7 +220,7 @@ def _to_base(f: gh.Finger, target: str) -> gh.Finger:
         return replace(f, joints=tuple(js), tilt=0)
     js = js[1:]                                           # knuckle -> 1-DOF: the 0 mm joint goes (-1 joint)
     if len(js) < v3.MIN_JOINTS:
-        js.append(gh.Joint("hinge", v3.axis_for("flex", r), min(LINKS)))
+        js.append(gh.Joint("hinge", v3.axis_for("flex", r), 30 if v3.VARIANT == "v10" else min(_links())))
     return replace(f, joints=tuple(js), tilt=0)
 
 
@@ -212,7 +229,7 @@ def _base_type(h, target):
 
 
 def _roll_moves(h):
-    return [(i, s) for i, f in enumerate(h.fingers) for s in (30, -30)]           # the full circle (wrapped)
+    return [(i, s) for i, f in enumerate(h.fingers) for s in (_ang(), -_ang())]   # the full circle (wrapped)
 
 
 def _roll(h, mv):
@@ -220,6 +237,32 @@ def _roll(h, mv):
     f = h.fingers[i]
     js = tuple(replace(jt, axis=(int(jt.axis[0]) + s, int(jt.axis[1]))) for jt in f.joints)
     return _set_finger(h, i, v3.as_v3(replace(f, joints=js), v3.wrap_roll(v3.roll_of(f) + s)))
+
+
+def _skew_moves(h):
+    """v10: one joint's axis a 30 deg step -- its azimuth past the roll, or its elevation toward the link (|e| <= 60, or
+    to / from a twist at +-90) -- never a finger's last joint (a flexion) nor a knuckle's first. No moves before v10."""
+    if v3.VARIANT != "v10":
+        return []
+    out = []
+    for i, f in enumerate(h.fingers):
+        lo = 1 if v3.base_type(f) in ("knFA", "knAF") else 0
+        for j in range(lo, len(f.joints) - 1):
+            az, el = (int(x) for x in f.joints[j].axis)
+            if abs(el) == 90:
+                out += [(i, j, az, 60 if el > 0 else -60)]
+                continue
+            out += [(i, j, az + 30, el), (i, j, az - 30, el)]
+            out += [(i, j, az, e) for e in (el + 30, el - 30) if abs(e) <= 60]
+    return out
+
+
+def _skew(h, mv):
+    i, j, az, el = mv
+    f = h.fingers[i]
+    js = list(f.joints)
+    js[j] = replace(js[j], axis=(((az + 180) % 360) - 180, int(el)))
+    return _set_finger(h, i, replace(f, joints=tuple(js)))
 
 
 def _width_moves(h):
@@ -246,7 +289,7 @@ OPERATORS: Tuple[Op, ...] = (
     Op("add_finger", _add_finger_moves, _add_finger), Op("remove_finger", _remove_finger_moves, _remove_finger),
     Op("add_joint", _add_joint_moves, _add_joint), Op("remove_joint", _remove_joint_moves, _remove_joint),
     Op("roll_finger", _roll_moves, _roll), Op("base_type", _base_type_moves, _base_type),
-    Op("width", _width_moves, _width),
+    Op("width", _width_moves, _width), Op("skew", _skew_moves, _skew),
 )
 OPERATOR_BY_NAME = {o.name: o for o in OPERATORS}
 

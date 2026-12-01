@@ -110,7 +110,14 @@ def _evaluate(args) -> dict:
     cfg.seed = args.seed
     if args.collider:
         cfg.hand.collider_type = args.collider
-    env = InHandOlympicsEnv(cfg)
+    EnvCls = InHandOlympicsEnv
+    if any(str(f).endswith("_hist") for f in cfg.obs.obs_list):      # v13 memory policies (29 Nov 2026)
+        import os as _os
+        _os.environ["ALLF_ON"] = "0"                                    # scored on the plain task, like every run
+        sys.path.insert(0, str(REPO / "experiments/29nov_v13"))
+        import memory_env
+        EnvCls = memory_env.MemoryAllFingersEnv
+    env = EnvCls(cfg)
     obs, _ = env.reset()
     n, n_act = env.num_envs, env.action_space.shape[-1]
     res = {"hand": args.hand, "ref": ref, "envs": n, "hand_joints": int(env.joint_enabled[0].sum()), "policies": {}}
@@ -150,7 +157,7 @@ def _evaluate(args) -> dict:
         t0, steps = time.time(), 0
         while bool(goals.isnan().any()) and steps < args.max_steps:
             with torch.no_grad():
-                act = player.get_normalized_action(obs["policy"], deterministic_actions=False)
+                act = player.get_normalized_action(obs["policy"], deterministic_actions=getattr(args, "deterministic", False))
             obs, _, term, trunc, extras = env.step(act)
             pen_pos, _ = env.pen_pose()
             tips = env.fingertips()
@@ -207,6 +214,8 @@ def main(args) -> None:
                "--max-steps", str(args.max_steps), "--seed", str(args.seed), "--policies", *args.policies]
         if args.collider:
             cmd += ["--collider", args.collider]
+        if args.deterministic:                            # 30 Nov 2026: mean actions (default: sampled, as every monitor)
+            cmd += ["--deterministic"]
         if args.record:
             cmd += ["--record", args.record, "--results", str(RESULTS)]
         t0 = time.time()
@@ -244,6 +253,8 @@ if __name__ == "__main__":
     ap.add_argument("--record", default="", help="comma-separated steps at which env 0's pose is saved (rollouts/)")
     ap.add_argument("--collider", default="", help="hand.collider_type override (convex_hull / convex_decomposition)")
     ap.add_argument("--results", default="", help="results JSON (default results/zero_shot_commercial.json)")
+    ap.add_argument("--deterministic", action="store_true",
+                    help="the policy's mean action instead of a sample (30 Nov 2026); write to its own --results file")
     ap.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--hand", default="", help=argparse.SUPPRESS)
     ap.add_argument("--result", default="", help=argparse.SUPPRESS)

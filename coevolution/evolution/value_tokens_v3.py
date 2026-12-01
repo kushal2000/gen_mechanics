@@ -31,7 +31,7 @@ def finger_tokens(design: dict):
             if j < len(f.joints):
                 jt = f.joints[j]
                 ax = B @ gh.axis_unit(tuple(jt.axis))            # the link frame is the finger frame (rolled axes)
-                lo, hi = (math.radians(v) for v in v3.KIND_RANGE_DEG[v3.kind_of(f, jt)])
+                lo, hi = (math.radians(v) for v in v3.KIND_RANGE_DEG[v3.range_kind(f, jt)])
                 link = x * float(jt.length)
                 t += [*(p / 100.0), *ax, *(link / 100.0), lo, hi, 1.0]
                 p = p + link
