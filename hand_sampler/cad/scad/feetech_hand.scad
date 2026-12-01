@@ -38,6 +38,7 @@ SWEEP_STEP = 5;     // degrees between swept copies
 CROSS_STEP = 10;    // the same about both joints of a crossing
 HORN_REACH = 18.5;  // how far out along the axis the horns' clearance reaches (an arm's outer face and a gap)
 PLUG_OUT = 9;       // a servo plug and its cable bend beyond the case face
+WINDOW_R = 1.5;     // a connector window's and its plug's way's corners through the wall, rounded (Martin, 12/01)
 ROUNDED = true;     // each part's outer edges rounded 0.8 mm on its body as a whole (so faces that
                     // run on from piece to piece stay flush): bodies/ holds the rounded bodies, made
                     // by hand_sampler.cad; false builds them sharp here (after changing a setting)
@@ -260,11 +261,11 @@ module housing_keepout(single = false, cable = 0, channel = 80, back = 0, fit = 
     }
     // connector windows through both side walls; the plug on the cable side
     for (s = [-1, 1])
-        box_lh([CONN_X[0] - 1.5, CONN_Y[0] - 1.3, s > 0 ? CASE_Z[1] - 2 : -HOUSING_Z - 1],
-               [CONN_X[1] + 1.5, CONN_Y[1] + 1.3, s > 0 ? HOUSING_Z + 1 : CASE_Z[0] + 2]);
+        box_round([CONN_X[0] - 1.5, CONN_Y[0] - 1.3, s > 0 ? CASE_Z[1] - 2 : -HOUSING_Z - 1],
+                  [CONN_X[1] + 1.5, CONN_Y[1] + 1.3, s > 0 ? HOUSING_Z + 1 : CASE_Z[0] + 2], 2, WINDOW_R);
     if (cable != 0)
-        box_lh([CONN_X[0] - 1.5, CONN_Y[0] - 1.3, cable > 0 ? CASE_Z[1] : -CASE_Z[1] - PLUG_OUT],
-               [CONN_X[1] + 1.5, CONN_Y[1] + 1.3, cable > 0 ? CASE_Z[1] + PLUG_OUT : -CASE_Z[1]]);
+        box_round([CONN_X[0] - 1.5, CONN_Y[0] - 1.3, cable > 0 ? CASE_Z[1] : -CASE_Z[1] - PLUG_OUT],
+                  [CONN_X[1] + 1.5, CONN_Y[1] + 1.3, cable > 0 ? CASE_Z[1] + PLUG_OUT : -CASE_Z[1]], 2, WINDOW_R);
 }
 
 // what a flange cup leaves empty: the case and its way in along its axis, the
@@ -278,11 +279,11 @@ module flange_keepout(cable = 0) {
         cyl_x_at(yz[0], yz[1], M2_HEAD / 2, -HOUSING_X - 3, -(HOUSING_X - HEAD_SEAT));
     }
     for (s = [-1, 1])
-        box_lh([CONN_X[0] - 1.5, CONN_Y[0] - 1.3, s > 0 ? CASE_Z[1] - 2 : -HOUSING_Z - 1],
-               [CONN_X[1] + 1.5, CONN_Y[1] + 1.3, s > 0 ? HOUSING_Z + 1 : CASE_Z[0] + 2]);
+        box_round([CONN_X[0] - 1.5, CONN_Y[0] - 1.3, s > 0 ? CASE_Z[1] - 2 : -HOUSING_Z - 1],
+                  [CONN_X[1] + 1.5, CONN_Y[1] + 1.3, s > 0 ? HOUSING_Z + 1 : CASE_Z[0] + 2], 2, WINDOW_R);
     if (cable != 0)
-        box_lh([CONN_X[0] - 1.5, CONN_Y[0] - 1.3, cable > 0 ? CASE_Z[1] : -CASE_Z[1] - PLUG_OUT],
-               [CONN_X[1] + 1.5, CONN_Y[1] + 1.3, cable > 0 ? CASE_Z[1] + PLUG_OUT : -CASE_Z[1]]);
+        box_round([CONN_X[0] - 1.5, CONN_Y[0] - 1.3, cable > 0 ? CASE_Z[1] : -CASE_Z[1] - PLUG_OUT],
+                  [CONN_X[1] + 1.5, CONN_Y[1] + 1.3, cable > 0 ? CASE_Z[1] + PLUG_OUT : -CASE_Z[1]], 2, WINDOW_R);
 }
 
 // a screwdriver's way to the case screws, `reach` out from the side plates
