@@ -1,0 +1,20 @@
+#!/bin/bash
+#SBATCH --job-name=EXP1_eval
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=48000
+#SBATCH --time=1:00:00
+#SBATCH --partition=portal
+#SBATCH --gres=gpu:1
+#SBATCH --output=/share/portal/kk837/gen_mechanics/debug_outputs/train_logs/exp1/%x-%j.log
+# Exp 1 HoD arm, generation G: evaluate the searched top 10 + trained top 10 with HoD's frozen gen-G policy.
+#   sbatch --dependency=afterok:<search job> --export=ALL,G=<gen> experiments/01dec_exp1/eval.sub
+set -euo pipefail
+cd /share/portal/kk837/gen_mechanics
+export OMNI_KIT_ACCEPT_EULA=YES
+P=.venv_isaacsim/bin/python
+O=debug_outputs/coevolve/v15/exp1_hod_search/g$G
+TR=$($P -c "import json; print(json.load(open('debug_outputs/coevolve/v15/noevo_xsec/state.json'))['train_runs']['$G'])")
+$P experiments/01dec_exp1/eval_designs.py --manifest $O/eval_manifest.json --train-run $TR \
+  --transformer debug_outputs/coevolve/v15/noevo_xsec/gen_$(printf %04d $G)/policy.pth --out $O/eval.json

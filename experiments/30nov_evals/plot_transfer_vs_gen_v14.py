@@ -1,41 +1,55 @@
-"""v14 only (30 Nov 2026, the user: the transfer-vs-generation plot without baselines): zero-shot transfer of each
-v14/k5_allf generation's policy to the CALIBRATED vendor hands, mean goals / episode over the 7 original vendor hands
-(SHARPA excluded: not scored for every generation), against generation. Source: v14's transfer monitor
-(experiments/29nov_v14/results/transfer.json, 50 episodes per hand, sampled actions). Same numbers as the v14 line of
-plot_transfer_vs_gen.py.
+"""v14 zero-shot transfer to the calibrated vendor hands, by generation (updated 1 Dec 2026 with gens 12-16; the user's
+paper style, one-phase-paper/figures_drafts/paper_style.py).
+
+Mean goals / episode over the 8-hand headline set: Wuji, LEAP (finger abduction clipped to +-30 deg, the headline asset
+since the 1 Dec calibration audit), Allegro, Dex3, Tesollo, XHand, Shadow, SHARPA. Source: v14's transfer monitor
+(experiments/29nov_v14/results/transfer.json; 50 episodes per hand, sampled actions; the monitor backfilled the clipped
+LEAP and SHARPA for every generation). One run.
 
     .venv_isaacsim/bin/python experiments/30nov_evals/plot_transfer_vs_gen_v14.py
 """
 import json
+import sys
 from pathlib import Path
+
 import numpy as np
 import matplotlib
-matplotlib.use("Agg"); import matplotlib.pyplot as plt
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
 R = Path(__file__).resolve().parents[2]
-H7 = ["wuji2", "leap", "allegro", "dex3", "tesollo", "xhand", "shadow"]
-rows = {}
-for h, v in json.load(open(R / "experiments/29nov_v14/results/transfer.json")).items():
-    k = h.split("_left")[0]
-    if k not in H7 or not (h.endswith("_canoncmount") or h.endswith("_canonmount")): continue
-    for lab, p in v["policies"].items():
-        if lab.startswith("v14/k5_allf:") and not lab.endswith(":mean"):
-            rows.setdefault(int(lab.split(":")[1]), {})[k] = p["goals_per_episode"]
-tr = {g: float(np.mean([c[h] for h in H7])) for g, c in rows.items() if all(h in c for h in H7)}
-print(tr)
-INK, INK2, GRID, COL = "#191919", "#666666", "#e6e6e6", "#257de0"
-fig, a = plt.subplots(1, 1, figsize=(7.5, 4.5), facecolor="white")
-G = sorted(tr)
-a.plot(G, [tr[g] for g in G], "-o", color=COL, lw=2, ms=6, markeredgecolor="white", markeredgewidth=1.5)
-a.annotate(f"{tr[G[-1]]:.2f}", (G[-1], tr[G[-1]]), textcoords="offset points", xytext=(6, 0), va="center", fontsize=9, color=INK)
-a.set_title("v14 co-evolution: zero-shot transfer to calibrated vendor hands, by generation", loc="left", fontsize=11, color=INK)
-a.set_xlabel("generation (1.02 B env steps each)", color=INK2); a.set_ylabel("goals / episode, mean of 7 vendor hands", color=INK2)
-a.set_xticks(G); a.set_ylim(bottom=0)
-a.grid(axis="y", color=GRID); a.set_axisbelow(True)
-for s in ("top", "right"): a.spines[s].set_visible(False)
-for s in ("left", "bottom"): a.spines[s].set_color("#bdbdbd")
-a.tick_params(colors=INK2)
-fig.text(0.01, 0.015, "Wuji, LEAP, Allegro, Dex3, Tesollo, XHand, Shadow; calibrated = grammar joint signs + palm-centre origin;\n"
-         "sampled actions; 50 episodes per hand (transfer monitor); one run.", fontsize=7, color=INK2, wrap=True)
-fig.tight_layout(rect=(0, 0.09, 1, 1))
-out = R / "debug_outputs/coevolve/reports/transfer_vs_gen_v14.png"; out.parent.mkdir(parents=True, exist_ok=True)
-fig.savefig(out, dpi=140, facecolor="white"); print(out)
+sys.path.insert(0, "/share/portal/kk837/one-phase-paper/figures_drafts")
+import paper_style as ps  # noqa: E402
+
+HANDS = ["wuji2_left_uniform_handonly_canoncmount", "leap_left_uniform_handonly_canoncmount_abd30",
+         "allegro_left_uniform_handonly_canoncmount", "dex3_left_uniform_handonly_canoncmount",
+         "tesollo_left_uniform_handonly_canoncmount", "xhand_left_uniform_handonly_canoncmount",
+         "shadow_left_uniform_handonly_canonmount", "sharpa_left_uniform_handonly_canonmount"]
+
+
+def main() -> None:
+    T = json.load(open(R / "experiments/29nov_v14/results/transfer.json"))
+    per = {}
+    for h in HANDS:
+        for lab, p in T[h]["policies"].items():
+            if lab.startswith("v14/k5_allf:") and not lab.endswith(":mean"):
+                per.setdefault(int(lab.split(":")[1]), {})[h] = p["goals_per_episode"]
+    G = sorted(g for g, c in per.items() if all(h in c for h in HANDS))
+    mean = np.array([np.mean([per[g][h] for h in HANDS]) for g in G])
+    print({g: round(float(m), 3) for g, m in zip(G, mean)})
+
+    ps.configure(scale=1.0)
+    fig, ax = plt.subplots(figsize=(ps.COLUMN_WIDTH, 2.3))
+    ps.style_axis(ax)
+    ax.plot(G, mean, "-o", color=ps.COLORS["hero"], lw=1.6, ms=3.2, markeredgecolor="white", markeredgewidth=0.6)
+    ax.annotate(f"{mean[-1]:.2f}", (G[-1], mean[-1]), textcoords="offset points", xytext=(4, 0), va="center", fontsize=7.5)
+    ax.set_xticks(G[::2]); ax.set_xlim(-0.5, G[-1] + 1.3); ax.set_ylim(0, max(mean) * 1.15)
+    ax.set_xlabel("Co-evolution generation (1.02 B env steps each)")
+    ax.set_ylabel("Zero-shot goals / episode")
+    ax.set_title("Transfer to 8 commercial hands (mean)", loc="left")
+    fig.tight_layout()
+    ps.save_figure(fig, R / "debug_outputs/coevolve/reports/transfer_vs_gen_v14", formats=("png",))
+
+
+if __name__ == "__main__":
+    main()
