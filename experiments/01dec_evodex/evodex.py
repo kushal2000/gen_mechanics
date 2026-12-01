@@ -68,11 +68,24 @@ def write_manifests(run: Path, g: int, hands: list[dict], cfg: dict, grid: dict)
         save(gd / f"p{r}_manifest.json", {"generation": g, "grid": grid, "hands": hands[r * k:(r + 1) * k]})
 
 
-def write_manifests_var(run: Path, g: int, per_gpu: list[list[dict]], grid: dict) -> None:
-    """latent mode: each GPU process gets its own (possibly unequal) list of designs"""
+ENV_QUANTUM = 64                                                # envs per design are a multiple of this
+
+
+def gpu_env_split(n_designs: int, gpu_envs: int) -> int:
+    """envs per design when a GPU's full env budget is split evenly over its designs (rounded down to ENV_QUANTUM)"""
+    return max(ENV_QUANTUM, (gpu_envs // max(1, n_designs)) // ENV_QUANTUM * ENV_QUANTUM)
+
+
+def write_manifests_var(run: Path, g: int, per_gpu: list[list[dict]], grid: dict, cfg: dict | None = None) -> None:
+    """latent mode: each GPU process gets its own list of designs. Budget matching (1 Dec, the user: "Match total steps by
+    increasing budget after rejection"): every GPU keeps its full env budget (designs_per_gpu x envs_per_design, 16,384)
+    split evenly over its designs, so a generation spends ~ the same env steps (~1.024B) however many samples were
+    rejected; each design's PPO batch (its whole rollout, 1 minibatch) grows accordingly."""
     gd = gen_dir(run, g); gd.mkdir(parents=True, exist_ok=True)
+    gpu_envs = (cfg or {}).get("designs_per_gpu", 8) * (cfg or {}).get("envs_per_design", 2048)
     for r, hands in enumerate(per_gpu):
-        save(gd / f"p{r}_manifest.json", {"generation": g, "grid": grid, "hands": hands})
+        save(gd / f"p{r}_manifest.json", {"generation": g, "grid": grid, "hands": hands,
+                                          "envs_per_design": gpu_env_split(len(hands), gpu_envs)})
 
 
 def _latent_propose(run: Path, cfg: dict, es, g: int, fame: dict, grid: dict, S: dict) -> int:
@@ -211,16 +224,19 @@ def trained(a) -> None:
     g = S["generation"]; gd = gen_dir(run, g)
     fit = fitness_of(gd, cfg)
     secs = []
+    steps_total = 0
     for r in range(cfg["gpus"]):
-        s = load(gd / f"p{r}" / "train_summary.json"); secs.append(s["seconds"])
+        s = load(gd / f"p{r}" / "train_summary.json"); secs.append(s["seconds"]); steps_total += int(s.get("env_steps", 0))
         for i in s["designs"]:
             pol = gd / f"p{r}" / "policies" / f"{i}.pt"
-            fame[i].update(**fit[i], policy=str(pol.resolve().relative_to(REPO)), trained_gen=g)
+            fame[i].update(**fit[i], policy=str(pol.resolve().relative_to(REPO)), trained_gen=g,
+                           envs=int(s["envs_per_design"]), env_steps=int(s["envs_per_design"]) * int(s["updates"]) * int(s["horizon"]))
     save(run / "hall_of_fame.json", fame)
     top = sorted((v["fitness"], i) for i, v in fame.items() if "fitness" in v)[::-1][: cfg["parents"]]
     gen_f = [fit[i]["fitness"] for i in fit]
     S["history"].append({"generation": g, "fitness_mean": float(np.mean(gen_f)), "fitness_max": float(np.max(gen_f)),
                          "goals_max": float(max(v["goals"] for v in fit.values())), "train_seconds_max": float(max(secs)),
+                         "env_steps_total": steps_total,
                          "hall_of_fame_top": [[i, round(f, 5)] for f, i in top]})
     S["trained"] = True; save(run / "state.json", S)
     save(gd / "summary.json", {"generation": g, "designs": fit, **S["history"][-1]})

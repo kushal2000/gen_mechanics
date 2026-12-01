@@ -1,7 +1,7 @@
 """The latent design model (1 Dec 2026), SPaCE (EvoDex: Spherical Projection autoencoder with Contrastive Embeddings) on our
-grammar. Decoder and sphere projection are the REFERENCE modules, imported unchanged from the EvoDex ICLR submission code
-(/share/portal/kk837/evo-dex-bots: model/decoder.py ARDecoder + SphereProjection, at their trained configuration: 4 layers,
-d 384, 8 heads, FF 1536 GELU, 8 memory tokens, latent 32). Ours: the ENCODER -- a transformer over our design tokens in
+grammar. Decoder and sphere projection are space.py's (our implementation of the paper's SPaCE components, 1 Dec 2026;
+verified identical to the reference on our trained checkpoint, check_space.py), at the paper's configuration: 4 layers,
+d 384, 8 heads, FF 1536 GELU, 8 memory tokens, latent 32. Ours: the ENCODER -- a transformer over our design tokens in
 place of their 3D-voxel ResNet + kinematic-graph GNN (our designs are fully parametric, so the token sequence carries the
 whole body plan) -- and the grammar (tokens.GrammarMask) the decoder is masked with."""
 from __future__ import annotations
@@ -16,12 +16,7 @@ from torch import nn
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
 import tokens as T  # noqa: E402
-from evodex_ref import REF_ROOT  # noqa: E402
-from evodex_ref.generate import generate as ref_generate  # noqa: E402
-
-if REF_ROOT not in sys.path:
-    sys.path.append(REF_ROOT)
-from model.decoder import ARDecoder, SphereProjection  # noqa: E402  (reference code, unchanged)
+from space import ARDecoder, SphereProjection, generate  # noqa: E402
 
 ARCH = dict(latent_dim=32, d_model=384, n_heads=8, dim_ff=1536, n_layers=4, mem_tokens=8, enc_layers=4)
 
@@ -55,7 +50,7 @@ class LatentDesignModel(nn.Module):
         a = {**ARCH, **kw}; self.arch = a
         self.encoder = TokenEncoder(a["d_model"], a["n_heads"], a["dim_ff"], a["enc_layers"])
         self.proj = SphereProjection(self.encoder.repr_dim, a["latent_dim"])
-        self.decoder = ARDecoder(vocab_size=T.V, d_model=a["d_model"], n_heads=a["n_heads"], dim_ff=a["dim_ff"],
+        self.decoder = ARDecoder(vocab_size=T.V, pad=T.PAD, d_model=a["d_model"], n_heads=a["n_heads"], dim_ff=a["dim_ff"],
                                  n_layers=a["n_layers"], dropout=0.0, max_len=T.MAX_LEN, latent_dim=a["latent_dim"],
                                  mem_tokens=a["mem_tokens"])
 
@@ -66,7 +61,7 @@ class LatentDesignModel(nn.Module):
     def decode_tokens(self, z: torch.Tensor, mode: str = "greedy") -> list[np.ndarray]:
         """grammar-masked decode (z is normalised onto the sphere first, as the reference DesignDecoder does)"""
         z = torch.nn.functional.normalize(z.float(), dim=-1)
-        return ref_generate(self.decoder, z, T.GrammarMask, T.BOS, T.END, T.PAD, mode=mode)
+        return generate(self.decoder, z, T.GrammarMask, T.BOS, T.END, T.PAD, mode=mode)
 
 
 def save(model: LatentDesignModel, path: str | Path, extra: dict | None = None) -> None:

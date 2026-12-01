@@ -54,7 +54,10 @@ def main() -> None:
     AppLauncher.add_app_launcher_args(ap)
     a, _ = ap.parse_known_args()
     run_dir = Path(a.run_dir).resolve(); run_dir.mkdir(parents=True, exist_ok=True)
-    man = json.loads(Path(a.manifest).read_text()); E = len(man["hands"]); N = E * a.envs_per_design
+    man = json.loads(Path(a.manifest).read_text()); E = len(man["hands"])
+    if man.get("envs_per_design"):                  # latent mode (1 Dec): the GPU's env budget split over its valid designs
+        a.envs_per_design = int(man["envs_per_design"])
+    N = E * a.envs_per_design
     os.environ.setdefault("ALLF_ON", "1"); os.environ.setdefault("ALLF_DIST", "0.02"); os.environ.setdefault("ALLF_WINDOW", "1.0")
     os.environ.setdefault("ALLF_GUIDE", "0")                         # v15e's all-fingers settings (its config.json)
     sys.argv = [sys.argv[0]] + env_overrides(str(Path(a.manifest).resolve().relative_to(REPO)) if Path(a.manifest).resolve().is_relative_to(REPO) else a.manifest, N, a.seed)

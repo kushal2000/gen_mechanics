@@ -24,7 +24,7 @@ REPO = HERE.parents[2]
 sys.path[:0] = [str(REPO), str(HERE)]
 import tokens as T  # noqa: E402
 from augment import augment  # noqa: E402
-from evodex_ref.space_step import lr_lambda, space_loss  # noqa: E402
+from space import lr_lambda, space_loss  # noqa: E402
 from latent_model import LatentDesignModel, save  # noqa: E402
 
 

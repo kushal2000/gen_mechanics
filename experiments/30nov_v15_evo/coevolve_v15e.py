@@ -267,6 +267,37 @@ def _cell(design: dict):
     return niches_v15.cell(v3.hand_from_dict(design))
 
 
+XSEC_WIDTHS = (15.0, 17.0, 19.0, 21.0, 23.0, 25.0)
+
+
+def _xsec_cap(spec_path: str):
+    """The widest square finger (mm) at which the design still passes v3.clear -- the same rule and cache file
+    (xsection_wmax.json next to the spec) as experiments/30nov_v15/xsection_env._wmax."""
+    from hand_sampler.grammar import hand as gh, v3
+    cache = Path(spec_path).with_name("xsection_wmax.json")
+    if cache.exists():
+        return
+    d = json.loads(Path(spec_path).read_text())["design"]
+    h = v3.hand_from_dict(d if isinstance(d, dict) else json.loads(d))
+    best = min(XSEC_WIDTHS)
+    for w in sorted(XSEC_WIDTHS, reverse=True):
+        if w <= 20 or v3.clear(gh.Hand(fingers=tuple(v3.as_v3(f, width=int(round(w))) for f in h.fingers))):
+            best = w
+            break
+    cache.write_text(json.dumps({"wmax_mm": best, "widths_tested": list(XSEC_WIDTHS)}))
+
+
+def precompute_xsec(manifest_path: Path, workers: int = 12) -> int:
+    """1 Dec 2026: cache every training design's cross-section width cap here, on CPU, so the training process never
+    forks a Pool after CUDA init (that crashed v15 gen 6 setup). Returns how many caches were written."""
+    man = json.loads(Path(manifest_path).read_text())["hands"]
+    todo = [str(REPO / h["spec"]) for h in man if not (REPO / h["spec"]).with_name("xsection_wmax.json").exists()]
+    if todo:
+        with Pool(workers) as pool:
+            pool.map(_xsec_cap, todo, chunksize=8)
+    return len(todo)
+
+
 def _build(job):
     rid, design, out_dir = job
     from hand_sampler.grammar import v3
@@ -294,6 +325,8 @@ def next_gen(args) -> None:
         (nd / "manifest.json").write_text(json.dumps({**man, "generation": g + 1}))
     else:
         hist.update(search(run, cfg, reg, man, archive, lab, g, nd))
+    n_x = precompute_xsec(nd / "manifest.json")
+    print(f"[coevolve_v15e] {run.name}: cross-section caps precomputed for {n_x} new designs", flush=True)
     S["history"].append({**hist, "propose_s": time.time() - t0})
     S.update({"generation": g + 1, "trained": False, "checkpoint": str(gd / "policy.pth"), "train_run": None})
     save(run, "state.json", S)

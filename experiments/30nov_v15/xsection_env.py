@@ -102,8 +102,14 @@ class XSectionOlympicsEnv(AllFingersOlympicsEnv):
         t1 = time.time()
         # 2. per design, the widest width its spacing allows (cached next to the design)
         jobs = [(str(REPO / s) if not Path(s).is_absolute() else s, WIDTHS_MM) for s in specs]
-        with Pool(min(16, os.cpu_count() or 4)) as pool:
-            wmax = dict(pool.map(_wmax, jobs, chunksize=16))
+        # 1 Dec 2026: NO multiprocessing here. Forking a Pool inside this process (after CUDA / PhysX are initialised)
+        # intermittently crashed setup ("CUDA error: initialization error" in omni.physx.fabric, then segfaults; v15 gen
+        # 6, EvoDex gen-0 p0). The drivers now precompute xsection_wmax.json for every design they build
+        # (experiments/30nov_v15_evo/coevolve_v15e.py precompute_xsec); anything still missing is computed here, serially.
+        missing = [j for j in jobs if not Path(j[0]).with_name("xsection_wmax.json").exists()]
+        if missing:
+            print(f"[xsection] computing {len(missing)} missing width caps in-process (no fork)", flush=True)
+        wmax = dict(_wmax(j) for j in jobs)
         cap_of = [wmax[j[0]] for j in jobs]
         t2 = time.time()
         # 3. one small USD per (design, width): /Robot references the design's base template and overrides only its finger

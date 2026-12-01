@@ -24,19 +24,33 @@ read -r G TRAINED GPUS EPD UPD HOR < <($P -c "import json; s = json.load(open('$
 GD=$RUN/$(printf gen_%04d "$G")
 echo "[evodex] $NAME gen $G on $(hostname) (trained $TRAINED): $GPUS GPUs, $EPD envs per design, $UPD updates x $HOR"
 if [ "$TRAINED" = 0 ]; then
-  PIDS=()
   IFS=, read -r -a GPU_LIST <<< "${CUDA_VISIBLE_DEVICES:-0,1,2,3,4,5,6,7}"   # the job's allocated GPUs; process r -> the r-th
   (( ${#GPU_LIST[@]} >= GPUS )) || { echo "[evodex] $GPUS GPUs configured but only ${#GPU_LIST[@]} allocated: ${CUDA_VISIBLE_DEVICES:-}"; exit 1; }
+  # 1 Dec: resume-safe (a process that finished in an earlier job keeps its result) and each process retried once, at
+  # once and in parallel with the others (an Isaac start-up crash -- "CUDA error: initialization error" in
+  # omni.physx.fabric, then a segfault -- killed gen 0's p0 once while p1-p3 trained normally)
+  run_proc() {
+    local r=$1
+    for attempt in 1 2; do
+      [ -f "$GD/p$r/train_summary.json" ] && return 0
+      if [ $attempt = 2 ]; then
+        mkdir -p "$GD/failed"; cp "$GD/p$r/train.log" "$GD/failed/p${r}_train_attempt1.log" 2>/dev/null
+        echo "[evodex] process $r failed (attempt 1, log kept in $GD/failed); retrying once"
+      fi
+      rm -rf "$GD/p$r"; mkdir -p "$GD/p$r"
+      WB=(); [[ "${WANDB:-1}" == 1 ]] && WB=(--wandb-project evodex_v15 --wandb-group "$NAME" --wandb-name "${NAME}_g${G}_p${r}")
+      CUDA_VISIBLE_DEVICES=${GPU_LIST[$r]} $P -u $D/train_ensemble.py --headless --manifest "$GD/p${r}_manifest.json" --run-dir "$GD/p$r" \
+        --envs-per-design "$EPD" --updates "$UPD" --horizon "$HOR" --seed $(( ${SEED:-100} + 1000 * G + r )) ${WB[@]+"${WB[@]}"} \
+        > "$GD/p$r/train.log" 2>&1
+    done
+  }
+  PIDS=()
   for ((r = 0; r < GPUS; r++)); do
-    rm -rf "$GD/p$r"; mkdir -p "$GD/p$r"
-    WB=(); [[ "${WANDB:-1}" == 1 ]] && WB=(--wandb-project evodex_v15 --wandb-group "$NAME" --wandb-name "${NAME}_g${G}_p${r}")
-    CUDA_VISIBLE_DEVICES=${GPU_LIST[$r]} $P -u $D/train_ensemble.py --headless --manifest "$GD/p${r}_manifest.json" --run-dir "$GD/p$r" \
-      --envs-per-design "$EPD" --updates "$UPD" --horizon "$HOR" --seed $(( ${SEED:-100} + 1000 * G + r )) ${WB[@]+"${WB[@]}"} \
-      > "$GD/p$r/train.log" 2>&1 &
-    PIDS+=($!)
+    if [ -f "$GD/p$r/train_summary.json" ]; then echo "[evodex] process $r already finished (kept)"; continue; fi
+    run_proc $r & PIDS+=($!)
   done
+  for pid in "${PIDS[@]}"; do wait "$pid"; done
   FAIL=0
-  for pid in "${PIDS[@]}"; do wait "$pid" || FAIL=1; done
   for ((r = 0; r < GPUS; r++)); do
     [ -f "$GD/p$r/train_summary.json" ] || { echo "[evodex] process $r did not finish; see $GD/p$r/train.log"; tail -20 "$GD/p$r/train.log"; FAIL=1; }
   done
@@ -45,7 +59,13 @@ if [ "$TRAINED" = 0 ]; then
 fi
 $P $D/evodex.py next --run "$RUN" || exit 1
 if (( G + 1 < ${MAX_GEN:-49} )); then
-  sbatch --job-name="EVODEX_$NAME" --export=ALL,RUN="$RUN" $D/evodex.sub
+  # 1 Dec (the user: "We can use more cpus if available"): request what compute-01 has free right now, counting this
+  # job's own CPUs (released on exit), at least 1 and at most 12 (the user, 1 Dec: "submit with 12 CPUs"); --mem stays at 96 GB.
+  NODE=$(scontrol show node portal-compute-01 2>/dev/null)
+  TOT=$(grep -o 'CPUTot=[0-9]*' <<< "$NODE" | cut -d= -f2); ALLOC=$(grep -o 'CPUAlloc=[0-9]*' <<< "$NODE" | cut -d= -f2)
+  NCPU=$(( ${TOT:-1} - ${ALLOC:-1} + ${SLURM_CPUS_PER_TASK:-1} )); (( NCPU > 12 )) && NCPU=12; (( NCPU < 1 )) && NCPU=1
+  echo "[evodex] next generation requests $NCPU CPU(s)"
+  sbatch --job-name="EVODEX_$NAME" --cpus-per-task=$NCPU --export=ALL,RUN="$RUN" $D/evodex.sub
 else
   echo "[evodex] $NAME: reached MAX_GEN=${MAX_GEN:-49}"
 fi

@@ -138,8 +138,8 @@ def propose(run: Path, cfg: dict, es, g: int, fame: dict, grid: dict, write_mani
         alias = f"{src['id']}~r{len(hands)}"
         fame[alias] = {**fame[src["id"]], "alias_of": src["id"]}
         hands.append({**src, "id": alias})
-    per = [hands[r::n_gpu] for r in range(n_gpu)]           # round-robin over the GPU processes
-    write_manifests_var(run, g, per, grid)
+    per = [hands[r::n_gpu] for r in range(n_gpu)]           # spread evenly over the GPU processes (e.g. 20 -> 5,5,5,5)
+    write_manifests_var(run, g, per, grid, cfg)
     gd = run / f"gen_{g:04d}"; gd.mkdir(parents=True, exist_ok=True)
     (gd / "candidates.json").write_text(json.dumps(cands))
     np.savez(gd / "population.npz", X=X)
