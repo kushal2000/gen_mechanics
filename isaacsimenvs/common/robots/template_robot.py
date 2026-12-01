@@ -124,7 +124,10 @@ def _hull(points: np.ndarray) -> tuple[np.ndarray, list[tuple[int, int, int]]]:
 
 
 def _read_obj(path: Path) -> np.ndarray:
-    pts = [tuple(float(v) for v in line.split()[1:4]) for line in path.read_text().splitlines()
+    if path.suffix.lower() == ".stl":
+        import trimesh
+        return np.asarray(trimesh.load(path, force="mesh").vertices, float)
+    pts =[tuple(float(v) for v in line.split()[1:4]) for line in path.read_text().splitlines()
            if line.startswith("v ")]
     if not pts:
         raise ValueError(f"{path}: no vertices")
