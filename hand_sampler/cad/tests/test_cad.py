@@ -157,13 +157,9 @@ def test_a_flipped_servo_is_held_by_the_link_after_it():
     assert [sp.key for sp in d.parts[("link", 0, 3)].holds] == [("f", 0, 3)]
 
 
-BOXED_IN = pytest.mark.xfail(strict=True, reason=(
-    "a row of three base servos 40 mm apart, their axes along the row: the middle one's case screws face its "
-    "neighbours' housings 13 mm away, so with every servo screwed straight into the palm (Martin, 10/29) no "
-    "screwdriver reaches them; open (LOG, 10/29)"))
-
-
-@pytest.mark.parametrize("name", [pytest.param(n, marks=BOXED_IN) if n == "cut" else n for n in HANDS])
+@pytest.mark.parametrize("name", HANDS)   # "cut": a row of three base servos 40 mm apart, the middle one's case
+                                          # screws driven at an angle past its neighbours' housings (12/01; open
+                                          # since 10/29)
 def test_every_part_renders_and_every_check_passes(name, tmp_path):
     _openscad()
     kit = package.generate(HANDS[name](), tmp_path)

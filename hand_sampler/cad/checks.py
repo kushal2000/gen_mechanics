@@ -30,7 +30,7 @@ import numpy as np
 
 from hand_sampler.grammar import derive as dv
 
-from .design import ARM_MM, ARM_X0, Design, ServoSpot, T, inv
+from .design import ARM_MM, ARM_X0, DRIVER_TILTS_DEG, Design, ServoSpot, T, inv
 from .servo import HL3915
 
 JOINT_STEP_DEG = 10.0
@@ -211,6 +211,9 @@ def _joint_checks(design: Design, solids: Dict, rep: Report) -> None:
                                 f"and the {kept} case screws on its idler side")
         elif kept < 4:
             rep.warnings.append(f"servo {name}: its housing keeps 3 of its 4 screw bosses (use 3 screws)")
+        if sp.key in getattr(design, "angled", {}):
+            rep.warnings.append(f"servo {name}: its case screws are driven at {design.angled[sp.key]:.0f} degrees "
+                                f"from its axis, past the housing beside it")
         if sp.key in getattr(design, "tunnelled", []):
             rep.warnings.append(f"servo {name}: boxed in by other walls and housings: its case screws are reached "
                                 f"through a tunnel through the palm")
@@ -308,14 +311,15 @@ def _assembly_order(sp: ServoSpot, P, C, finger=None, entry: int = -1) -> Option
         reach = sum((P ^ _xf(dv_, sp.S_parent)).volume() <= TOUCH_MM3 for dv_ in _case_driver_list(FAR_YZ + NEAR_YZ, (-1,)))
         if reach < 3:
             return None
-    elif sum((P ^ _xf(dv_, sp.S_parent)).volume() <= TOUCH_MM3 for dv_ in _case_driver_list()) < 2:
+    elif max(sum((P ^ _xf(dv_, sp.S_parent)).volume() <= TOUCH_MM3 for dv_ in _case_driver_list(tilt=t))
+             for t in CASE_DRIVER_TILTS) < 2:
         return None
     if finger is not None:
         Ps = _xf(P, inv(sp.S_parent))
         slides = all((Ps ^ finger.translate([0.0, entry * float(t), 0.0])).volume() <= TOUCH_MM3
                      for t in np.arange(2.0, 61.0, 4.0))
-        drivers = sum((Ps ^ d).volume() <= TOUCH_MM3 and (finger ^ d).volume() <= TOUCH_MM3
-                      for d in _case_driver_list())
+        drivers = max(sum((Ps ^ d).volume() <= TOUCH_MM3 and (finger ^ d).volume() <= TOUCH_MM3
+                          for d in _case_driver_list(tilt=t)) for t in CASE_DRIVER_TILTS)
         if slides and drivers >= 2:
             return "link first"
     lo, hi = sp.rot_deg
@@ -338,14 +342,25 @@ def _assembly_order(sp: ServoSpot, P, C, finger=None, entry: int = -1) -> Option
     return "link first"
 
 
-def _case_driver_list(holes=FAR_YZ, sides=(-1, 1)):
+CASE_DRIVER_TILTS = (0.0,) + DRIVER_TILTS_DEG
+"""A case screw's screwdriver along the servo's axis, or tilted toward the
+case's back where the design gives it that way (`Design._screw_ways`)."""
+
+
+def _case_driver_list(holes=FAR_YZ, sides=(-1, 1), tilt: float = 0.0):
+    """A screwdriver's shaft (3.2 mm) on each case screw, 25 mm out from the
+    side plate along the servo's axis, or turned `tilt` degrees toward the
+    case's back about the screw (servo frame)."""
     import manifold3d as m3
 
     out = []
     for y, z in holes:
         for s in sides:
-            c = m3.Manifold.cylinder(25.0, 1.6, 1.6, 16).rotate([0.0, 90.0, 0.0])
-            out.append(c.translate([14.0 if s > 0 else -39.0, y, z]))
+            c = m3.Manifold.cylinder(25.0, 1.6, 1.6, 16).rotate([0.0, 90.0, 0.0])      # along +X from 0
+            if s < 0:
+                c = c.rotate([0.0, 0.0, 180.0])                                         # along -X
+            c = c.translate([s * 0.4, 0.0, 0.0]).rotate([0.0, 0.0, s * tilt])
+            out.append(c.translate([s * 13.6, y, z]))
     return out
 
 

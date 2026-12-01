@@ -94,8 +94,24 @@ def test_general_hand_is_in_the_grammar_only():
     assert check(h, NO_RULES) == []
     out = check(h, FEETECH_RULES)
     assert any("coupled joints not allowed" in o for o in out)
-    assert any("off the 40 mm grid" in o for o in check(h, FEETECH_COARSE_RULES))
     assert hand_from_dict(hand_to_dict(h)) == h
+
+
+def test_continuous_bases_and_lengths():
+    """Bases and link lengths take any value (Martin, 12/01: continuous
+    values, no grid): off the stages' steps a hand still follows the rules
+    if it keeps its floors and limits, and round-trips; below a floor it
+    does not."""
+    h = simple_hand()
+    g = _edit_finger(h, 0, y=h.fingers[0].y + 4.6, z=h.fingers[0].z - 2.5)
+    g = _edit_finger(g, 1, joints=tuple(replace(j, length=j.length + 3.3) for j in g.fingers[1].joints))
+    assert check(g, FEETECH_RULES) == [] and check(g, FEETECH_COARSE_RULES) == []
+    assert hand_from_dict(hand_to_dict(g)) == g
+    assert hand_from_dict(hand_to_dict(h)) == h and all(isinstance(f.y, int) for f in hand_from_dict(hand_to_dict(h)).fingers)
+    low = _edit_joints(h, 0, ((BEND, 26.9), (BEND, 50)))
+    assert any("not allowed (27-90" in o for o in check(low, FEETECH_RULES))
+    for op in ops.OPERATORS:                     # every operator takes such a hand (they step on the grid from it)
+        ops.can_act(g, op, FEETECH_RULES)
 
 
 def test_canonical_axis_is_a_line():
@@ -122,7 +138,6 @@ def _edit_joints(h: Hand, i: int, joints) -> Hand:
     (lambda h: replace(h, fingers=h.fingers[:1]), "fingers, allowed"),
     (lambda h: replace(h, fingers=h.fingers + h.fingers[:2]), "fingers, allowed"),
     (lambda h: _edit_joints(h, 0, ((BEND, 50),) * 6), "joints, allowed"),
-    (lambda h: _edit_finger(h, 0, y=-75), "off the 10 mm grid"),        # the fine stage's (the coarse one's: 40)
     (lambda h: _edit_finger(h, 2, z=0), "from the palm centre, allowed 40-90"),
     (lambda h: _edit_finger(h, 0, y=-80, z=40, facing=90), "faces back across the palm"),
     (lambda h: _edit_joints(h, 0, ((BEND, 20), (BEND, 40))), "not allowed (27-90"),          # 27-41 turn the next bend servo
@@ -132,7 +147,6 @@ def _edit_joints(h: Hand, i: int, joints) -> Hand:
     (lambda h: _edit_joints(h, 0, ((BEND, 0), (SPREAD, 0), (BEND, 30))), "link length 0 mm not allowed"),
     (lambda h: _edit_joints(h, 0, ((BEND, 50), (BEND, 95))), "link length 95"),
     (lambda h: _edit_joints(h, 0, ((BEND, 90), (BEND, 90), (BEND, 90))), "mm long, allowed 225"),
-    (lambda h: _edit_joints(h, 0, ((BEND, 55), (BEND, 30))), "link length 55"),
     (lambda h: _edit_joints(h, 0, ((BEND, 50), ((5, 0), 30))), "axis off the 30 degree grid"),
     (lambda h: _edit_joints(h, 0, ((BEND, 50), ((180, 0), 30))), "not canonical"),
     (lambda h: _edit_finger(h, 0, facing=10), "grid"),

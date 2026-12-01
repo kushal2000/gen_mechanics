@@ -2,9 +2,11 @@
 (`project-notes/grammar/GRAMMAR-LOCK-2026-10-07.md`, revised 2026-10-14).
 
 A hand is a flat palm plate with 2-6 fingers, built from one motor (the
-Feetech HL-3915, `motor.py`). Everything is stored as integers on one grid:
-millimetres in steps of 10, degrees in steps of 30; a link at a servo floor
-1 mm past the grid (41 mm, `motor.floor_mm`) is the one exception.
+Feetech HL-3915, `motor.py`). Sampling and mutation step on a grid:
+millimetres in steps of 10, degrees in steps of 30, a link at a servo floor
+off it (41 mm, `motor.floor_mm`). Bases and link lengths may take any value
+(Martin, 12/01: continuous values, no grid; `check` asks only for the
+floors and limits); angles stay on the 30 degree grid.
 
 Frames
 ------
@@ -42,7 +44,7 @@ import json
 import math
 from functools import lru_cache
 from dataclasses import dataclass, replace
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple, Union
 
 import numpy as np
 
@@ -341,6 +343,27 @@ break the minimum fingertip rule")."""
 
 def _is_int(v) -> bool:
     return isinstance(v, int) and not isinstance(v, bool)
+
+
+def _is_real(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def _length_ok(f: "Finger", j: int, L, r: "Rules") -> bool:
+    """Link j of finger f may be `L` mm long: any value from its floor to the
+    longest link, 0 where two joints may share a point, and anything short of
+    the lying floor where it may be side-mounted (Martin, 12/01: continuous
+    values, no grid; sampling and mutation keep their steps,
+    `allowed_lengths`)."""
+    if not _is_real(L) or L < 0:
+        return False
+    if L in allowed_lengths(f, j, r.buildable_links, r.max_link_mm, r.link_step_mm, r.tip_grip_mm):
+        return True
+    if L > r.max_link_mm:
+        return False
+    if 0 < L and side_mount_ok(f, j, r.buildable_links) and L < _side_floor(tuple(f.joints[j].axis), tuple(f.joints[j + 1].axis)):
+        return True
+    return L >= length_floor_mm(f, j, r.buildable_links, r.tip_grip_mm)
 
 
 def bend_first(f: Finger) -> bool:
@@ -660,8 +683,8 @@ def check(hand: Hand, rules: Optional[Rules] = None) -> List[str]:
         out.append(f"{npj} palm joints, allowed at most {r.max_palm_joints}")
     for i, f in enumerate(hand.fingers):
         tag = f"finger {i}"
-        if not all(_is_int(v) for v in (f.y, f.z, f.facing, f.tilt)):
-            out.append(f"{tag}: mount values must be integers (mm, degrees)")
+        if not (all(_is_real(v) for v in (f.y, f.z)) and all(_is_int(v) for v in (f.facing, f.tilt))):
+            out.append(f"{tag}: base position must be numbers (mm), facing and tilt integers (degrees)")
             continue
         if f.facing % GRID_DEG or f.tilt % GRID_DEG:
             out.append(f"{tag}: facing/tilt off the {GRID_DEG} degree grid")
@@ -672,8 +695,6 @@ def check(hand: Hand, rules: Optional[Rules] = None) -> List[str]:
         if f.tilt and bend_first(f):
             out.append(f"{tag}: tilt {f.tilt} with a bend first (the bend already turns the finger out of "
                        f"the plate; tilt 0)")
-        if f.y % r.base_pitch_mm or f.z % r.base_pitch_mm:
-            out.append(f"{tag}: base ({f.y}, {f.z}) off the {r.base_pitch_mm} mm grid")
         d = base_distance_mm(f)
         lo, hi = r.base_distance_mm
         if not (lo <= d <= hi):
@@ -700,16 +721,14 @@ def check(hand: Hand, rules: Optional[Rules] = None) -> List[str]:
                 out.append(f"{jtag}: axis {jt.axis} not canonical ({canonical_axis(az, el)})")
         if not bad_axis:
             for j, jt in enumerate(f.joints):
-                allowed = allowed_lengths(f, j, r.buildable_links, r.max_link_mm, r.link_step_mm, r.tip_grip_mm)
-                if not _is_int(jt.length) or jt.length not in allowed:
+                if not _length_ok(f, j, jt.length, r):
                     lo_mm = length_floor_mm(f, j, r.buildable_links, r.tip_grip_mm)
                     zero = "0 or " if zero_link_ok(f, j, r.buildable_links) else ""
                     if side_mount_ok(f, j, r.buildable_links):
                         side = _side_floor(tuple(jt.axis), tuple(f.joints[j + 1].axis))
                         zero = f"0-{side - 1} side-mounted or "
                     out.append(f"{tag} joint {j}: link length {jt.length} mm not allowed "
-                               f"({'fingertip ' if j == nj - 1 else ''}{zero}{lo_mm}-{r.max_link_mm} mm "
-                               f"in {r.link_step_mm} mm steps)")
+                               f"({'fingertip ' if j == nj - 1 else ''}{zero}{lo_mm}-{r.max_link_mm} mm)")
         if finger_length_mm(f) > r.max_finger_length_mm:
             out.append(f"{tag}: {finger_length_mm(f)} mm long, allowed {r.max_finger_length_mm}")
     for k, p in enumerate(hand.palm_joints):
@@ -812,13 +831,22 @@ def hand_to_dict(hand: Hand) -> dict:
     }
 
 
+def _mm(v) -> Union[int, float]:
+    """A stored base position or link length, mm: whole values stay integers
+    (every sampled hand), others keep their value (Martin, 12/01: continuous
+    values, no grid; a hand built from a commercial one, as LEAP's 45.4 mm
+    finger pitch)."""
+    x = float(v)
+    return int(x) if x.is_integer() else round(x, 3)
+
+
 def hand_from_dict(d: dict) -> Hand:
     if d.get("grammar") != GRAMMAR_VERSION:
         raise ValueError(f"hand written by grammar {d.get('grammar')!r}, this checkout reads {GRAMMAR_VERSION!r}")
     fingers = tuple(
-        Finger(y=int(f["y"]), z=int(f["z"]), facing=int(f["facing"]), tilt=int(f["tilt"]),
+        Finger(y=_mm(f["y"]), z=_mm(f["z"]), facing=int(f["facing"]), tilt=int(f["tilt"]),
                joints=tuple(Joint(type=str(j["type"]), axis=(int(j["axis"][0]), int(j["axis"][1])),
-                                  length=int(j["length"])) for j in f["joints"]))
+                                  length=_mm(j["length"])) for j in f["joints"]))
         for f in d["fingers"]
     )
     palm = tuple(PalmJoint(facing=int(p["facing"]), offset=int(p["offset"])) for p in d.get("palm_joints", []))

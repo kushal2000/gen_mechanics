@@ -157,6 +157,10 @@ DRIVER_R_MM = 2.0
 room), along the servo's axis from either side plate (a flange cup's servo:
 from its idler face): the board's standoffs leave it clear."""
 LANE_MM = (30.0, 5.0)         # a lying servo's case screws: a screwdriver's way along its axis (reach, half-width)
+DRIVER_TILTS_DEG = (20.0, 25.0, 30.0, 35.0)
+"""How far a case screw's screwdriver may tilt from the servo's axis toward
+its back where the way along the axis runs into another housing (fingers
+side by side in one line: past the back of the housing beside it)."""
 CONTOUR_R_MM = 6.0 + 2.2      # an arm's way through other walls: a rectangle reaching a head's radius past the
                               # heads (library HORN_HOLE_R + M2_HEAD / 2 for a head on an axis)
 CONTOUR_X_MM = (ARM_X0 + ARM_MM + 1.0, ARM_X0 + ARM_MM + 25.0)   # from 1 mm past the arm's face (library SCREWDRIVER_REACH)
@@ -195,6 +199,20 @@ def T(R: Optional[np.ndarray] = None, t=(0.0, 0.0, 0.0)) -> np.ndarray:
 def inv(M: np.ndarray) -> np.ndarray:
     R, t = M[:3, :3], M[:3, 3]
     return T(R.T, -R.T @ t)
+
+
+def _translate(x: float, y: float, z: float) -> np.ndarray:
+    T = np.eye(4)
+    T[:3, 3] = (x, y, z)
+    return T
+
+
+def _rot_z(deg: float) -> np.ndarray:
+    """A turn about Z by `deg` (X toward Y)."""
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    R = np.eye(4)
+    R[:2, :2] = [[c, -s], [s, c]]
+    return R
 
 
 def mm(M: np.ndarray) -> str:
@@ -710,6 +728,7 @@ class Design:
         self.parts: Dict[Tuple, Part] = {}
         self.entry: Dict[Tuple, int] = {}         # a palm-held servo's way in: from its front (-1) or its back (+1)
         self.tunnelled: List[Tuple] = []          # servos whose case screws are reached through a tunnel (`_screw_ways`)
+        self.angled: Dict[Tuple, float] = {}      # servos whose case screws are driven at an angle (degrees; `_screw_ways`)
         self.notes: List[str] = []                # what the design had to give up (the checks report them)
         self.board: Optional[Dict] = None         # where the board lies on the palm's back (`_board_spot`), or None
         pose = dv.fk(hand)
@@ -1733,7 +1752,13 @@ class Design:
         wall at the palm's edge: a hole straight out through it), which no
         rib or fill enters. Through another wall (`walls`) only as a last
         resort (`tunnelled`, a note in the checks): Martin, 10/30, no deep
-        screw holes. The lane (seen from the face) and the tunnels."""
+        screw holes. Where both ways along the axis run into another housing
+        (three fingers side by side in one line, as LEAP's), the way tilts
+        toward the case's back by the least of `DRIVER_TILTS_DEG` that
+        clears, past the back of the housing beside it (Martin, 12/01: "place
+        the motors as is in the right place. just leave space so we can
+        screw things in at an angle with a screwdriver"; `angled`, a note).
+        The lane (seen from the face) and the tunnels."""
         S = sp.S_parent
         if not (self._at_plate(sp) and abs(float(S[0, 1])) < 0.7):
             return [], []
@@ -1741,24 +1766,34 @@ class Design:
         hx, y = HOUSING_MM[0], FAR_HOLES[0][0]
         O = _ccw(outline)
         xb, xt = -PLATE_HALF_MM, PALM_FACE_MM - PALM_PLATE_MM
-        best = None
-        for s in (1.0, -1.0):
-            lo, hi = (np.array([hx, y - w, -8.0 - w]), np.array([hx + reach, y + w, 8.0 + w])) if s > 0 else \
-                (np.array([-hx - reach, y - w, -8.0 - w]), np.array([-hx, y + w, 8.0 + w]))
-            c = 2.5                                              # the screwdriver's shaft round the two screw lines
-            clo, chi = (np.array([hx, y - c, -8.0 - c]), np.array([hx + reach, y + c, 8.0 + c])) if s > 0 else \
-                (np.array([-hx - reach, y - c, -8.0 - c]), np.array([-hx, y + c, 8.0 + c]))
-            lane, core = self._footprints(S, [(lo, hi)], xb, xt), self._footprints(S, [(clo, chi)], xb, xt)
-            ends = [self._leaves_tray((S @ np.array([s * hx, y, z, 1.0]))[:3], s * S[:3, 0], O, xb, xt) for _, z in FAR_HOLES]
-            plate = any(kind == "plate" and t < reach for t, kind in ends)              # up through the face
-            inside = [(_overlap2d(core[0], _ccw(H)) if core else 0.0) for H in housings]
-            other = [(_overlap2d(core[0], _ccw(W)) if core else 0.0) for W in walls]
-            cost = 1e6 * plate + 1e3 * sum(inside) + sum(other)
-            if best is None or cost < best[0]:
-                best = (cost, s, lane, sum(other))
-        cost, s, lane, other = best
+        c = 2.5                                                  # the screwdriver's shaft round the two screw lines
+
+        def way(s: float, tilt: float):
+            # the way's frame: at the side plate on the screws' line, its x along the screwdriver
+            M = _translate(s * hx, y, 0.0) @ _rot_z(s * tilt)
+            St = S @ M
+            x0, x1 = (0.0, reach) if s > 0 else (-reach, 0.0)
+            lane = self._footprints(St, [(np.array([x0, -w, -8.0 - w]), np.array([x1, w, 8.0 + w]))], xb, xt)
+            core = self._footprints(St, [(np.array([x0, -c, -8.0 - c]), np.array([x1, c, 8.0 + c]))], xb, xt)
+            ends = [self._leaves_tray((St @ np.array([0.0, 0.0, z, 1.0]))[:3], s * St[:3, 0], O, xb, xt) for _, z in FAR_HOLES]
+            plate = any(kind == "plate" and t < reach for t, kind in ends)          # up through the face
+            inside = sum((_overlap2d(core[0], _ccw(H)) if core else 0.0) for H in housings)
+            other = sum((_overlap2d(core[0], _ccw(W)) if core else 0.0) for W in walls)
+            return (1e6 * plate + 1e3 * inside + other, inside + 1e6 * plate, s, tilt, lane, other, St)
+
+        best = min((way(s, 0.0) for s in (1.0, -1.0)), key=lambda r: r[0])
+        if best[1] > 0.0:
+            tilted = [way(s, t) for t in DRIVER_TILTS_DEG for s in (1.0, -1.0)]
+            clear = [r for r in tilted if r[1] == 0.0]
+            if clear:
+                best = min(clear, key=lambda r: (r[3], r[0]))
+        _, _, s, tilt, lane, other, St = best
         if other > 0.5:
             self.tunnelled.append(sp.key)
+        if tilt:
+            self.angled[sp.key] = tilt
+            a, b = (-1.0, reach) if s > 0 else (-reach, 1.0)    # from 1 mm into the side plate: room at the head
+            return lane, [f"{mm(St)} cyl_x_at(0, {zz}, 1.9, {a:.3f}, {b:.3f});" for _, zz in FAR_HOLES]
         a, b = (hx, hx + reach) if s > 0 else (-hx - reach, -hx)
         return lane, [f"{mm(S)} cyl_x_at({yy}, {zz}, 1.9, {a:.3f}, {b:.3f});" for yy, zz in FAR_HOLES]
 

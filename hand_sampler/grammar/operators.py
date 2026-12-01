@@ -321,7 +321,7 @@ def _split_moves(hand: Hand, rules: Rules) -> List[tuple]:
         if len(f.joints) >= rules.max_joints:
             continue
         for j, jt in enumerate(f.joints):
-            for a in range(0, jt.length + 1, rules.link_step_mm):
+            for a in range(0, int(math.floor(jt.length)) + 1, rules.link_step_mm):
                 out.extend((i, j, a, k) for k in _split_kinds(rules))
     return out
 
