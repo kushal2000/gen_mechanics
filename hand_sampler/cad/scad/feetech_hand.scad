@@ -317,9 +317,9 @@ module arm_slab(s, g = 0) {
 // the horn), each head in its own counterbore out to 1 mm past the arm's face
 // (a crossing's 3.5 mm plate too: the heads flush, the plate whole between
 // them), and from there the screwdriver's way in through whatever else is
-// there: one contour round the four heads and the centre (Martin, 12/01: four
-// round ways and a centre one through a wall were "awkward, just make it one
-// large contour"; only for a way through, not the counterbores)
+// there: one rounded rectangle round the four heads and the centre (Martin,
+// 12/01: four round ways and a centre one through a wall were "awkward, just
+// make it one large contour"; only for a way through, not the counterbores)
 SCREWDRIVER_REACH = 25;
 module arm_keepout(s, holes, merged = true) {
     t = ARM_T;
@@ -335,9 +335,14 @@ module arm_keepout(s, holes, merged = true) {
     for (a = holes) cyl_x_at(HORN_HOLE_R * sin(a), HORN_HOLE_R * cos(a), M2_CLEAR / 2, xa0, xa1);
     cyl_x(HEAD_CLEAR / 2, xg0, xg1);
     for (a = holes) cyl_x_at(HORN_HOLE_R * sin(a), HORN_HOLE_R * cos(a), M2_HEAD / 2, xg0, xg1);
-    if (merged) hull() {        // (round ways, as above, where one contour would reach a case screw's boss)
+    // the way through: a rectangle square to the servo round every head the arm takes, its corners rounded as
+    // the heads (Martin, 12/01: the hull of an uneven set of four, the other square's 270 among them, came out
+    // "wonky and not square like the others"); round ways, as above, where it would reach a case screw's boss
+    hy = max([for (a = holes) abs(HORN_HOLE_R * sin(a))]);
+    hz = max([for (a = holes) abs(HORN_HOLE_R * cos(a))]);
+    if (merged) hull() {
         cyl_x(HEAD_CLEAR / 2, xw0, xw1);
-        for (a = holes) cyl_x_at(HORN_HOLE_R * sin(a), HORN_HOLE_R * cos(a), M2_HEAD / 2, xw0, xw1);
+        for (sy = [-1, 1], sz = [-1, 1]) cyl_x_at(sy * hy, sz * hz, M2_HEAD / 2, xw0, xw1);
     }
 }
 

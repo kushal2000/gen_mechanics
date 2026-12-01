@@ -157,8 +157,8 @@ DRIVER_R_MM = 2.0
 room), along the servo's axis from either side plate (a flange cup's servo:
 from its idler face): the board's standoffs leave it clear."""
 LANE_MM = (30.0, 5.0)         # a lying servo's case screws: a screwdriver's way along its axis (reach, half-width)
-CONTOUR_R_MM = 6.0 + 2.2      # an arm's one contour over its screws: how far it reaches from the axis (library
-                              # HORN_HOLE_R + M2_HEAD / 2), along the screwdriver's way through other walls
+CONTOUR_R_MM = 6.0 + 2.2      # an arm's way through other walls: a rectangle reaching a head's radius past the
+                              # heads (library HORN_HOLE_R + M2_HEAD / 2 for a head on an axis)
 CONTOUR_X_MM = (ARM_X0 + ARM_MM + 1.0, ARM_X0 + ARM_MM + 25.0)   # from 1 mm past the arm's face (library SCREWDRIVER_REACH)
 BOSS_R_MM = 3.5               # a case screw's boss (checks._bosses)
 TONGUE_MM = ((ARM_X0 + 0.5, ARM_X0 + 12.0), (8.0, 26.0), 3.0)
@@ -355,14 +355,18 @@ def _contour_clear(y: "ServoSpot", s: int, cases: List["ServoSpot"]) -> bool:
     else round ways (a wide way cut into a neighbouring housing's bosses)."""
     Si = np.linalg.inv(y.S_child)
     t = np.linspace(0.0, 2.0 * math.pi, 12, endpoint=False)
+    # the way's rectangle square to the servo round the arm's heads (library arm_keepout)
+    hy = max(abs(6.0 * math.sin(math.radians(a))) for a in y.holes[s]) + CONTOUR_R_MM - 6.0
+    hz = max(abs(6.0 * math.cos(math.radians(a))) for a in y.holes[s]) + CONTOUR_R_MM - 6.0
     for c in cases:
         for yy, zz in FAR_HOLES + (NEAR_HOLES if c.flange else ()):
             for side in ((-1,) if c.flange else (1, -1)):
                 P = np.array([[side * xx, yy + r * math.cos(a), zz + r * math.sin(a), 1.0]
                               for xx in (11.6, 12.6, 13.6) for r in (0.0, BOSS_R_MM) for a in (t if r else [0.0])])
                 Q = (Si @ c.S_parent @ P.T).T
-                along, rad = s * Q[:, 0], np.hypot(Q[:, 1], Q[:, 2])
-                if np.any((along >= CONTOUR_X_MM[0]) & (along <= CONTOUR_X_MM[1]) & (rad <= CONTOUR_R_MM)):
+                along = s * Q[:, 0]
+                if np.any((along >= CONTOUR_X_MM[0]) & (along <= CONTOUR_X_MM[1]) & (np.abs(Q[:, 1]) <= hy)
+                          & (np.abs(Q[:, 2]) <= hz)):
                     return False
     return True
 
