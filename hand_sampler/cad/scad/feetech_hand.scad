@@ -19,6 +19,7 @@
 
 // ---------------------------------------------------------------- settings
 FIT = 0.1;          // printed socket around a servo case (Martin, 10/24: 0.1 mm a side)
+PALM_FIT = 0.2;     // the palm's servo sockets (Martin, 12/01, the printed LEAP: "too tight, relax by like 0.1mm")
 CASE_CLEAR = 0.5;   // a turning servo case to a printed part
 PART_CLEAR = 1.0;   // two printed parts that turn against each other
 WALL = 2.0;         // housing plates, back wall, bridge
@@ -231,9 +232,10 @@ module socket_gusset(face, s, L = GUSSET, g = 0) {
 // housing's servo slides in from the front; a cradle's, open on two more
 // sides, only needs its own front clear. `back`: the case's way in from
 // behind instead, for a crossing's servo standing in the palm's open back;
-// it goes in with its finger on, the finger up through its pocket)
-module housing_keepout(single = false, cable = 0, channel = 80, back = 0) {
-    box_lh([CASE_X[0] - FIT, CASE_Y[0] - channel, CASE_Z[0] - FIT], [CASE_X[1] + FIT, CASE_Y[1] + FIT + back, CASE_Z[1] + FIT]);
+// it goes in with its finger on, the finger up through its pocket; `fit`:
+// the socket's play a side, `PALM_FIT` in the palm)
+module housing_keepout(single = false, cable = 0, channel = 80, back = 0, fit = FIT) {
+    box_lh([CASE_X[0] - fit, CASE_Y[0] - channel, CASE_Z[0] - fit], [CASE_X[1] + fit, CASE_Y[1] + fit + back, CASE_Z[1] + fit]);
     // the driven horn: a keyhole through the plate, open to the front (or the back, the case's way in)
     hull() for (y = [-channel, 0, back]) translate([0, y, 0]) cyl_x(HORN_R + PART_CLEAR, DRIVEN_X[0] - FIT, HORN_REACH);
     if (single) {

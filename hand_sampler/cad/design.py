@@ -1205,7 +1205,7 @@ class Design:
                        for o in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1))]
                 behind.append(_ccw(dv._hull2d(np.vstack(pts))))
             ch, back = (0, 80) if from_back else ((80, 0) if (crossing or not at_plate) else (CRADLE_CHANNEL_MM, 0))
-            keepout = f"{Sp} housing_keepout({str(sp.yoke != 'u').lower()}, {sp.cable}, {ch}, {back});"
+            keepout = f"{Sp} housing_keepout({str(sp.yoke != 'u').lower()}, {sp.cable}, {ch}, {back}, PALM_FIT);"
             part.negative.append(keepout)
             # (the case, its horns' keyholes and its way in, seen from the face: no insert or standoff goes there)
             r = HL3915.horn_r + PART_CLEAR
