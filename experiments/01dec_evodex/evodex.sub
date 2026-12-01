@@ -1,0 +1,51 @@
+#!/bin/bash
+#SBATCH --job-name=EVODEX_run
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=96000
+#SBATCH --time=8:00:00
+#SBATCH --partition=portal
+#SBATCH --nodelist=portal-compute-01
+#SBATCH --gres=gpu:4
+#SBATCH --output=/share/portal/kk837/gen_mechanics/debug_outputs/train_logs/evodex/%x-%j.log
+# One generation of the EvoDex-style baseline (1 Dec 2026; experiments/01dec_evodex/README.md): the user gave it 4 dedicated
+# GPUs on portal-compute-01 (8x RTX A6000). One independent training process per GPU (designs_per_gpu designs each, from the
+# run's config.json), then fitness + hall of fame, then the next generation, then this script resubmits itself.
+#   sbatch --job-name=EVODEX_<name> --export=ALL,RUN=debug_outputs/coevolve/evodex/<name> experiments/01dec_evodex/evodex.sub
+# Env: MAX_GEN (default 49), WANDB (1), SEED (100; process r uses SEED + 1000 * generation + r).
+set -uo pipefail
+cd /share/portal/kk837/gen_mechanics
+export OMNI_KIT_ACCEPT_EULA=YES ALLF_ON=1 ALLF_DIST=0.02 ALLF_WINDOW=1.0 ALLF_GUIDE=0
+P=.venv_isaacsim/bin/python
+D=experiments/01dec_evodex
+NAME=$(basename "$RUN")
+read -r G TRAINED GPUS EPD UPD HOR < <($P -c "import json; s = json.load(open('$RUN/state.json')); c = json.load(open('$RUN/config.json')); print(s['generation'], int(s['trained']), c['gpus'], c['envs_per_design'], c['updates'], c['horizon'])")
+GD=$RUN/$(printf gen_%04d "$G")
+echo "[evodex] $NAME gen $G on $(hostname) (trained $TRAINED): $GPUS GPUs, $EPD envs per design, $UPD updates x $HOR"
+if [ "$TRAINED" = 0 ]; then
+  PIDS=()
+  IFS=, read -r -a GPU_LIST <<< "${CUDA_VISIBLE_DEVICES:-0,1,2,3,4,5,6,7}"   # the job's allocated GPUs; process r -> the r-th
+  (( ${#GPU_LIST[@]} >= GPUS )) || { echo "[evodex] $GPUS GPUs configured but only ${#GPU_LIST[@]} allocated: ${CUDA_VISIBLE_DEVICES:-}"; exit 1; }
+  for ((r = 0; r < GPUS; r++)); do
+    rm -rf "$GD/p$r"; mkdir -p "$GD/p$r"
+    WB=(); [[ "${WANDB:-1}" == 1 ]] && WB=(--wandb-project evodex_v15 --wandb-group "$NAME" --wandb-name "${NAME}_g${G}_p${r}")
+    CUDA_VISIBLE_DEVICES=${GPU_LIST[$r]} $P -u $D/train_ensemble.py --headless --manifest "$GD/p${r}_manifest.json" --run-dir "$GD/p$r" \
+      --envs-per-design "$EPD" --updates "$UPD" --horizon "$HOR" --seed $(( ${SEED:-100} + 1000 * G + r )) ${WB[@]+"${WB[@]}"} \
+      > "$GD/p$r/train.log" 2>&1 &
+    PIDS+=($!)
+  done
+  FAIL=0
+  for pid in "${PIDS[@]}"; do wait "$pid" || FAIL=1; done
+  for ((r = 0; r < GPUS; r++)); do
+    [ -f "$GD/p$r/train_summary.json" ] || { echo "[evodex] process $r did not finish; see $GD/p$r/train.log"; tail -20 "$GD/p$r/train.log"; FAIL=1; }
+  done
+  [ "$FAIL" = 0 ] || exit 1
+  $P $D/evodex.py trained --run "$RUN" || exit 1
+fi
+$P $D/evodex.py next --run "$RUN" || exit 1
+if (( G + 1 < ${MAX_GEN:-49} )); then
+  sbatch --job-name="EVODEX_$NAME" --export=ALL,RUN="$RUN" $D/evodex.sub
+else
+  echo "[evodex] $NAME: reached MAX_GEN=${MAX_GEN:-49}"
+fi

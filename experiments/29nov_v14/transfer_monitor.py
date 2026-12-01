@@ -54,15 +54,24 @@ def hand_sets(campaign: str) -> dict[str, list[str]]:
     D = REPO / "assets/urdf/unified_dynamics_commercial_hands"
     cal = [f"{h}_left_uniform_handonly_canoncmount" if (D / h / f"{h}_left_canoncmount.spec.json").exists()
            else f"{h}_left_uniform_handonly_canonmount" for h in VENDORS]
-    return {"vendor": list(VENDORS), "vendor_cal": cal, "vendor_glim": glim, "replica": reps, "replica_vlim": vlim, "replica_exact": exact,
+    # 1 Dec 2026 (the user, after the calibration audit): LEAP's finger abduction clipped to the grammar's +-30 deg in the
+    # headline set (actions span -30..90 deg on every joint; past 30 deg a grammar abduction joint sits at its stop, a
+    # vendor LEAP finger swung on to 60). The unclipped hand stays scored as a reference (vendor_cal_ref, not in the mean).
+    ref = [c for c in cal if (D / c.split("_")[0] / (c.replace("_uniform_handonly", "") + "_abd30.spec.json")).exists()]
+    cal = [c + "_abd30" if c in ref else c for c in cal]
+    return {"vendor": list(VENDORS), "vendor_cal": cal, "vendor_cal_ref": ref, "vendor_glim": glim, "replica": reps, "replica_vlim": vlim, "replica_exact": exact,
             "seed": seeds}
 
 
 def set_of(hand: str) -> str:
     if hand in VENDORS:
         return "vendor"
-    if hand.endswith("_uniform_handonly_canoncmount") or hand.endswith("_uniform_handonly_canonmount"):
+    if hand.endswith("_uniform_handonly_canoncmount_abd30"):
         return "vendor_cal"
+    if hand.endswith("_uniform_handonly_canoncmount") or hand.endswith("_uniform_handonly_canonmount"):
+        D = REPO / "assets/urdf/unified_dynamics_commercial_hands"
+        h = hand.split("_")[0]
+        return "vendor_cal_ref" if (D / h / (hand.replace("_uniform_handonly", "") + "_abd30.spec.json")).exists() else "vendor_cal"
     if hand.endswith("_uniform_handonly_glim"):
         return "vendor_glim"
     if "commercial_exact_axes_canon" in hand:            # exact replica: the vendor's kinematics in grammar parts
@@ -153,7 +162,7 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     results = out_dir / "transfer.json"
     sets = hand_sets(a.campaign)
-    hands = sets["vendor_cal"] + sets["vendor"] + sets["vendor_glim"] + sets["replica_exact"] + sets["replica"] + sets["replica_vlim"] + sets["seed"]
+    hands = sets["vendor_cal"] + sets.get("vendor_cal_ref", []) + sets["vendor"] + sets["vendor_glim"] + sets["replica_exact"] + sets["replica"] + sets["replica_vlim"] + sets["seed"]
     print(f"[monitor] {a.campaign}: {len(sets['vendor_cal'])} calibrated vendor, {len(sets['vendor'])} vendor, {len(sets['replica'])} replica, "
           f"{len(sets['replica_vlim'])} vendor-limit replica, {len(sets['vendor_glim'])} grammar-limit vendor, "
           f"{len(sets['replica_exact'])} exact replica, "

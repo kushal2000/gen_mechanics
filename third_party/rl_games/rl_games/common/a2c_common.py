@@ -1702,7 +1702,10 @@ class ContinuousA2CBase(A2CBase):
                                 os.system(f"cp {os.path.join(self.experiment_dir, 'last', 'model.pth')} {os.path.join(self.experiment_dir, 'last', 'model.pth.old')}")
                             self.save(os.path.join(self.experiment_dir, 'last', 'model'), all_state_dict)
 
-                    if mean_rewards[0] > self.last_mean_rewards and epoch_num >= 10:
+                    # 1 Dec 2026: the hard-coded `epoch_num >= 10` ignored save_best_after, so a co-evolution generation wrote
+                    # ~144 "best" checkpoints (each a full 166 MB state) it never uses; max(10, save_best_after) keeps every
+                    # existing run's behaviour (they pass save_best_after=0) and lets a run switch it off with a huge value.
+                    if mean_rewards[0] > self.last_mean_rewards and epoch_num >= max(10, self.save_best_after):
                         print('saving next best rewards: ', mean_rewards)
                         self.last_mean_rewards = mean_rewards[0]
                         self.save(os.path.join(self.nn_dir, self.config['name']), all_state_dict)

@@ -334,7 +334,55 @@ def _convert_urdf_to_usd(
         converter_asset_path,
         _parse_urdf_sdf_collision_markers(converter_asset_path),
     )
+    if replace_cylinders_with_capsules:
+        _visual_cylinders_to_capsules(usd_path)
     return usd_path
+
+
+def _visual_cylinders_to_capsules(usd_path: str) -> int:
+    """The visual counterpart of the importer's replace_cylinders_with_capsules (30 Nov 2026).
+
+    The importer converts only COLLIDERS: checked on a converted grammar hand, ``<link>/collisions/mesh_0/capsule`` but
+    ``<link>/visuals/mesh_0/cylinder``. So a capsule fingertip rendered as its bare cylinder, the two hemispherical caps
+    (2 x radius of length) missing. Here every visual Cylinder in a link whose colliders include a Capsule of the same
+    radius becomes a Capsule with the same radius / height / axis (USD's capsule height excludes the caps, as the
+    collider's does), authored on the layer that defines it. Visual only: no collider, mass or joint is touched.
+    Returns the number of visuals converted."""
+    from pxr import Gf, Sdf, Usd, UsdGeom, Vt
+
+    stage = Usd.Stage.Open(str(usd_path), Usd.Stage.LoadAll)
+    if stage is None:
+        return 0
+    pred = Usd.TraverseInstanceProxies(Usd.PrimAllPrimsPredicate)
+    layers, n = set(), 0
+    for prim in list(Usd.PrimRange.Stage(stage, pred)):
+        path = str(prim.GetPath())
+        if prim.GetTypeName() != "Cylinder" or "/visuals/" not in path:
+            continue
+        coll = stage.GetPrimAtPath(path.split("/visuals/")[0] + "/collisions")
+        if not coll:
+            continue
+        cyl = UsdGeom.Cylinder(prim)
+        r, h = cyl.GetRadiusAttr().Get(), cyl.GetHeightAttr().Get()
+        axis = cyl.GetAxisAttr().Get() or "Z"
+        if not any(p.GetTypeName() == "Capsule" and abs(UsdGeom.Capsule(p).GetRadiusAttr().Get() - r) < 1e-6
+                   for p in Usd.PrimRange(coll, pred)):
+            continue
+        # the importer instances visuals: edit the source spec(s) behind the instance (shared by every link using the
+        # same cylinder, all of them capsule tips of the same size), not the read-only instance proxy
+        src = prim.GetPrimInPrototype() if prim.IsInstanceProxy() else prim
+        half = [r, r, r]; half["XYZ".index(axis)] = h / 2.0 + r
+        ext = Vt.Vec3fArray([Gf.Vec3f(*(-x for x in half)), Gf.Vec3f(*half)])
+        for spec in src.GetPrimStack():
+            if spec.typeName == "Cylinder":
+                spec.typeName = "Capsule"
+                a = spec.attributes.get("extent") or Sdf.AttributeSpec(spec, "extent", Sdf.ValueTypeNames.Float3Array)
+                a.default = ext
+                layers.add(spec.layer)
+                n += 1
+    for layer in layers:
+        layer.Save()
+    return n
 
 
 def _robot_joint_drive_cfg():

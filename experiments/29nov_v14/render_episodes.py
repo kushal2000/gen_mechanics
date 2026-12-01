@@ -175,7 +175,13 @@ def main() -> None:
     cfg.reset.stagger_initial_episodes = False; cfg.reset.table_safe = True
     cfg.log.group_stats = cfg.log.design_stats = False
     cfg.seed = a.seed; cfg.viewer.resolution = (W, H)
-    env = InHandOlympicsEnv(cfg, render_mode="rgb_array")
+    EnvCls = InHandOlympicsEnv
+    if any(str(f).endswith("_hist") for f in cfg.obs.obs_list):      # v13 memory policies: their env, gate off
+        os.environ["ALLF_ON"] = "0"
+        sys.path.insert(0, str(REPO / "experiments/29nov_v13"))
+        import memory_env
+        EnvCls = memory_env.MemoryAllFingersEnv
+    env = EnvCls(cfg, render_mode="rgb_array")
     pen = cfg.pen
     goal_vis = VisualizationMarkers(VisualizationMarkersCfg(prim_path="/Visuals/goal_pen", markers={
         "pen": sim_utils.CuboidCfg(size=(pen.length, pen.diameter, pen.diameter),

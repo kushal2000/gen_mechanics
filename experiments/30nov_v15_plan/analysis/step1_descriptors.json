@@ -1,0 +1,446 @@
+[
+ {
+  "fingers": 5,
+  "joints": 20,
+  "joints_per_finger": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "spread": 70,
+  "opposition": 70,
+  "finger_len_mm": [
+   109,
+   106,
+   106,
+   106,
+   100
+  ],
+  "reach_mm": 133,
+  "palm_w_mm": 76,
+  "palm_l_mm": 88,
+  "tip_spread_mm": 185,
+  "name": "wuji2 (vendor)",
+  "ref": "wuji2_left_uniform_handonly_canoncmount",
+  "score": 0.7900000214576721,
+  "score_kind": "transfer"
+ },
+ {
+  "fingers": 4,
+  "joints": 16,
+  "joints_per_finger": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "spread": 89,
+  "opposition": 89,
+  "finger_len_mm": [
+   138,
+   138,
+   138,
+   139
+  ],
+  "reach_mm": 182,
+  "palm_w_mm": 121,
+  "palm_l_mm": 102,
+  "tip_spread_mm": 304,
+  "name": "leap (vendor)",
+  "ref": "leap_left_uniform_handonly_canoncmount",
+  "score": 0.14000000059604645,
+  "score_kind": "transfer"
+ },
+ {
+  "fingers": 4,
+  "joints": 16,
+  "joints_per_finger": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "spread": 110,
+  "opposition": 110,
+  "finger_len_mm": [
+   148,
+   148,
+   148,
+   166
+  ],
+  "reach_mm": 188,
+  "palm_w_mm": 112,
+  "palm_l_mm": 95,
+  "tip_spread_mm": 329,
+  "name": "allegro (vendor)",
+  "ref": "allegro_left_uniform_handonly_canoncmount",
+  "score": 0.15000000596046448,
+  "score_kind": "transfer"
+ },
+ {
+  "fingers": 3,
+  "joints": 7,
+  "joints_per_finger": [
+   3,
+   2,
+   2
+  ],
+  "spread": 180,
+  "opposition": 180,
+  "finger_len_mm": [
+   116,
+   97,
+   97
+  ],
+  "reach_mm": 123,
+  "palm_w_mm": 88,
+  "palm_l_mm": 87,
+  "tip_spread_mm": 197,
+  "name": "dex3 (vendor)",
+  "ref": "dex3_left_uniform_handonly_canoncmount",
+  "score": 0.0,
+  "score_kind": "transfer"
+ },
+ {
+  "fingers": 5,
+  "joints": 20,
+  "joints_per_finger": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "spread": 101,
+  "opposition": 101,
+  "finger_len_mm": [
+   114,
+   131,
+   131,
+   131,
+   147
+  ],
+  "reach_mm": 161,
+  "palm_w_mm": 82,
+  "palm_l_mm": 99,
+  "tip_spread_mm": 232,
+  "name": "tesollo (vendor)",
+  "ref": "tesollo_left_uniform_handonly_canoncmount",
+  "score": 0.019999999552965164,
+  "score_kind": "transfer"
+ },
+ {
+  "fingers": 5,
+  "joints": 12,
+  "joints_per_finger": [
+   3,
+   3,
+   2,
+   2,
+   2
+  ],
+  "spread": 91,
+  "opposition": 91,
+  "finger_len_mm": [
+   135,
+   116,
+   98,
+   98,
+   98
+  ],
+  "reach_mm": 162,
+  "palm_w_mm": 94,
+  "palm_l_mm": 118,
+  "tip_spread_mm": 259,
+  "name": "xhand (vendor)",
+  "ref": "xhand_left_uniform_handonly_canoncmount",
+  "score": 0.009999999776482582,
+  "score_kind": "transfer"
+ },
+ {
+  "fingers": 5,
+  "joints": 22,
+  "joints_per_finger": [
+   4,
+   4,
+   4,
+   5,
+   5
+  ],
+  "spread": 45,
+  "opposition": 45,
+  "finger_len_mm": [
+   96,
+   96,
+   96,
+   162,
+   98
+  ],
+  "reach_mm": 153,
+  "palm_w_mm": 82,
+  "palm_l_mm": 98,
+  "tip_spread_mm": 160,
+  "name": "shadow (vendor)",
+  "ref": "shadow_left_uniform_handonly_canonmount",
+  "score": 0.07000000029802322,
+  "score_kind": "transfer"
+ },
+ {
+  "fingers": 5,
+  "joints": 22,
+  "joints_per_finger": [
+   4,
+   4,
+   4,
+   5,
+   5
+  ],
+  "spread": 50,
+  "opposition": 50,
+  "finger_len_mm": [
+   105,
+   105,
+   105,
+   132,
+   105
+  ],
+  "reach_mm": 160,
+  "palm_w_mm": 85,
+  "palm_l_mm": 86,
+  "tip_spread_mm": 175,
+  "name": "sharpa (vendor)",
+  "ref": "sharpa_left_uniform_handonly_canonmount",
+  "score": 0.0,
+  "score_kind": "transfer"
+ },
+ {
+  "fingers": 5,
+  "joints": 14,
+  "joints_per_finger": [
+   4,
+   2,
+   2,
+   3,
+   3
+  ],
+  "spread": 120,
+  "opposition": 120,
+  "finger_len_mm": [
+   145,
+   60,
+   85,
+   75,
+   75
+  ],
+  "reach_mm": 169,
+  "palm_w_mm": 80,
+  "palm_l_mm": 92,
+  "tip_spread_mm": 259,
+  "name": "best in f5_spread0-120_kn1dof_mid",
+  "ref": "debug_outputs/coevolve/v14/k5_allf/hands/g0006r05_019163/g0006r05_019163.spec.json",
+  "score": 1.071969696969697,
+  "score_kind": "own"
+ },
+ {
+  "fingers": 4,
+  "joints": 15,
+  "joints_per_finger": [
+   3,
+   4,
+   4,
+   4
+  ],
+  "spread": 120,
+  "opposition": 120,
+  "finger_len_mm": [
+   105,
+   140,
+   140,
+   140
+  ],
+  "reach_mm": 187,
+  "palm_w_mm": 68,
+  "palm_l_mm": 134,
+  "tip_spread_mm": 242,
+  "name": "best in f4_spread0-120_kn1dof_large",
+  "ref": "debug_outputs/coevolve/v14/k5_allf/hands/g0010r05_022848/g0010r05_022848.spec.json",
+  "score": 1.1462450592885376,
+  "score_kind": "own"
+ },
+ {
+  "fingers": 3,
+  "joints": 12,
+  "joints_per_finger": [
+   4,
+   4,
+   4
+  ],
+  "spread": 180,
+  "opposition": 180,
+  "finger_len_mm": [
+   120,
+   155,
+   150
+  ],
+  "reach_mm": 173,
+  "palm_w_mm": 86,
+  "palm_l_mm": 53,
+  "tip_spread_mm": 306,
+  "name": "best in f3_spread120-180_kn1dof_mid",
+  "ref": "debug_outputs/coevolve/v14/k5_allf/hands/g0010r05_037977/g0010r05_037977.spec.json",
+  "score": 1.1310861423220975,
+  "score_kind": "own"
+ },
+ {
+  "fingers": 6,
+  "joints": 21,
+  "joints_per_finger": [
+   3,
+   3,
+   4,
+   4,
+   3,
+   4
+  ],
+  "spread": 240,
+  "opposition": 180,
+  "finger_len_mm": [
+   100,
+   50,
+   90,
+   100,
+   95,
+   130
+  ],
+  "reach_mm": 182,
+  "palm_w_mm": 75,
+  "palm_l_mm": 107,
+  "tip_spread_mm": 308,
+  "name": "top g0010r04_037110 (f6_spread180-240_knFA_large)",
+  "ref": "debug_outputs/coevolve/v14/k5_allf/hands/g0010r04_037110/g0010r04_037110.spec.json",
+  "score": 1.6869158878504673,
+  "score_kind": "own"
+ },
+ {
+  "fingers": 6,
+  "joints": 21,
+  "joints_per_finger": [
+   3,
+   3,
+   4,
+   4,
+   3,
+   4
+  ],
+  "spread": 240,
+  "opposition": 180,
+  "finger_len_mm": [
+   95,
+   50,
+   90,
+   100,
+   95,
+   130
+  ],
+  "reach_mm": 176,
+  "palm_w_mm": 70,
+  "palm_l_mm": 97,
+  "tip_spread_mm": 299,
+  "name": "top g0009r05_041730 (f6_spread180-240_knFA_large)",
+  "ref": "debug_outputs/coevolve/v14/k5_allf/hands/g0009r05_041730/g0009r05_041730.spec.json",
+  "score": 1.680952380952381,
+  "score_kind": "own"
+ },
+ {
+  "fingers": 6,
+  "joints": 21,
+  "joints_per_finger": [
+   3,
+   3,
+   4,
+   4,
+   3,
+   4
+  ],
+  "spread": 240,
+  "opposition": 180,
+  "finger_len_mm": [
+   95,
+   50,
+   90,
+   100,
+   95,
+   130
+  ],
+  "reach_mm": 178,
+  "palm_w_mm": 70,
+  "palm_l_mm": 102,
+  "tip_spread_mm": 304,
+  "name": "top g0008r05_014327 (f6_spread180-240_knFA_large)",
+  "ref": "debug_outputs/coevolve/v14/k5_allf/hands/g0008r05_014327/g0008r05_014327.spec.json",
+  "score": 1.6519607843137254,
+  "score_kind": "own"
+ },
+ {
+  "fingers": 6,
+  "joints": 21,
+  "joints_per_finger": [
+   3,
+   3,
+   4,
+   4,
+   3,
+   4
+  ],
+  "spread": 240,
+  "opposition": 180,
+  "finger_len_mm": [
+   100,
+   50,
+   90,
+   100,
+   95,
+   130
+  ],
+  "reach_mm": 182,
+  "palm_w_mm": 75,
+  "palm_l_mm": 107,
+  "tip_spread_mm": 308,
+  "name": "top g0010r05_036774 (f6_spread180-240_knFA_large)",
+  "ref": "debug_outputs/coevolve/v14/k5_allf/hands/g0010r05_036774/g0010r05_036774.spec.json",
+  "score": 1.6359447004608294,
+  "score_kind": "own"
+ },
+ {
+  "fingers": 6,
+  "joints": 21,
+  "joints_per_finger": [
+   3,
+   3,
+   4,
+   4,
+   3,
+   4
+  ],
+  "spread": 240,
+  "opposition": 180,
+  "finger_len_mm": [
+   95,
+   50,
+   90,
+   100,
+   95,
+   125
+  ],
+  "reach_mm": 171,
+  "palm_w_mm": 70,
+  "palm_l_mm": 97,
+  "tip_spread_mm": 294,
+  "name": "top g0010r04_004688 (f6_spread180-240_knFA_mid)",
+  "ref": "debug_outputs/coevolve/v14/k5_allf/hands/g0010r04_004688/g0010r04_004688.spec.json",
+  "score": 1.6354679802955665,
+  "score_kind": "own"
+ }
+]

@@ -1,0 +1,31 @@
+#!/bin/bash
+#SBATCH --job-name=VENDOR_single
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=80000
+#SBATCH --time=6:00:00
+#SBATCH --partition=portal
+#SBATCH --exclude=portal-compute-01
+#SBATCH --gres=gpu:1
+#SBATCH --output=/share/portal/kk837/gen_mechanics/debug_outputs/train_logs/vendor_single/%x-%j.log
+# One vendor hand (30 Nov 2026; the Wuji experiment of wuji_single.sub generalised, the user: "we have gpus free"): the CALIBRATED hand REF (grammar joint signs + palm-centre origin), 24576
+# envs on one GPU, v14's task / observations / network / learner exactly (all-fingers rule 2 cm / 1 s, wrist 0.1 m/s,
+# pen repose v2) -- only the start differs:
+#   MODE=finetune  from v14 gen 10's policy with a fresh critic (experiments/30nov_wuji/fresh_critic.py)
+#   MODE=scratch   from random weights
+#   sbatch --job-name=<KEY>_<mode> --export=ALL,MODE=<mode>,KEY=allegro,REF=allegro_left_uniform_handonly_canoncmount experiments/30nov_wuji/vendor_single.sub
+set -uo pipefail
+cd /share/portal/kk837/gen_mechanics
+export OMNI_KIT_ACCEPT_EULA=YES
+source <(sed -n '/^OBS=/,/^LEARN=/p' experiments/28nov_all_fingers/run_trial.sh)
+ENV="env.goal.first_goal_tolerance=0.03 env.pen_repose.random_first_goal=True env.pen_repose.goal_sampling=uniform env.action.wrist_max_speed_ang=0.0 env.action.wrist_max_speed_lin=0.1 env.action.finger_target=home env.action.use_action_delay=False env.reset.table_safe=True env.obs.obs_list=$OBS env.obs.state_list=$STATE env.log.group_stats=False env.log.design_stats=True env.obs.fixed_joint_range_deg=[-30.0,90.0] env.action.fixed_finger_range_deg=[-30.0,90.0]"
+CK=()
+[[ "${MODE}" == finetune ]] && CK=(CHECKPOINT=debug_outputs/wuji_single/ckpt/v14_g10_freshcritic.pth CHECKPOINT_MODE=weights)
+echo "[vendor_single] $KEY mode $MODE on $(hostname) $(date)"
+env ${CK[@]+"${CK[@]}"} ALLF_ON=1 ALLF_DIST=0.02 ALLF_WINDOW=1 ALLF_GUIDE=0 TASKS=pen_repose PEN_SHAPE=box ARCH=transformer NUM_ENVS=24576 SEED=100 GAMMA=0.99 \
+    FINGER_RESET=1.0 KEYPOINT=best_so_far HAND="multi:finger:$REF" HAND_TAG=${KEY}_cal \
+    RUN_TAG="${KEY}_${MODE}" LOG_GROUP=vendor_single EPOCHS="${EPOCHS:-3000}" EXTRA_HYDRA="$ENV $NET $LEARN" \
+    WANDB=1 WANDB_PROJECT=vendor_single_30nov WANDB_NAME="${KEY}_${MODE}" VIEWER_INTERVAL=100000000 VIEWER_LEN=10 \
+    bash experiments/28nov_all_fingers/olympics_allfingers.sub
+echo "[vendor_single] done $(date)"
