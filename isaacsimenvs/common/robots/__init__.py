@@ -21,13 +21,13 @@ from isaacsimenvs.common.robots.allegro_handonly import ALLEGRO_HANDONLY
 from isaacsimenvs.common.robots.sharpa_handonly import SHARPA_HANDONLY
 from isaacsimenvs.common.robots.sharpa_iiwa14 import SHARPA_IIWA14
 from isaacsimenvs.common.robots.unified_hands import UNIFIED_LEFT
-from isaacsimenvs.common.robots.unified_dynamics_hands import MISSING_FINGER, UNIFORM_LEFT, UNIFORM_RIGHT
+from isaacsimenvs.common.robots.unified_dynamics_hands import MISSING_FINGER, SHARPA_CANON, UNIFORM_LEFT, UNIFORM_RIGHT
 
 
 REGISTRY: dict[str, RobotSpec] = {
     spec.name: spec
     for spec in (SHARPA_IIWA14, SHARPA_HANDONLY, ALLEGRO_HANDONLY, *UNIFIED_LEFT.values(),
-                 *UNIFORM_LEFT.values(), *UNIFORM_RIGHT.values(), *MISSING_FINGER.values())
+                 *UNIFORM_LEFT.values(), *UNIFORM_RIGHT.values(), *SHARPA_CANON.values(), *MISSING_FINGER.values())   # spec JSONs (MISSING_FINGER) win over the me_grids SHARPA_CANON builder
 }
 
 

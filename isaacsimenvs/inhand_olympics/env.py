@@ -554,7 +554,9 @@ class InHandOlympicsEnv(DirectRLEnv):
         }
         reward = sum(self.reward_terms.values())
         self._group_log_step(reward)
-        self._design_log_step(reward)
+        self._design_log_step(reward)                    # the logs keep the raw reward
+        if r.per_task_norm:
+            reward = self._per_task_scaled(reward)
 
         hit = self.is_success.nonzero(as_tuple=False).squeeze(-1)
         if len(hit):
@@ -568,6 +570,7 @@ class InHandOlympicsEnv(DirectRLEnv):
         # episode_final/successes. Logged as episode/successes until 8 Nov 2026, which read ~10x below the per-episode
         # rate (a goal episode then ends ~tens of steps later on "dropped", so a count > 0 is rarely in progress).
         self.extras["log"]["successes_running"] = self.successes.mean()
+        self.extras["log"].update(getattr(self, "_ptn_log", {}))   # per-task reward normalisation stats (me_grids)
         for task in self.tasks:                          # a task's own scalars (e.g. a curriculum's level)
             if hasattr(task, "log"):
                 self.extras["log"].update(task.log())
@@ -591,6 +594,33 @@ class InHandOlympicsEnv(DirectRLEnv):
                     final[f"per_hand_{name}/{label}"] = torch.where(mine, value, nan)
         self.extras["episode_final"] = final
         return reward
+
+    def _per_task_scaled(self, reward: torch.Tensor) -> torch.Tensor:
+        """Reward divided by its task's running std of the discounted return (gym's NormalizeReward, one statistic per
+        task), so that in a multi-task run no task's reward scale drowns the others' advantages (7 Nov: pen_spin's
+        returns ~4e4 against ~-5 to 50 for lift, flip and repose, and only spin learned). The std is an exponential
+        average (time constant 1 / per_task_norm_rate steps after a plain average over the first ones), floored at 1 so a
+        task is never amplified."""
+        r, n, T = self.cfg.reward, self.num_envs, len(self.tasks)
+        if not hasattr(self, "_ptn_ret"):
+            self._ptn_ret = torch.zeros(n, device=self.device)
+            self._ptn_m1 = torch.zeros(T, device=self.device)
+            self._ptn_m2 = torch.zeros(T, device=self.device)
+            self._ptn_k = 0
+            self._ptn_done = torch.zeros(n, dtype=torch.bool, device=self.device)
+        self._ptn_ret = self._ptn_ret * r.per_task_norm_gamma * (~self._ptn_done).float() + reward
+        self._ptn_k += 1
+        a = max(1.0 / self._ptn_k, r.per_task_norm_rate)
+        for k in range(T):
+            mine = self.task_id == k
+            if mine.any():
+                x = self._ptn_ret[mine]
+                self._ptn_m1[k] = (1 - a) * self._ptn_m1[k] + a * x.mean()
+                self._ptn_m2[k] = (1 - a) * self._ptn_m2[k] + a * (x * x).mean()
+        std = (self._ptn_m2 - self._ptn_m1 ** 2).clamp(min=0.0).sqrt().clamp(min=1.0)
+        self._ptn_done = getattr(self, "reset_buf", self._ptn_done).bool().clone()
+        self._ptn_log = {f"reward_scale/{t.name}": 1.0 / std[k] for k, t in enumerate(self.tasks)}
+        return reward / std[self.task_id]
 
     # --- grouped episode logging (cfg.log; the no-evolution population's per-niche metrics) --------------------
     def _group_log_init(self) -> None:
@@ -741,7 +771,7 @@ class InHandOlympicsEnv(DirectRLEnv):
         done = ids[d["len"][ids] > 0]
         if len(done):
             row = {"end_step": torch.full((len(done),), d["steps"], dtype=torch.int32, device=self.device),
-                   "env": done.int(), "hand": d["hand"][done].int(),
+                   "env": done.int(), "hand": d["hand"][done].int(), "task": self.task_id[done].int(),
                    "goals": self.successes[done].float(), "length": d["len"][done].clone(),
                    "return": d["ret"][done].clone()}
             for k, v in d["terms"].items():

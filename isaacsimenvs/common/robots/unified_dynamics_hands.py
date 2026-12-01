@@ -19,9 +19,9 @@ from isaacsimenvs.common.robots.unified_hands import LEFT_HANDS, REPO, spec_from
 UNIFORM_DIR = REPO / "assets/urdf/unified_dynamics_commercial_hands"
 
 
-def _sharpa_uniform():
+def _sharpa_uniform(stem: str = "sharpa_left", name: str = "sharpa_left_uniform_handonly"):
     s = json.loads((UNIFORM_DIR / "allegro/allegro_left.spec.json").read_text())   # the shared gains
-    urdf = str((UNIFORM_DIR / "sharpa/sharpa_left.urdf").relative_to(REPO))
+    urdf = str((UNIFORM_DIR / f"sharpa/{stem}.urdf").relative_to(REPO))
     joints = SHARPA_HANDONLY.hand_joint_names
     bodies, boxes, valid, scale = joint_link_boxes(str(REPO / urdf), joints, mode="ordered", capsules=False)
     # Same palm rule as make_uniform.py's spec JSONs: palm vs every link within two joints is filtered.
@@ -37,7 +37,7 @@ def _sharpa_uniform():
         if palm not in adj.setdefault(link, []):
             adj[link].append(palm)
     return dataclasses.replace(
-        SHARPA_HANDONLY, name="sharpa_left_uniform_handonly", urdf_path=urdf,
+        SHARPA_HANDONLY, name=name, urdf_path=urdf,
         hand_stiffness={n: float(s["stiffness"]) for n in joints},
         hand_damping={n: float(s["damping"]) for n in joints},
         hand_armature={n: float(s["armature"]) for n in joints},
@@ -51,6 +51,11 @@ def _sharpa_uniform():
 UNIFORM_LEFT = {h: spec_from_json(UNIFORM_DIR / h / f"{h}_left.spec.json", name=f"{h}_left_uniform_handonly")
                 for h in LEFT_HANDS}
 UNIFORM_LEFT["sharpa"] = _sharpa_uniform()
+
+# SHARPA in the grammar's conventions (experiments/23nov_replica_gap/make_sharpa_canon.py): the vendor MJCF's joint
+# ranges restored and the abduction signs flipped (_canon), and also limits clipped to the v3 kind ranges (_canonclip).
+SHARPA_CANON = {f"sharpa_left_uniform_handonly_{t}": _sharpa_uniform(f"sharpa_left_{t}", f"sharpa_left_uniform_handonly_{t}")
+                for t in ("canon", "canonclip") if (UNIFORM_DIR / f"sharpa/sharpa_left_{t}.urdf").exists()}
 
 # Right hands with uniform dynamics (any <hand>/<hand>_right.spec.json; so far only Wuji v2, from the vendor's
 # own right URDF): registered as <hand>_right_uniform_handonly. Kept apart from UNIFORM_LEFT so that
@@ -70,4 +75,4 @@ for _side in ("left", "right"):
         _name = f"{_hand}_{_side}_uniform_handonly_{_tag}"
         MISSING_FINGER[_name] = spec_from_json(_p, name=_name)
 
-__all__ = ["MISSING_FINGER", "UNIFORM_LEFT", "UNIFORM_RIGHT"]
+__all__ = ["MISSING_FINGER", "SHARPA_CANON", "UNIFORM_LEFT", "UNIFORM_RIGHT"]

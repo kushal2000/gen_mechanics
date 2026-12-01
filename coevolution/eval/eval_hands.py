@@ -42,6 +42,7 @@ def main() -> None:
     ap.add_argument("--envs-per-hand", type=int, default=10)
     ap.add_argument("--max-steps", type=int, default=30000)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--task", default=None, help="score this one task of a multi-task policy")
     args = ap.parse_args()
     sys.path.insert(0, str(REPO))
 
@@ -76,6 +77,9 @@ def main() -> None:
     cfg.scene.num_envs = args.envs_per_hand * len(manifest["hands"])
     cfg.reset.stagger_initial_episodes = False
     cfg.seed = args.seed
+    cfg.log.design_stats = False             # never write into the training run's per-episode records
+    if args.task:
+        cfg.task.names = (args.task,)        # one task of a multi-task policy (the one-hot keeps its fixed order)
     t0 = time.time()
     env = InHandOlympicsEnv(cfg)
     if len(cfg.task.names) != 1:
