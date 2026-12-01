@@ -1,0 +1,62 @@
+#!/bin/bash
+#SBATCH --job-name=EVODEX_greedy_v15
+#SBATCH --partition=vision-shared-l40s,vision-shared-h100,vision-shared-h200
+#SBATCH --qos=shared-if-available
+#SBATCH --account=vision-pulkitag
+#SBATCH --requeue
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --gres=gpu:4
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=160G
+#SBATCH --time=4:00:00
+#SBATCH --exclude=aia-h200-13,improbablex001,improbablex005,isola-ada6000-1,beery-l40s-3,beery-l40s-4,huang-l40s-2
+#SBATCH --output=/data/pulkitag/users/ryanbb/qd_hand_proxy/real_logs/evodex_v15_%j.log
+# evodex.sub (Kushal's, portal-compute-01) for the CSAIL cluster: one generation per job on 4 GPUs of one node in the
+# preemptible shared pool (a preemption costs at most the generation in progress; --requeue reruns it), then the job
+# resubmits itself. Same training, fitness and breeding as evodex.sub; only paths, partitions and the RUN default differ.
+# RUN is baked in below (CSAIL Slurm holds or cancels jobs submitted with --export=ALL,VAR=...).
+#   sbatch experiments/01dec_evodex/evodex_csail.sub
+# Env: MAX_GEN (default 49), WANDB (default 0 here), SEED (100; process r uses SEED + 1000 * generation + r).
+set -uo pipefail
+GM_ROOT=/data/pulkitag/users/ryanbb/worktrees/gen_mechanics/evodex_v15
+cd "$GM_ROOT"
+export RUN=${RUN:-debug_outputs/coevolve/evodex/greedy_v15}
+export PYTHONPATH="$GM_ROOT:$GM_ROOT/third_party/rl_games"
+export OMNI_KIT_ACCEPT_EULA=YES ALLF_ON=1 ALLF_DIST=0.02 ALLF_WINDOW=1.0 ALLF_GUIDE=0
+export HOME="/tmp/ryanbb_home_${SLURM_JOB_ID:-local}"
+export OMNI_KIT_CACHE_PATH="$HOME/ov_cache" WARP_CACHE_PATH="$HOME/warp_cache" XDG_CACHE_HOME="$HOME/.cache"
+mkdir -p "$OMNI_KIT_CACHE_PATH"
+trap 'rm -rf "$HOME"' EXIT
+P=.venv_isaacsim/bin/python
+D=experiments/01dec_evodex
+NAME=$(basename "$RUN")
+read -r G TRAINED GPUS EPD UPD HOR < <($P -c "import json; s = json.load(open('$RUN/state.json')); c = json.load(open('$RUN/config.json')); print(s['generation'], int(s['trained']), c['gpus'], c['envs_per_design'], c['updates'], c['horizon'])")
+GD=$RUN/$(printf gen_%04d "$G")
+echo "[evodex] $NAME gen $G on $(hostname) (trained $TRAINED): $GPUS GPUs, $EPD envs per design, $UPD updates x $HOR, $(date)"
+if [ "$TRAINED" = 0 ]; then
+  PIDS=()
+  IFS=, read -r -a GPU_LIST <<< "${CUDA_VISIBLE_DEVICES:-0,1,2,3}"   # the job's allocated GPUs; process r -> the r-th
+  (( ${#GPU_LIST[@]} >= GPUS )) || { echo "[evodex] $GPUS GPUs configured but only ${#GPU_LIST[@]} allocated: ${CUDA_VISIBLE_DEVICES:-}"; exit 1; }
+  for ((r = 0; r < GPUS; r++)); do
+    rm -rf "$GD/p$r"; mkdir -p "$GD/p$r"
+    WB=(); [[ "${WANDB:-0}" == 1 ]] && WB=(--wandb-project evodex_v15 --wandb-group "$NAME" --wandb-name "${NAME}_g${G}_p${r}")
+    CUDA_VISIBLE_DEVICES=${GPU_LIST[$r]} $P -u $D/train_ensemble.py --headless --manifest "$GD/p${r}_manifest.json" --run-dir "$GD/p$r" \
+      --envs-per-design "$EPD" --updates "$UPD" --horizon "$HOR" --seed $(( ${SEED:-100} + 1000 * G + r )) ${WB[@]+"${WB[@]}"} \
+      > "$GD/p$r/train.log" 2>&1 &
+    PIDS+=($!)
+  done
+  FAIL=0
+  for pid in "${PIDS[@]}"; do wait "$pid" || FAIL=1; done
+  for ((r = 0; r < GPUS; r++)); do
+    [ -f "$GD/p$r/train_summary.json" ] || { echo "[evodex] process $r did not finish; see $GD/p$r/train.log"; tail -20 "$GD/p$r/train.log"; FAIL=1; }
+  done
+  [ "$FAIL" = 0 ] || exit 1
+  $P $D/evodex.py trained --run "$RUN" || exit 1
+fi
+$P $D/evodex.py next --run "$RUN" || exit 1
+if (( G + 1 < ${MAX_GEN:-49} )); then
+  sbatch "$GM_ROOT/$D/evodex_csail.sub"
+else
+  echo "[evodex] $NAME: reached MAX_GEN=${MAX_GEN:-49}"
+fi
