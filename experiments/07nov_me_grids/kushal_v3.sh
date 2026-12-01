@@ -31,6 +31,15 @@ while :; do
     if [[ "$TRAINED" == 0 ]]; then
         echo "[kushal_v3] gen $G training on $(hostname) from $CKPT, $(date)"
         LOG_GROUP="me_grids/kushal_v3/$(basename "$RUN")/$(basename "$GD")"
+        OLD=$(ls -d "debug_outputs/train_logs/$LOG_GROUP"/*/ 2>/dev/null | head -1 || true)
+        OLD_CK=$( [[ -n "$OLD" ]] && ls "$OLD"*/nn/last_*_ep_2500_*.pth 2>/dev/null | head -1 || true)
+        if [[ -n "$OLD_CK" ]] && (( $(ls "$OLD"design_stats/step_*.npz 2>/dev/null | wc -l) >= 26 )); then
+            echo "[kushal_v3] gen $G: finishing from the interrupted run's epoch-2500 checkpoint, $(date)"   # a late preemption
+            cp "$OLD_CK" "$GD/policy.pth"
+            echo "finished from $OLD_CK after an interruption, $(date)" > "$GD/RECOVERED.txt"
+            $P $C trained --run "$RUN" --train-run "$OLD" --checkpoint "$GM_ROOT/$GD/policy.pth"
+            continue
+        fi
         rm -rf "debug_outputs/train_logs/$LOG_GROUP"
         CK_VARS=()
         [[ "$CKPT" != "-" ]] && CK_VARS=(CHECKPOINT="$GM_ROOT/$CKPT" CHECKPOINT_MODE=weights)

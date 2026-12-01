@@ -1,8 +1,11 @@
 #!/bin/bash
-# One co-evolution arm (RULE: mean, mtme, mome or lexicase), iterations in a loop until MAX_GEN or the job's time runs out;
+# One co-evolution arm (RULE: mean, mtme, mome or lexicase; ARM names its run dir, default RULE; CAP: at most this many of
+# a cell's members replaced per search round; LABEL: return (default) or progress), iterations in a loop until MAX_GEN or the job's time runs out;
 # restartable (a requeued job retrains its current iteration). The first arm to start builds the shared gen 0 from
 # conflict.sh's run (debug_outputs/me_grids/conflict); every arm forks it. Training as conflict.sh: four tasks, 1B steps
 # an iteration (EPOCHS 2604), 24,576 envs, the v3 recipe.
+# TRAIN_SUB: the training script (default olympics_sapg_mlp.sub; experiments/29nov_all_fingers/olympics_allfingers.sub for
+# the all-fingers gate, whose ALLF_* settings pass through the environment).
 set -euo pipefail
 export GM_ROOT=/data/pulkitag/users/ryanbb/worktrees/gen_mechanics/me_grids
 cd "$GM_ROOT"
@@ -15,7 +18,8 @@ P=.venv_isaacsim/bin/python
 C=experiments/07nov_me_grids/coevolve_mo.py
 CAMP=debug_outputs/me_grids/campaign_ptn
 CONF=debug_outputs/me_grids/conflict_ptn
-RUN=$CAMP/$RULE
+ARM="${ARM:-$RULE}"
+RUN=$CAMP/$ARM
 MAX_GEN="${MAX_GEN:-12}"
 mkdir -p "$CAMP"
 (
@@ -25,7 +29,8 @@ mkdir -p "$CAMP"
             --checkpoint "$GM_ROOT/$CONF/policy.pth"
     fi
 ) 9> "$CAMP/.gen0.lock"
-[[ -s "$RUN/state.json" ]] || $P $C fork --run "$RUN" --from "$CAMP/gen0" --rule "$RULE" --k "${K:-5}" --seed "${SEED_IDX:-0}"
+[[ -s "$RUN/state.json" ]] || $P $C fork --run "$RUN" --from "$CAMP/gen0" --rule "$RULE" --k "${K:-5}" --seed "${SEED_IDX:-0}" \
+    ${CAP:+--cap "$CAP"} --label "${LABEL:-return}" ${TRAIN_LABEL:+--train-label "$TRAIN_LABEL"}
 TASKS=$($P -c "import json; print(','.join(json.load(open('$RUN/tasks.json'))))")
 
 OBS="[joint_pos,joint_vel,prev_joint_pos,prev_joint_vel,prev_action_targets,joint_origin,joint_axis,joint_link_vec,joint_lower,joint_upper,joint_enabled,keypoints_rel_ee,keypoints_rel_goal,object_vel,palm_extents,task_onehot]"
@@ -36,19 +41,28 @@ LEARN="agent.params.config.rollout_autocast=true agent.params.config.minibatch_s
 
 while :; do
     read -r G TRAINED CKPT < <($P -c "import json; s = json.load(open('$RUN/state.json')); print(s['generation'], int(s['trained']), s['checkpoint'] or '-')")
-    (( G >= MAX_GEN )) && { echo "[arm] $RULE reached MAX_GEN $MAX_GEN"; break; }
+    (( G >= MAX_GEN )) && { echo "[arm] $ARM reached MAX_GEN $MAX_GEN"; break; }
     GD=$RUN/$(printf gen_%04d "$G")
     if [[ "$TRAINED" == 0 ]]; then
-        echo "[arm] $RULE gen $G training on $(hostname) from $CKPT, $(date)"
-        LOG_GROUP="me_grids/campaign_ptn/$RULE/$(basename "$GD")"
+        echo "[arm] $ARM gen $G training on $(hostname) from $CKPT, $(date)"
+        LOG_GROUP="me_grids/campaign_ptn/$ARM/$(basename "$GD")"
+        OLD=$(ls -d "debug_outputs/train_logs/$LOG_GROUP"/*/ 2>/dev/null | head -1 || true)
+        OLD_CK=$( [[ -n "$OLD" ]] && ls "$OLD"*/nn/last_*_ep_2500_*.pth 2>/dev/null | head -1 || true)
+        if [[ -n "$OLD_CK" ]] && (( $(ls "$OLD"design_stats/step_*.npz 2>/dev/null | wc -l) >= 26 )); then
+            echo "[arm] gen $G: finishing from the interrupted run's epoch-2500 checkpoint, $(date)"   # a late preemption
+            cp "$OLD_CK" "$GD/policy.pth"
+            echo "finished from $OLD_CK after an interruption, $(date)" > "$GD/RECOVERED.txt"
+            $P $C trained --run "$RUN" --train-run "$OLD" --checkpoint "$GM_ROOT/$GD/policy.pth"
+            continue
+        fi
         rm -rf "debug_outputs/train_logs/$LOG_GROUP"
         env TASKS="$TASKS" PEN_SHAPE=box ARCH=transformer NUM_ENVS=24576 SEED=$((100 + G)) GAMMA=0.99 FINGER_RESET=1.0 \
-            KEYPOINT=best_so_far HAND="multi:template:$GD/manifest.json" HAND_TAG=v3 RUN_TAG="${RULE}_g$G" \
+            KEYPOINT=best_so_far HAND="multi:template:$GD/manifest.json" HAND_TAG=v3 RUN_TAG="${ARM}_g$G" \
             LOG_GROUP="$LOG_GROUP" EPOCHS="${EPOCHS_PER_GEN:-2604}" EXTRA_HYDRA="$ENV $NET $LEARN" \
             WANDB="${WANDB:-1}" WANDB_MODE=offline WANDB_PROJECT=gen_mechanics_me_grids WANDB_ENTITY=ryanboldi \
-            WANDB_NAME="${RULE}_g$G" WANDB_GROUP="campaign_$RULE" VIEWER_INTERVAL=1000000000 \
+            WANDB_NAME="${ARM}_g$G" WANDB_GROUP="campaign_$ARM" VIEWER_INTERVAL=1000000000 \
             CHECKPOINT="$CKPT" CHECKPOINT_MODE=weights \
-            bash experiments/oct_2026_experiments/12oct_inhand_olympics/olympics_sapg_mlp.sub > "$GD/train.log" 2>&1 || true
+            bash "${TRAIN_SUB:-experiments/oct_2026_experiments/12oct_inhand_olympics/olympics_sapg_mlp.sub}" > "$GD/train.log" 2>&1 || true
         grep -q "MAX EPOCHS" "$GD/train.log" || { echo "[arm] training did not finish; see $GD/train.log"; tail -20 "$GD/train.log"; exit 1; }
         TRAIN_RUN=$(ls -d "debug_outputs/train_logs/$LOG_GROUP"/*/ | head -1)
         cp "$(ls -t "$TRAIN_RUN"*/nn/last_*_ep_*.pth | head -1)" "$GD/policy.pth"
@@ -56,4 +70,4 @@ while :; do
     fi
     $P $C next --run "$RUN"
 done
-echo "[arm] $RULE done $(date)"
+echo "[arm] $ARM done $(date)"

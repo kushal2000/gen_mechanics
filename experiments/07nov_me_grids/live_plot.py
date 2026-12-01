@@ -19,7 +19,8 @@ CAMP = Path("debug_outputs/me_grids/campaign_ptn")
 LOGS = Path("debug_outputs/train_logs/me_grids/campaign_ptn")
 GEN0 = Path("debug_outputs/me_grids/conflict_ptn")
 ARMS = [("mtme", "MT-ME (per-task elites)", "#2a78d6"), ("mome", "MOME (Pareto front)", "#eb6834"),
-        ("lexicase", "Lexicase (no cells)", "#1baf7a"), ("mean", "ME on the task mean (control)", "#eda100")]
+        ("lexicase", "Lexicase (no cells)", "#1baf7a"), ("mean", "ME on the task mean (control)", "#eda100"),
+        ("mome_cap", "MOME, 1 replacement/cell/round", "#7a3fc4"), ("mome_cap_lp", "MOME capped, learning progress", "#c2338a")]
 INK, MUTED, GRID, GRAY = "#0b0b0b", "#52514e", "#e4e3df", "#8a8984"
 STEPS_PER_ITER = 2604 * 16 * 24576
 ENVS = 24576

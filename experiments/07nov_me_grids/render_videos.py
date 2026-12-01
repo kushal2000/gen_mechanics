@@ -14,8 +14,8 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(REPO), str(REPO / "experiments/06nov_coevolve_v2")]
-ARM_NAMES = {"mome": "MOME (Pareto front)", "mtme": "MT-ME (per-task elites)", "mean": "ME on the task mean",
-             "lexicase": "Lexicase (no cells)"}
+ARM_NAMES = {"mome": "MOME", "mtme": "MT-ME", "mean": "Mean rule", "lexicase": "Lexicase",
+             "mome_cap": "Capped MOME", "mome_cap_lp": "Capped + learning progress"}
 EYE = np.array([0.55, -0.75, 0.42])                       # view direction, from the camera to the scene, reversed
 FWD = -EYE / np.linalg.norm(EYE)
 RIGHT = np.cross(FWD, [0, 0, 1.0]); RIGHT /= np.linalg.norm(RIGHT)
@@ -35,9 +35,16 @@ class Hand:
         import trimesh
         import yourdfpy
         from plot_morph_gallery import KIND_RGB, PALM_RGB
-        spec = json.loads((REPO / spec_rel).read_text())
-        kinds = {f"f{i}_j{q}": ("flex" if (int(jt["axis"][0]) - int(f.get("roll", 0))) % 180 == 0 else "abd")
-                 for i, f in enumerate(spec["design"]["fingers"]) for q, jt in enumerate(f["joints"])}
+        if spec_rel.endswith(".json"):                   # a grammar hand: its design gives the joint kinds
+            spec = json.loads((REPO / spec_rel).read_text())
+            kinds = {f"f{i}_j{q}": ("flex" if (int(jt["axis"][0]) - int(f.get("roll", 0))) % 180 == 0 else "abd")
+                     for i, f in enumerate(spec["design"]["fingers"]) for q, jt in enumerate(f["joints"])}
+        else:                                            # a registered vendor hand (SHARPA): kinds from its geometry
+            sys.path.insert(0, str(REPO / "experiments/23nov_replica_gap"))
+            from isaacsimenvs.common.robots import get_robot_spec
+            from make_sharpa_canon import kinds as vendor_kinds
+            spec = {"urdf": get_robot_spec(spec_rel).urdf_path}
+            kinds = {j: {"F": "flex", "A": "abd", "R": "roll"}[k] for j, k in vendor_kinds(spec_rel).items()}
         urdf = REPO / spec["urdf"] if not Path(spec["urdf"]).is_absolute() else Path(spec["urdf"])
         self.u = yourdfpy.URDF.load(str(urdf), load_meshes=False, build_scene_graph=True, build_collision_scene_graph=False)
         parent_joint = {j.child: j.name for j in self.u.robot.joints if j.type != "fixed"}
@@ -62,6 +69,8 @@ class Hand:
                 elif g.mesh is not None:
                     fn = Path(g.mesh.filename); fn = fn if fn.is_absolute() else urdf.parent / fn
                     m = trimesh.load(str(fn), force="mesh")
+                    if len(m.faces) > 2000:                  # vendor meshes (SHARPA: 218k faces): the hull draws fast
+                        m = m.convex_hull
                     if g.mesh.scale is not None:
                         m.apply_scale(np.asarray(g.mesh.scale, float))
                 else:
@@ -133,7 +142,7 @@ def render(path_out):
             cx, cy = c @ RIGHT * 1000, (c @ UP) * 1000 + 45
             ax.set_xlim(cx - 170, cx + 170); ax.set_ylim(cy - 170, cy + 170); ax.set_aspect("equal")
             ax.set_title(f"{r['label']}\ngoals: {int(fr['goals'])}", fontsize=8.5, color="#2b2b2b")
-        fig.suptitle(f"{ARM_NAMES.get(d['name'], d['name'])}  ·  {d['task']}  ·  t = {t / d['fps']:.1f} s", fontsize=11,
+        fig.suptitle(f"{ARM_NAMES.get(d['name'].split('__')[0], d['name'])}  ·  {d['task']}  ·  t = {t / d['fps']:.1f} s", fontsize=11,
                      x=0.01, ha="left", fontweight="semibold")
         fig.tight_layout(rect=(0, 0, 1, 0.93))
         fig.canvas.draw()
@@ -149,6 +158,7 @@ def main():
     a = ap.parse_args()
     Path(a.out).mkdir(parents=True, exist_ok=True)
     jobs = [(str(p), str(Path(a.out) / (p.stem + ".mp4"))) for p in sorted(Path(a.src).glob("*__*.json"))
+            if not p.stem.endswith("_manifest")
             if not (Path(a.out) / (p.stem + ".mp4")).exists()]
     with Pool(min(a.workers, max(1, len(jobs)))) as pool:
         for o in pool.imap_unordered(render, jobs):
