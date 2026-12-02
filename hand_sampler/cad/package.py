@@ -320,6 +320,8 @@ def bom(d: Design, rep: checks.Report) -> str:
              + ("screwed to the palm's back |" if d.board else "no room on the palm's back: it floats on its cables |")]
     lines.append(f"| Silicone gel finger cot, size L (MasterMo) | {len(d.hand.fingers)} | one over each fingertip, "
                  f"stretched over its {2 * (mt.TIP_RADIUS_MM - TIP_COVER_MM):.1f} mm core; cut to length |")
+    lines.append("| 3M 9731 double-coated tape (silicone adhesive / acrylic adhesive) | 1 roll | a band under each cot's "
+                 "cuff (step 4); or Loctite SF 770 primer with Loctite 406 |")
     if d.board:
         lines.append("| M2 x 8 pan head | 4 | the board, into the 1.8 mm holes in its standoffs |")
     lines += ["",
@@ -467,6 +469,24 @@ def assembly(d: Design, orders: Optional[Dict] = None, steps: Optional[Dict] = N
           "it carries its horns (so that link has a yoke at each end). A turned one stands on the finger's back.", "",
           "Last, roll a gel finger cot (size L) onto each fingertip, stretched over its core to the dome, and cut "
           "it off where the fingertip narrows to its yoke. The simulator's fingertip is the cot's outside.", "",
+          "**Keeping the cots on.** Almost nothing sticks to cured silicone (its surface energy is very low), and "
+          "PLA is not much better. The stretch (about 54% round the core) already grips the core; a bond only "
+          "has to stop the cot rolling back or twisting when a grasp drags along the tip, so bond a band under "
+          "the cuff (the cot's open end) and leave the dome free for feel.", "",
+          "1. Prepare both surfaces: sand the core's cylinder lightly (220-400 grit) and wipe it with isopropyl "
+          "alcohol; wipe the inside of the cot with alcohol too (cots come dusted or with release agent) and let "
+          "both dry.",
+          "2. Try first, removable: a 5-8 mm band of 3M 9731 round the core's cylinder just above where the cot "
+          "will end, its acrylic side on the PLA and its silicone side facing out, then roll the cot over it and "
+          "press the cuff down for 30 s. Its silicone adhesive is made for silicone rubber; it peels at about "
+          "3.7 N/cm (3M's figure on ABS), so it holds against sliding, not a hard pull.",
+          "3. If the cot still creeps, permanent: Loctite SF 770 primer on the band of the core and the inside "
+          "of the cuff, 1 minute to flash off, then a thin line of Loctite 406 under the cuff only, held 30 s. "
+          "Cyanoacrylate cures hard, so keep it to the cuff where the cot does not flex. Henkel sells this kit "
+          "for low-surface-energy plastics and elastomers; its hold on these cots is untested, so try it on a "
+          "spare cot over a scrap print first. A cot glued this way is cut off to replace.",
+          "4. Either way, a few tight turns of thread tied over the cuff, on the cylinder (not on the flare, "
+          "where it narrows and a wrap slides off), squeeze it onto the core.", "",
           "## 5. Cables", "",
           "Each finger's servos are daisy-chained: board port -> base servo -> next servo, each servo's two "
           "sockets taking the cable in and the cable on (a finger's last servo leaves one free). Every socket "
