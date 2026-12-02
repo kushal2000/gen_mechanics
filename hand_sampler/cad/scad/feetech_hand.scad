@@ -20,6 +20,8 @@
 // ---------------------------------------------------------------- settings
 FIT = 0.1;          // printed socket around a servo case (Martin, 10/24: 0.1 mm a side)
 PALM_FIT = 0.2;     // the palm's servo sockets (Martin, 12/01, the printed LEAP: "too tight, relax by like 0.1mm")
+COVER_FIT = 0;      // a TPU fingertip cover's inside on its core, a side (0: a push fit, printed bores come out a
+                    // little small; negative for a tighter grip)
 BUTT_FIT = 0.6;     // in the palm, a slid-in case's end to the wall it stops at (Martin, 12/01: at FIT "the holes
                     // end up about 0.5mm offset"; the fingers' sockets fit); its back wall 1.5 mm
 CASE_CLEAR = 0.5;   // a turning servo case to a printed part

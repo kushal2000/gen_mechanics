@@ -490,6 +490,7 @@ class Part:
     kept: List[Tuple[int, str]] = field(default_factory=list)      # palm parts: (finger, pocket walls kept from other fingers)
     tunnels: List[str] = field(default_factory=list)                # screwdrivers' ways in (never through a kept housing)
     face: Optional[np.ndarray] = None                                # palm parts: the face's outline (y, z)
+    print_up: Optional[Tuple[float, float, float]] = None            # a fixed way up on the printer (its frame)
 
     def scad(self) -> str:
         """Five modules: `solid_` (its positive pieces, sharp, within its
@@ -750,6 +751,9 @@ class Design:
                 Tl[:3, 3] *= 1e3
                 self.parts[("link", i, j)] = Part(f"f{i}_l{j}" if j < len(f.joints) - 1 else f"f{i}_tip",
                                                   ("link", i, j), Tl)
+            # a TPU cover for the fingertip in place of the gel cot (Martin, 12/02: "can you make a version using
+            # tpu"): rides on the fingertip, printed open end down
+            self.parts[("cover", i)] = Part(f"f{i}_cover", ("link", i, len(f.joints) - 1), Tl, print_up=(1.0, 0.0, 0.0))
         self.parts[("palm", -1)] = Part("palm", ("palm", -1), np.eye(4))
         self.extras: List[Part] = []          # parts fixed to the main palm (the bay: later)
         h = hinge_servo(hand)
@@ -767,6 +771,13 @@ class Design:
             self._palm(0)
         self._end_stops()
         self._sweeps()
+        for i, f in enumerate(hand.fingers):
+            # a fingertip's cover gives way where its fingertip does to what sits in it or turns past it: the
+            # cases (and plugs) of the servos the fingertip holds, and its reliefs (a servo set at a slant can
+            # reach past the core, into the cot's room)
+            tip, cov = self.parts[("link", i, len(f.joints) - 1)], self.parts[("cover", i)]
+            cov.negative += [pc("CASE_CLEAR") for h in tip.holds for pc in _case_pieces(h.S_parent, h.idler_horn)]
+            cov.negative += tip.relief
 
     # ---------------------------------------------------------------- links
 
@@ -968,6 +979,19 @@ class Design:
         part.pieces = pieces
         part.positive = [p("0") for p in pieces]
         part.clip = _clip_body(f, j)
+        if last:
+            # the TPU cover: the gel cot's place, the simulator's fingertip outside, the core inside (`COVER_FIT`),
+            # from where the fingertip narrows to its yoke; the part before the joint gives way to it (or the cot)
+            R = r + TIP_COVER_MM
+            cover: Piece = lambda g, R=R, x_f=x_f, a1=a1: (
+                f"intersection() {{ hull() {{ cyl_x({R:.3f} + ({g}), {x_f:.3f} - ({g}), {a1:.3f}, $fn = 96); "
+                f"translate([{a1:.3f}, 0, 0]) sphere(r = {R:.3f} + ({g}), $fn = 96); }} "
+                f"translate([{x_f:.3f} - ({g}), -100, -100]) cube([300, 200, 200]); }}")
+            cov = self.parts[("cover", i)]
+            cov.pieces, cov.positive = [cover], [cover("0")]
+            cov.negative = [f"hull() {{ cyl_x({r:.3f} + COVER_FIT, {x_f - 1.0:.3f}, {a1:.3f}, $fn = 96); "
+                            f"translate([{a1:.3f}, 0, 0]) sphere(r = {r:.3f} + COVER_FIT, $fn = 96); }}"]
+            part.pieces = part.pieces + [cover]
         # what this part leaves empty: the horns of the servos it carries and their yokes' screws, the keep-outs of
         # the servos it holds
         for y, _, _ in yokes + ([(sp, a, X)] if sp.yoke == "crossing" else []):

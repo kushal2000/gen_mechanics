@@ -186,8 +186,13 @@ def _back_wall_solid():
 
 
 def _bodies(design: Design, solids: Dict) -> Dict:
-    """Each rigid body's printed parts as one solid, in the body's frame."""
-    return {key: man for key, man in solids.items() if key[0] != "extra"}
+    """Each rigid body's printed parts as one solid, in the body's frame (a
+    part riding on another's body, a fingertip's cover, joins it)."""
+    out = {key: man for key, man in solids.items() if key[0] != "extra" and design.parts[key].body == key}
+    for key, man in solids.items():
+        if key[0] != "extra" and design.parts[key].body != key and design.parts[key].body in out:
+            out[design.parts[key].body] = out[design.parts[key].body] + man
+    return out
 
 
 def _joint_checks(design: Design, solids: Dict, rep: Report) -> None:
@@ -405,6 +410,9 @@ def _zero_pose_checks(design: Design, solids: Dict, rep: Report, frames: Dict) -
     keys = list(solids)
     placed = {k: _xf(solids[k], frames[k]) for k in keys}
     adjacent = {frozenset((("palm", -1), ("extra", "mount"))), frozenset((("extra", "bay"), ("extra", "mount")))}
+    for key, part in design.parts.items():
+        if part.body != key:
+            adjacent.add(frozenset((key, part.body)))       # a fingertip's cover on its core
     for sp in design.servos.values():
         adjacent.add(frozenset((sp.parent, sp.child)))
         if sp.yoke == "crossing":

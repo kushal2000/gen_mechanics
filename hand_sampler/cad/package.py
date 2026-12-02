@@ -232,8 +232,8 @@ def print_up(d: Design, part: Part, mesh) -> tuple:
     N = np.asarray(mesh.face_normals, dtype=float)
     C = np.asarray(mesh.triangles_center, dtype=float)
     A = np.asarray(mesh.area_faces, dtype=float)
-    link = part.body[0] == "link"
-    dirs = [np.eye(3)[0]]
+    link = part.body[0] == "link" and part.print_up is None
+    dirs = [np.eye(3)[0]] if part.print_up is None else [np.asarray(part.print_up, dtype=float)]
     if link:
         dirs = [np.eye(3)[k] for k in range(3)]
         for sp in part.holds:
@@ -257,7 +257,9 @@ def print_up(d: Design, part: Part, mesh) -> tuple:
         down = (N @ u < -cos_o) & (z > z0 + 0.3)
         foot = (N @ u < -0.99) & (z < z0 + 0.2)
         rows.append((u, float(A[down & fit].sum()), float(A[down].sum()), float(A[foot].sum())))
-    if link:
+    if part.print_up is not None:
+        u, f, sup, _ = rows[0]
+    elif link:
         least = min(r[1] for r in rows)
         u, f, sup, _ = min((r for r in rows if r[1] <= least + FIT_TIE_MM2),
                            key=lambda r: (round(abs(float(r[0][0])), 3), r[2]))
@@ -325,11 +327,12 @@ def bom(d: Design, rep: checks.Report) -> str:
     if d.board:
         lines.append("| M2 x 8 pan head | 4 | the board, into the 1.8 mm holes in its standoffs |")
     lines += ["",
-             "## Printed (PETG)", "",
+             "## Printed (PETG; the covers TPU)", "",
               "| Part | Grams (about) | Size as printed (mm) |", "|---|---|---|"]
     for n, info in rep.parts.items():
         ext = info.get("print_extent_mm", info.get("extent_mm", []))
-        lines.append(f"| `{n}` | {grams.get(n, 0)} | {' x '.join(str(x) for x in ext)} |")
+        tpu = " (TPU, in place of a gel cot)" if n.endswith("_cover") else ""
+        lines.append(f"| `{n}`{tpu} | {grams.get(n, 0)} | {' x '.join(str(x) for x in ext)} |")
     lines += ["", f"About {sum(grams.values()):.0f} g of filament in all.", "",
               f"{len(rep.parts)} parts, one file each in `stl/`: print every file once. No part is printed twice; "
               "parts that look alike (links of one length on different fingers) are separate files, each fitted "
@@ -469,6 +472,11 @@ def assembly(d: Design, orders: Optional[Dict] = None, steps: Optional[Dict] = N
           "it carries its horns (so that link has a yoke at each end). A turned one stands on the finger's back.", "",
           "Last, roll a gel finger cot (size L) onto each fingertip, stretched over its core to the dome, and cut "
           "it off where the fingertip narrows to its yoke. The simulator's fingertip is the cot's outside.", "",
+          "**Or a printed TPU cover** (`f<i>_cover`, in place of the cot): print it open end down in TPU (95A "
+          "prints easily; 85A grips more), 100% infill and no supports (the inside of its dome closes over itself "
+          "layer by layer; support there could never come out), and push it over the core to the dome; its "
+          "outside is the simulator's fingertip, as the cot's is. If it turns or slides, a few drops of cyanoacrylate under its "
+          "open end hold it: TPU and PLA both take it, no primer. `COVER_FIT` in hand.scad sets its fit.", "",
           "**Keeping the cots on.** Almost nothing sticks to cured silicone (its surface energy is very low), and "
           "PLA is not much better. The stretch (about 54% round the core) already grips the core; a bond only "
           "has to stop the cot rolling back or twisting when a grasp drags along the tip, so bond a band under "
