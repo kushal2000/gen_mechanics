@@ -89,27 +89,28 @@ class Kit:
 
 
 def generate(hand: Hand, out_root: Path = DESIGNS_DIR, progress: Optional[Callable[[str], None]] = None,
-             name: Optional[str] = None) -> Kit:
+             name: Optional[str] = None, tpu_tips: bool = False) -> Kit:
     """Design, render, check and package `hand` into the folder `name`
-    (`kit_name`)."""
-    return finish(build_parts(hand, out_root, progress, name), progress)
+    (`kit_name`; `tpu_tips`: fingertip cores under TPU covers, the kit's
+    name ending `_tpu`)."""
+    return finish(build_parts(hand, out_root, progress, name, tpu_tips), progress)
 
 
 def build_parts(hand: Hand, out_root: Path = DESIGNS_DIR, progress: Optional[Callable[[str], None]] = None,
-                name: Optional[str] = None) -> Kit:
+                name: Optional[str] = None, tpu_tips: bool = False) -> Kit:
     """What drawing the parts needs: the design and every part rendered
     (a link that came out in pieces is joined again). `finish` does the
     rest."""
     say = progress or (lambda s: None)
     t0 = time.time()
-    did = kit_name(name, hand)
+    did = kit_name(name, hand) + ("_tpu" if tpu_tips else "")
     folder = Path(out_root) / did
     if folder.exists():
         shutil.rmtree(folder)
     (folder / "scad").mkdir(parents=True)
     (folder / "hand.json").write_text(hand_to_json(hand))
     say("designing the parts")
-    d = Design(hand)
+    d = Design(hand, tpu_tips=tpu_tips)
     path = scad.write(d, folder / "scad")
     names = scad.printed_names(d)
     say(f"rendering {len(names)} parts with OpenSCAD")
@@ -120,7 +121,7 @@ def build_parts(hand: Hand, out_root: Path = DESIGNS_DIR, progress: Optional[Cal
              and res[p.name].ok and _pieces(res[p.name].stl) > 1}
     if split:
         say(f"joining {len(split)} links again")
-        d = Design(hand, more_tubes=split)
+        d = Design(hand, more_tubes=split, tpu_tips=tpu_tips)
         path = scad.write(d, folder / "scad")
         res = render.render_all(path, names, folder / PARTS_DIR)
     return Kit(folder, None, None, names, time.time() - t0, d, res, path, t0)
@@ -320,18 +321,18 @@ def bom(d: Design, rep: checks.Report) -> str:
              f"| 3-pin 1.25 mm (PicoBlade) servo cable | {n_servo} | one per servo, chained along each finger |",
              "| Palm Hub rev B.2 | 1 | the board: "
              + ("screwed to the palm's back |" if d.board else "no room on the palm's back: it floats on its cables |")]
-    lines.append(f"| Silicone gel finger cot, size L (MasterMo) | {len(d.hand.fingers)} | one over each fingertip, "
-                 f"stretched over its {2 * (mt.TIP_RADIUS_MM - TIP_COVER_MM):.1f} mm core; cut to length |")
-    lines.append("| 3M 9731 double-coated tape (silicone adhesive / acrylic adhesive) | 1 roll | a band under each cot's "
-                 "cuff (step 4); or Loctite SF 770 primer with Loctite 406 |")
+    if d.tpu_tips:
+        lines.append(f"| TPU filament (95A, or 85A for more grip) | about {4 * len(d.hand.fingers)} g | the fingertip "
+                     f"covers (`f<i>_cover`) over their {2 * (mt.TIP_RADIUS_MM - TIP_COVER_MM):.1f} mm cores; or a "
+                     f"silicone gel finger cot, size L (MasterMo), stretched over each core (step 4) |")
     if d.board:
         lines.append("| M2 x 8 pan head | 4 | the board, into the 1.8 mm holes in its standoffs |")
     lines += ["",
-             "## Printed (PETG; the covers TPU)", "",
+             "## Printed (PETG; the covers TPU)" if d.tpu_tips else "## Printed (PETG)", "",
               "| Part | Grams (about) | Size as printed (mm) |", "|---|---|---|"]
     for n, info in rep.parts.items():
         ext = info.get("print_extent_mm", info.get("extent_mm", []))
-        tpu = " (TPU, in place of a gel cot)" if n.endswith("_cover") else ""
+        tpu = " (TPU)" if n.endswith("_cover") else ""
         lines.append(f"| `{n}`{tpu} | {grams.get(n, 0)} | {' x '.join(str(x) for x in ext)} |")
     lines += ["", f"About {sum(grams.values()):.0f} g of filament in all.", "",
               f"{len(rep.parts)} parts, one file each in `stl/`: print every file once. No part is printed twice; "
@@ -388,6 +389,41 @@ def step_pictures(d: Design, scad_path: Path, out: Path) -> Dict[tuple, str]:
 
     with ThreadPoolExecutor(max_workers=8) as ex:
         return {k: v for k, v in ex.map(one, list(d.servos.values())) if v}
+
+
+
+def _fingertip_steps(d: Design) -> List[str]:
+    """The fingertips' last step: hard plastic as printed, or (`tpu_tips`) a
+    TPU cover, or a gel cot, over each core."""
+    if not d.tpu_tips:
+        return ["Last, the fingertips: printed whole in hard plastic, the simulator's 28 mm, nothing to fit (a TPU "
+              "cover over a smaller core is an option: the viewer's Build folder, or `--tpu-tips`).", ""]
+    return [
+        "Last, the TPU covers (`f<i>_cover`): print each open end down in TPU (95A "
+        "prints easily; 85A grips more), 100% infill and no supports (the inside of its dome closes over itself "
+        "layer by layer; support there could never come out), and push it over the core to the dome; its "
+        "outside is the simulator's fingertip, as the cot's is. If it turns or slides, a few drops of "
+        "cyanoacrylate under its open end hold it: TPU and PLA both take it, no primer. `COVER_FIT` in hand.scad sets its fit.", "",
+        "A silicone gel finger cot (size L) fits the same core instead: roll it on, stretched to the dome, "
+        "and cut it off where the fingertip narrows to its yoke. **Keeping a cot on.** Almost nothing sticks "
+        "to cured silicone (its surface energy is very low), and "
+        "PLA is not much better. The stretch (about 54% round the core) already grips the core; a bond only "
+        "has to stop the cot rolling back or twisting when a grasp drags along the tip, so bond a band under "
+        "the cuff (the cot's open end) and leave the dome free for feel.", "",
+        "1. Prepare both surfaces: sand the core's cylinder lightly (220-400 grit) and wipe it with isopropyl "
+        "alcohol; wipe the inside of the cot with alcohol too (cots come dusted or with release agent) and let "
+        "both dry.",
+        "2. Try first, removable: a 5-8 mm band of 3M 9731 round the core's cylinder just above where the cot "
+        "will end, its acrylic side on the PLA and its silicone side facing out, then roll the cot over it and "
+        "press the cuff down for 30 s. Its silicone adhesive is made for silicone rubber; it peels at about "
+        "3.7 N/cm (3M's figure on ABS), so it holds against sliding, not a hard pull.",
+        "3. If the cot still creeps, permanent: Loctite SF 770 primer on the band of the core and the inside "
+        "of the cuff, 1 minute to flash off, then a thin line of Loctite 406 under the cuff only, held 30 s. "
+        "Cyanoacrylate cures hard, so keep it to the cuff where the cot does not flex. Henkel sells this kit "
+        "for low-surface-energy plastics and elastomers; its hold on these cots is untested, so try it on a "
+        "spare cot over a scrap print first. A cot glued this way is cut off to replace.",
+        "4. Either way, a few tight turns of thread tied over the cuff, on the cylinder (not on the flare, "
+        "where it narrows and a wrap slides off), squeeze it onto the core.", ""]
 
 
 def assembly(d: Design, orders: Optional[Dict] = None, steps: Optional[Dict] = None) -> str:
@@ -470,31 +506,7 @@ def assembly(d: Design, orders: Optional[Dict] = None, steps: Optional[Dict] = N
           "servo, part and all, into its housing from the front and screw the case to the side plates.", "",
           "A flipped servo lies along the link after its joint: that link holds its case, and the link before "
           "it carries its horns (so that link has a yoke at each end). A turned one stands on the finger's back.", "",
-          "Last, roll a gel finger cot (size L) onto each fingertip, stretched over its core to the dome, and cut "
-          "it off where the fingertip narrows to its yoke. The simulator's fingertip is the cot's outside.", "",
-          "**Or a printed TPU cover** (`f<i>_cover`, in place of the cot): print it open end down in TPU (95A "
-          "prints easily; 85A grips more), 100% infill and no supports (the inside of its dome closes over itself "
-          "layer by layer; support there could never come out), and push it over the core to the dome; its "
-          "outside is the simulator's fingertip, as the cot's is. If it turns or slides, a few drops of cyanoacrylate under its "
-          "open end hold it: TPU and PLA both take it, no primer. `COVER_FIT` in hand.scad sets its fit.", "",
-          "**Keeping the cots on.** Almost nothing sticks to cured silicone (its surface energy is very low), and "
-          "PLA is not much better. The stretch (about 54% round the core) already grips the core; a bond only "
-          "has to stop the cot rolling back or twisting when a grasp drags along the tip, so bond a band under "
-          "the cuff (the cot's open end) and leave the dome free for feel.", "",
-          "1. Prepare both surfaces: sand the core's cylinder lightly (220-400 grit) and wipe it with isopropyl "
-          "alcohol; wipe the inside of the cot with alcohol too (cots come dusted or with release agent) and let "
-          "both dry.",
-          "2. Try first, removable: a 5-8 mm band of 3M 9731 round the core's cylinder just above where the cot "
-          "will end, its acrylic side on the PLA and its silicone side facing out, then roll the cot over it and "
-          "press the cuff down for 30 s. Its silicone adhesive is made for silicone rubber; it peels at about "
-          "3.7 N/cm (3M's figure on ABS), so it holds against sliding, not a hard pull.",
-          "3. If the cot still creeps, permanent: Loctite SF 770 primer on the band of the core and the inside "
-          "of the cuff, 1 minute to flash off, then a thin line of Loctite 406 under the cuff only, held 30 s. "
-          "Cyanoacrylate cures hard, so keep it to the cuff where the cot does not flex. Henkel sells this kit "
-          "for low-surface-energy plastics and elastomers; its hold on these cots is untested, so try it on a "
-          "spare cot over a scrap print first. A cot glued this way is cut off to replace.",
-          "4. Either way, a few tight turns of thread tied over the cuff, on the cylinder (not on the flare, "
-          "where it narrows and a wrap slides off), squeeze it onto the core.", "",
+          *_fingertip_steps(d),
           "## 5. Cables", "",
           "Each finger's servos are daisy-chained: board port -> base servo -> next servo, each servo's two "
           "sockets taking the cable in and the cable on (a finger's last servo leaves one free). Every socket "

@@ -155,7 +155,7 @@ class GrammarViewer:
             if self._finishing is not None:
                 self._finishing.join()                 # one kit written at a time (the same hand: one folder)
             name = str(self.gui_name.value).strip() or time.strftime("hand_%Y%m%d_%H%M%S")
-            kit = gcad.build_parts(hand, progress=say, name=name)
+            kit = gcad.build_parts(hand, progress=say, name=name, tpu_tips=bool(self.gui_tpu.value))
             with self.lock:
                 self.kit, self.kit_hand = kit, hand
                 self._build_printed()
@@ -693,6 +693,10 @@ class GrammarViewer:
                                            "STLs turned for strength, the parts list and the assembly steps, "
                                            "checked and zipped (about 10-60 s). The parts are drawn over the hand "
                                            "and the zip downloads.")
+            self.gui_tpu = g.add_checkbox("TPU fingertips", False,
+                                          hint="Untick (default): fingertips printed whole in hard plastic, the "
+                                               "simulator's 28 mm. Tick: a 24.5 mm core under a printed TPU cover "
+                                               "(f<i>_cover; a gel cot also fits the core); the kit's name ends _tpu.")
             self.gui_printed = g.add_checkbox("show printed parts", True,
                                               hint="The generated parts over the hand, moving with the joints.")
             self.md_build = g.add_markdown("")

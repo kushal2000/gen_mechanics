@@ -730,9 +730,12 @@ def build_design(hand: Hand) -> "Design":
 class Design:
     """Every part of `hand`, its servos and screws."""
 
-    def __init__(self, hand: Hand, more_tubes: Optional[set] = None):
+    def __init__(self, hand: Hand, more_tubes: Optional[set] = None, tpu_tips: bool = False):
         self.hand = hand
         self.more_tubes = set(more_tubes or ())     # links whose cradle gets a tube to each face it can take
+        # fingertips: hard plastic, whole, the simulator's 28 mm (Martin, 12/02: "default to hard plastic for now");
+        # `tpu_tips`: a core under a printed TPU cover (`f<i>_cover`) instead, an option in the viewer
+        self.tpu_tips = tpu_tips
         self.tubes: Dict[Tuple[int, int], np.ndarray] = {}    # each link's connector: its 8 corners (link frame)
         self.reach: Dict[Tuple[int, int], List[np.ndarray]] = {}   # and where its gussets may reach (the same, moved)
         self.servos: Dict[Tuple, ServoSpot] = {}
@@ -751,9 +754,11 @@ class Design:
                 Tl[:3, 3] *= 1e3
                 self.parts[("link", i, j)] = Part(f"f{i}_l{j}" if j < len(f.joints) - 1 else f"f{i}_tip",
                                                   ("link", i, j), Tl)
-            # a TPU cover for the fingertip in place of the gel cot (Martin, 12/02: "can you make a version using
+            # with `tpu_tips`, a TPU cover over the fingertip's core (Martin, 12/02: "can you make a version using
             # tpu"): rides on the fingertip, printed open end down
-            self.parts[("cover", i)] = Part(f"f{i}_cover", ("link", i, len(f.joints) - 1), Tl, print_up=(1.0, 0.0, 0.0))
+            if tpu_tips:
+                self.parts[("cover", i)] = Part(f"f{i}_cover", ("link", i, len(f.joints) - 1), Tl,
+                                                print_up=(1.0, 0.0, 0.0))
         self.parts[("palm", -1)] = Part("palm", ("palm", -1), np.eye(4))
         self.extras: List[Part] = []          # parts fixed to the main palm (the bay: later)
         h = hinge_servo(hand)
@@ -771,7 +776,7 @@ class Design:
             self._palm(0)
         self._end_stops()
         self._sweeps()
-        for i, f in enumerate(hand.fingers):
+        for i, f in enumerate(hand.fingers if tpu_tips else []):
             # a fingertip's cover gives way where its fingertip does to what sits in it or turns past it: the
             # cases (and plugs) of the servos the fingertip holds, and its reliefs (a servo set at a slant can
             # reach past the core, into the cot's room)
@@ -869,7 +874,8 @@ class Design:
             # for both)
             # the printed core is the simulator's tip less the cot over it (`TIP_COVER_MM`): the cot's outside is
             # what touches, at the simulator's 28 mm
-            r = r - TIP_COVER_MM
+            if self.tpu_tips:
+                r = r - TIP_COVER_MM
             a1 = float(p1[0])
             x_f = max(x_cut, min(x_cut + mt.TIP_FLARE_MM, a1))
             a1 = max(a1, x_f + 0.01)
@@ -979,7 +985,7 @@ class Design:
         part.pieces = pieces
         part.positive = [p("0") for p in pieces]
         part.clip = _clip_body(f, j)
-        if last:
+        if last and self.tpu_tips:
             # the TPU cover: the gel cot's place, the simulator's fingertip outside, the core inside (`COVER_FIT`),
             # from where the fingertip narrows to its yoke; the part before the joint gives way to it (or the cot)
             R = r + TIP_COVER_MM

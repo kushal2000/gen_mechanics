@@ -369,3 +369,16 @@ def test_a_wire_needs_a_1_mm_way_out(slit, reaches):
         block = block - m3.Manifold.cube([3.0, 20.0, slit]).translate([13.5, 15.0, 14.13])
     room = np.array([[15.0, 15.0, 15.0], [12.0, 12.0, 12.0], [17.5, 17.5, 17.5]])
     assert bool(np.any(checks._open_air(block)(room))) is reaches
+
+
+def test_tpu_fingertips_are_an_option(tmp_path):
+    # hard plastic fingertips by default; TPU covers over cores when asked (Martin, 12/02: "leave tpu as an option in
+    # the viewer and default to hard plastic"); the hand whose fingertip servos reach past the core into the cover's room
+    _openscad()
+    h = oblique_hand()
+    assert not any(k[0] == "cover" for k in Design(h).parts)
+    kit = package.generate(h, tmp_path, name="oblique", tpu_tips=True)
+    assert kit.folder.name == "oblique_tpu"
+    covers = [n for n in kit.parts if n.endswith("_cover")]
+    assert len(covers) == len(h.fingers) and kit.report.ok, kit.report.summary()
+    assert "TPU" in (kit.folder / "BOM.md").read_text() and "_cover" in (kit.folder / "ASSEMBLY.md").read_text()

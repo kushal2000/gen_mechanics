@@ -847,3 +847,11 @@ Martin: "can you you make a version using tpu" (after the note on bonding silico
 - LEAP: 21 parts, every check passing; the covers 3.3 cm3 (fingers 1, 3, 4; 24.1 mm long) and 4.1 cm3 (thumb; 29.1 mm), about 2-3 g each. A first build had the dome's whole sphere reach back past the open end on a short fingertip (2 pieces); clipped there as the core is.
 - The cover gives way where its fingertip does: the cases and plugs of the servos the fingertip holds (grown 0.5 mm) and the fingertip's reliefs. The CAD test hand `oblique` failed without it: its fingertip servos, set at a slant, reach past the 24.5 mm core into the cot's room (the cover cut the case, 66-299 mm3, and buried three sockets); a stretched gel cot would press on them too. LEAP's covers unchanged by it.
 - Tests: CAD and viewer 42.
+
+## Hard plastic fingertips by default; TPU an option (2026-12-02)
+
+Martin: "leave tpu as an option in the viewer and default to hard plastic for now, i just wanted it implemented."
+- `Design(hand, tpu_tips=False)`: fingertips printed whole in hard plastic at the simulator's 28 mm; `tpu_tips=True` gives the 24.5 mm core and its `f<i>_cover` (a gel cot fits that core instead). The viewer's Build folder has a "TPU fingertips" checkbox (off), the CLI `--tpu-tips`; that kit's name ends `_tpu`. ASSEMBLY.md's last fingertip step and the parts list follow the choice (the cot and its bonding notes only with the cores).
+- LEAP (default): 17 parts, every check passing; only the fingertips changed (f0/f2/f3_tip +3.6 cm3, f1_tip +4.7 cm3, now 28 mm across). Against the kit Martin printed: palm, f0/f2/f3_l0, f0/f2/f3_l2, f1_l0 and all four fingertips.
+- Test: the hand `oblique` with TPU fingertips builds with every check passing; a default design has no covers.
+- Tests: CAD and viewer 43.
