@@ -2265,10 +2265,12 @@ class Design:
         grand, far = self.parts[sp.parent], self.parts[nxt.child]
         lo1, hi1 = sp.rot_deg
         lo2, hi2 = nxt.rot_deg
-        # the parent gives room to link j + 1, its horns and what it holds (the palm: its pocket does)
+        # the parent gives room to link j + 1, its horns and what it holds; the palm too, past the pocket it
+        # gives the finger (Martin, 12/02: the thumb's second servo turned 90 degrees, "the next link/bracket
+        # collides with the palm ... just carve out that area from the palm")
         Tn = inv(sp.S_child) @ nxt.S_parent          # servo j + 1's frame in servo j's
-        occupants = list(far.pieces) + _horn_pieces(nxt) if sp.parent[0] != "palm" else []
-        for h in far.holds if sp.parent[0] != "palm" else []:
+        occupants = list(far.pieces) + _horn_pieces(nxt)
+        for h in far.holds:
             occupants += _case_pieces(h.S_parent, h.idler_horn)
         for pc in occupants:
             stmt = (f"{mm(sp.S_parent)} sweep_x2({_mat(Tn)}, {lo1:.3f}, {hi1:.3f}, {lo2:.3f}, "
