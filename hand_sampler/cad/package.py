@@ -468,9 +468,12 @@ def assembly(d: Design, orders: Optional[Dict] = None, steps: Optional[Dict] = N
           "Last, roll a gel finger cot (size L) onto each fingertip, stretched over its core to the dome, and cut "
           "it off where the fingertip narrows to its yoke. The simulator's fingertip is the cot's outside.", "",
           "## 5. Cables", "",
-          "Each finger's servos are chained on the finger's back: board port -> base servo -> next servo. Leave "
-          "about 25 mm of slack across each joint and tie the cable to the links. The palm's cables run in its "
-          "open back.", "",
+          "Each finger's servos are daisy-chained: board port -> base servo -> next servo, each servo's two "
+          "sockets taking the cable in and the cable on (a finger's last servo leaves one free). Every socket "
+          "has room for its plug and a way out for its wire; where a link's connector covers a socket, a slot "
+          "through the connector leads to the finger's back. Plug in before a servo's link goes on where the "
+          "link closes over the socket. Leave about 25 mm of slack across each joint and tie the cable to the "
+          "links. The palm's cables run in its open back.", "",
           "| Finger | Board port |", "|---|---|"]
     for i in range(len(hand.fingers)):
         L.append(f"| {i} | {ports[i]} |")

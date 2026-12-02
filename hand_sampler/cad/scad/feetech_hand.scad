@@ -235,7 +235,8 @@ module socket_gusset(face, s, L = GUSSET, g = 0) {
 
 // what a housing leaves empty: the case and its way in from the front, the
 // horns (or the idler stub) and their way in, the four case screws, the
-// connector windows (and the plug on the cable side: +1 / -1 along Z, 0 none)
+// connector windows and the room for a plug in each (every servo is
+// daisy-chained: a cable in both sockets)
 // (`channel`: how far ahead of the case its way in is kept clear: a closed
 // housing's servo slides in from the front; a cradle's, open on two more
 // sides, only needs its own front clear. `back`: the case's way in from
@@ -243,7 +244,7 @@ module socket_gusset(face, s, L = GUSSET, g = 0) {
 // it goes in with its finger on, the finger up through its pocket; `fit`:
 // the socket's play a side, `PALM_FIT` in the palm; `butt`: at the end the
 // case stops at, `BUTT_FIT` in the palm)
-module housing_keepout(single = false, cable = 0, channel = 80, back = 0, fit = FIT, butt = FIT) {
+module housing_keepout(single = false, channel = 80, back = 0, fit = FIT, butt = FIT) {
     box_lh([CASE_X[0] - fit, CASE_Y[0] - (channel > 0 ? channel : butt), CASE_Z[0] - fit],
            [CASE_X[1] + fit, CASE_Y[1] + (back > 0 ? back : butt), CASE_Z[1] + fit]);
     // the driven horn: a keyhole through the plate, open to the front (or the back, the case's way in)
@@ -259,31 +260,36 @@ module housing_keepout(single = false, cable = 0, channel = 80, back = 0, fit = 
         cyl_x_at(yz[0], yz[1], M2_CLEAR / 2, s > 0 ? CASE_X[1] : -HOUSING_X - 3, s > 0 ? HOUSING_X + 3 : CASE_X[0]);
         cyl_x_at(yz[0], yz[1], M2_HEAD / 2, s > 0 ? HOUSING_X - HEAD_SEAT : -HOUSING_X - 3, s > 0 ? HOUSING_X + 3 : -(HOUSING_X - HEAD_SEAT));
     }
-    // connector windows through both side walls; the plug on the cable side
-    for (s = [-1, 1])
-        box_round([CONN_X[0] - 1.5, CONN_Y[0] - 1.3, s > 0 ? CASE_Z[1] - 2 : -HOUSING_Z - 1],
-                  [CONN_X[1] + 1.5, CONN_Y[1] + 1.3, s > 0 ? HOUSING_Z + 1 : CASE_Z[0] + 2], 2, WINDOW_R);
-    if (cable != 0)
-        box_round([CONN_X[0] - 1.5, CONN_Y[0] - 1.3, cable > 0 ? CASE_Z[1] : -CASE_Z[1] - PLUG_OUT],
-                  [CONN_X[1] + 1.5, CONN_Y[1] + 1.3, cable > 0 ? CASE_Z[1] + PLUG_OUT : -CASE_Z[1]], 2, WINDOW_R);
+    plug_rooms();
+}
+
+// the connector windows through both side walls and the plug's room beyond each
+module plug_rooms() for (s = [-1, 1])
+    box_round([CONN_X[0] - 1.5, CONN_Y[0] - 1.3, s > 0 ? CASE_Z[1] - 2 : -CASE_Z[1] - PLUG_OUT],
+              [CONN_X[1] + 1.5, CONN_Y[1] + 1.3, s > 0 ? CASE_Z[1] + PLUG_OUT : CASE_Z[0] + 2], 2, WINDOW_R);
+
+// a plug's way out of its room on Z face `face` (+1 / -1), over the housing's
+// wall, along axis k (0: X, 1: Y) toward s (+1 / -1), `len` past the room:
+// where a link's connector lands on that face and buries the room (Martin,
+// 12/02: "both ports on every motor must be accessible")
+module plug_way(face, k, s, len) {
+    lo = [CONN_X[0] - 1.5, CONN_Y[0] - 1.3, face > 0 ? HOUSING_Z : -CASE_Z[1] - PLUG_OUT];
+    hi = [CONN_X[1] + 1.5, CONN_Y[1] + 1.3, face > 0 ? CASE_Z[1] + PLUG_OUT : -HOUSING_Z];
+    box_round([for (i = [0 : 2]) i == k && s < 0 ? lo[i] - len : lo[i]],
+              [for (i = [0 : 2]) i == k && s > 0 ? hi[i] + len : hi[i]], k, WINDOW_R);
 }
 
 // what a flange cup leaves empty: the case and its way in along its axis, the
 // idler stub, the idler face's four screws (heads seated HEAD_SEAT deep), the
-// plug on the cable side
-module flange_keepout(cable = 0) {
+// connector windows and the plugs' rooms
+module flange_keepout() {
     box_lh([CASE_X[0] - FIT, CASE_Y[0] - FIT, CASE_Z[0] - FIT], [CASE_X[1] + 30, CASE_Y[1] + FIT, CASE_Z[1] + FIT]);
     cyl_x(STUB_R + 0.4, -HORN_REACH, CASE_X[0] + FIT);
     for (yz = concat(FAR_HOLES, NEAR_HOLES)) {
         cyl_x_at(yz[0], yz[1], M2_CLEAR / 2, -HOUSING_X - 3, CASE_X[0]);
         cyl_x_at(yz[0], yz[1], M2_HEAD / 2, -HOUSING_X - 3, -(HOUSING_X - HEAD_SEAT));
     }
-    for (s = [-1, 1])
-        box_round([CONN_X[0] - 1.5, CONN_Y[0] - 1.3, s > 0 ? CASE_Z[1] - 2 : -HOUSING_Z - 1],
-                  [CONN_X[1] + 1.5, CONN_Y[1] + 1.3, s > 0 ? HOUSING_Z + 1 : CASE_Z[0] + 2], 2, WINDOW_R);
-    if (cable != 0)
-        box_round([CONN_X[0] - 1.5, CONN_Y[0] - 1.3, cable > 0 ? CASE_Z[1] : -CASE_Z[1] - PLUG_OUT],
-                  [CONN_X[1] + 1.5, CONN_Y[1] + 1.3, cable > 0 ? CASE_Z[1] + PLUG_OUT : -CASE_Z[1]], 2, WINDOW_R);
+    plug_rooms();
 }
 
 // a screwdriver's way to the case screws, `reach` out from the side plates

@@ -355,3 +355,17 @@ def test_every_placement_is_a_proper_rotation():
         for m in mats:
             R = np.array([list(map(float, r.split(","))) for r in m.split("],[")])[:3, :3]
             assert abs(np.linalg.det(R) - 1.0) < 1e-3
+
+
+@pytest.mark.parametrize("slit, reaches", [(None, False), (0.6, False), (1.2, True)])
+def test_a_wire_needs_a_1_mm_way_out(slit, reaches):
+    # a plug's room sealed in a block, or opened by a slit (Martin, 12/02: "at least some 1mm path to the open
+    # environment"); the slit's tops at an odd offset from the grid
+    import manifold3d as m3
+    from hand_sampler.cad import checks
+
+    block = m3.Manifold.cube([30.0, 30.0, 30.0]) - m3.Manifold.cube([8.0, 8.0, 8.0]).translate([11.0, 11.0, 11.0])
+    if slit is not None:
+        block = block - m3.Manifold.cube([3.0, 20.0, slit]).translate([13.5, 15.0, 14.13])
+    room = np.array([[15.0, 15.0, 15.0], [12.0, 12.0, 12.0], [17.5, 17.5, 17.5]])
+    assert bool(np.any(checks._open_air(block)(room))) is reaches

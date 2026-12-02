@@ -7,6 +7,10 @@ anyone prints it.
   every `JOINT_STEP_DEG`; across a 0 mm link over both joints);
 - every servo case fits its housing, which keeps its screw bosses, and its
   horns stay clear of its parent;
+- a plug fits in each of every servo's two sockets (they are daisy-chained):
+  its room clear of every part and every other servo, the joint's child
+  over its whole range, and a path at least 1 mm wide leads its wire out
+  past everything at the zero pose;
 - a screwdriver reaches every screw in the order ASSEMBLY.md gives: the
   case screws past the part holding the servo, the arm screws at some joint
   angle or the link slid in on the servo (a finger on the palm: built off
@@ -21,6 +25,7 @@ anyone prints it.
 
 from __future__ import annotations
 
+import itertools
 import math
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -30,7 +35,7 @@ import numpy as np
 
 from hand_sampler.grammar import derive as dv
 
-from .design import ARM_MM, ARM_X0, DRIVER_TILTS_DEG, Design, ServoSpot, T, inv
+from .design import ARM_MM, ARM_X0, CASE_Z, DRIVER_TILTS_DEG, PLUG, Design, ServoSpot, T, inv
 from .servo import HL3915
 
 JOINT_STEP_DEG = 10.0
@@ -136,6 +141,7 @@ def check(design: Design, stl_dir: Path) -> Report:
     _joint_checks(design, solids, rep)
     _zero_pose_checks(design, solids, rep, frames)
     _overhangs(design, solids, rep)
+    _socket_checks(design, solids, rep, frames)
     rep.warnings += list(getattr(design, "notes", []))         # what the design itself had to give up
     return rep
 
@@ -456,3 +462,118 @@ def _overhangs(design: Design, solids: Dict, rep: Report) -> None:
             rep.parts[name]["overhang_mm"] = round(worst, 1)
         if worst > OVERHANG_LIMIT_MM:
             rep.warnings.append(f"{name} reaches {worst:.1f} mm outside its simulator body")
+
+
+PLUG_PROUD_MM = 3.0
+"""A plug stands this far out of its servo's face (Martin, 12/02, on a PIP
+servo whose face is 3.5 mm from the next horn: "the wire would have space
+to exit as is now")."""
+PLUG_INSET_MM = 0.7           # the plug's room tested less this round its footprint (the windows' rounded corners)
+WIRE_VOXEL_MM = 0.5           # the grid the wires' paths are traced on: a path two cells wide is a 1 mm path
+WIRE_REACH_MM = 9.0           # the wire leaves its plug anywhere this far out of the face
+
+
+def _box(lo, hi):
+    import manifold3d as m3
+
+    return m3.Manifold.cube([float(hi[k] - lo[k]) for k in range(3)]).translate([float(v) for v in lo])
+
+
+def _occupancy(man, v: float, pad: int = 3):
+    """Which cells of a grid (spacing v, `pad` free cells round the solid's
+    box) have their centre inside the solid: each slice of the solid at a
+    row of centres, filled even-odd along each line of centres. Returns
+    (occupied[nx, ny, nz], the first centre)."""
+    b = man.bounding_box()
+    lo, hi = np.array(b[:3]), np.array(b[3:])
+    c0 = lo - (pad - 0.5) * v
+    n = np.ceil((hi - lo) / v).astype(int) + 2 * pad
+    xs, ys, zs = (c0[k] + v * np.arange(n[k]) for k in range(3))
+    occ = np.zeros(n, dtype=bool)
+    for k, z in enumerate(zs):
+        polys = [np.asarray(q, float) for q in man.slice(float(z)).to_polygons() if len(q) >= 3]
+        if not polys:
+            continue
+        P0 = np.concatenate(polys)
+        P1 = np.concatenate([np.roll(q, -1, axis=0) for q in polys])
+        y0, y1 = P0[:, 1:2], P1[:, 1:2]
+        Y = ys[None, :]
+        cross = (y0 <= Y) != (y1 <= Y)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            xc = np.where(cross, P0[:, 0:1] + (Y - y0) * (P1[:, 0:1] - P0[:, 0:1]) / (y1 - y0), np.inf)
+        xc.sort(axis=0)
+        for j in np.flatnonzero(cross.any(axis=0)):
+            occ[:, j, k] = np.searchsorted(xc[:, j], xs) % 2 == 1
+    return occ, c0
+
+
+def _open_air(solid, v: float = WIRE_VOXEL_MM):
+    """Where a wire 1 mm across reaches open air from, past `solid`: a test
+    of points (n x 3, the solid's frame), true where the 2 x 2 x 2 block of
+    cells round a point is free and joined to the space round the solid by
+    such blocks (on a grid of spacing v = 0.5 mm, two free cells across)."""
+    from scipy import ndimage
+
+    occ, c0 = _occupancy(solid, v)
+    free = ~occ
+    wire = free[:-1, :-1, :-1].copy()
+    for dx, dy, dz in itertools.product((0, 1), repeat=3):
+        if dx or dy or dz:
+            wire &= free[dx:dx + wire.shape[0], dy:dy + wire.shape[1], dz:dz + wire.shape[2]]
+    labels, _ = ndimage.label(wire)
+    outside = labels[0, 0, 0]
+    hi = np.array(labels.shape) - 1
+
+    def test(P: np.ndarray) -> np.ndarray:
+        idx = np.clip(np.floor((np.asarray(P, float) - c0) / v).astype(int), 0, hi)   # the block round each point
+        return labels[idx[:, 0], idx[:, 1], idx[:, 2]] == outside
+
+    return test
+
+
+def _socket_checks(design: Design, solids: Dict, rep: Report, frames: Dict) -> None:
+    """Each of a servo's two sockets takes a plug and its wire (every servo
+    is daisy-chained; Martin, 12/02: "both ports on every motor must be
+    accessible", "make sure there is at least some 1mm path to the open
+    environment"): the plug's room (`PLUG_PROUD_MM` out of the face) clear of
+    every part and every other servo's case and horns, the joint's child over
+    its whole range; and from the room's column a path at least 1 mm wide out
+    past everything, at the zero pose (traced on a `WIRE_VOXEL_MM` grid)."""
+    (x0, x1), (y0, y1), _ = PLUG
+    placed = [_xf(man, frames[k]) for k, man in solids.items() if k in frames]
+    for o in design.servos.values():
+        if o.parent in frames:
+            placed.append(_xf(_servo_solid(o.idler_horn), frames[o.parent] @ o.S_parent))
+    whole = placed[0]
+    for m in placed[1:]:
+        whole = whole + m
+    v = WIRE_VOXEL_MM
+    open_air = _open_air(whole, v)
+    gx, gy = np.meshgrid(np.linspace(x0 + PLUG_INSET_MM, x1 - PLUG_INSET_MM, 9),
+                         np.linspace(y0 + PLUG_INSET_MM, y1 - PLUG_INSET_MM, 12))
+    for sp in design.servos.values():
+        if sp.parent not in solids or sp.child not in solids:
+            continue
+        W = frames[sp.parent] @ sp.S_parent
+        rest = _xf(whole, inv(W))
+        child = _xf(solids[sp.child], inv(sp.S_child))
+        own = _xf(solids[sp.child], inv(W) @ frames[sp.child])
+        rest = rest - own                                      # the child is tested over its range instead
+        for o in design.servos.values():
+            if o.parent == sp.child:
+                child = child + _xf(_servo_solid(o.idler_horn), inv(sp.S_child) @ o.S_parent)
+        turned = [_xf(child, _rot_x(q)) for q in _angles(*sp.rot_deg)]
+        name = "/".join(str(k) for k in sp.key)
+        for face in (1, -1):
+            where = "+Z" if face > 0 else "-Z"
+            za, zb = sorted((face * CASE_Z, face * (CASE_Z + PLUG_PROUD_MM)))
+            room = _box((x0 + PLUG_INSET_MM, y0 + PLUG_INSET_MM, za), (x1 - PLUG_INSET_MM, y1 - PLUG_INSET_MM, zb))
+            filled = max([(room ^ rest).volume()] + [(room ^ c).volume() for c in turned])
+            if filled > TOUCH_MM3:
+                rep.clashes.append(f"servo {name}: no room for a plug in its socket on its {where} face "
+                                   f"({filled:.0f} mm3 of it filled)")
+                continue
+            zz = face * np.arange(CASE_Z + 0.5, CASE_Z + WIRE_REACH_MM + 1e-9, v)
+            P = np.array([[x, y, z, 1.0] for z in zz for x, y in zip(gx.ravel(), gy.ravel())]) @ W.T
+            if not np.any(open_air(P[:, :3])):
+                rep.clashes.append(f"servo {name}: no 1 mm way out for the wire from its socket on its {where} face")

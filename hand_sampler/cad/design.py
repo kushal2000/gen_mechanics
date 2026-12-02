@@ -350,7 +350,6 @@ class ServoSpot:
     S_parent: np.ndarray          # 4x4: the servo frame in the parent's frame (q = 0)
     rot_deg: Tuple[float, float]  # the child's turn about the servo's X over the joint's range
     yoke: str                     # "u", "single" or "crossing"
-    cable: int                    # the Z face whose socket takes the cable (+1 / -1)
     turned: bool = False
     flip: bool = False
     sign: float = 1.0             # + joint angle turns the driven horn this way about S's X (servo's own sign)
@@ -359,6 +358,7 @@ class ServoSpot:
     flipped: bool = False             # lies along the link after its joint, which holds its case (`hand.servo_poses`)
     holes: Dict[int, Tuple[float, ...]] = field(
         default_factory=lambda: {1: HORN_HOLES_DRIVEN, -1: HORN_HOLES_IDLER})   # each arm's four horn holes (`_horn_holes`)
+    ways: Dict[int, Tuple[int, int]] = field(default_factory=dict)   # Z face: (axis, sign) of its plug's way (`_plug_way`)
 
     @property
     def idler_horn(self) -> bool:
@@ -389,19 +389,26 @@ def _contour_clear(y: "ServoSpot", s: int, cases: List["ServoSpot"]) -> bool:
     return True
 
 
+PLUG_WAY_MM = 40.0
+"""A plug's way out of its room (library plug_way), where a link's connector
+lands on that Z face and buries the room: this far past the room."""
+
+
+def _plug_way(S: np.ndarray) -> Tuple[int, int]:
+    """The way a buried plug's room opens (servo frame S in a link's frame):
+    along the face toward the finger's back (the link frame's -y), where the
+    cables run; across a face that looks that way, toward the idler horn
+    (the socket's nearer edge)."""
+    dS = S[:3, :3].T @ np.array([0.0, -1.0, 0.0])
+    k, s = max(((k, s) for k in (0, 1) for s in (1, -1)), key=lambda ks: ks[1] * float(dS[ks[0]]))
+    return (k, s) if s * float(dS[k]) > 0.3 else (0, -1)
+
+
 def _servo_frame(a: np.ndarray, v: np.ndarray, origin: np.ndarray, flip: bool) -> np.ndarray:
     a, v = np.asarray(a, float), np.asarray(v, float)
     w = np.cross(a, v)
     s = -1.0 if flip else 1.0
     return T(np.column_stack([s * a, v, s * w]), origin)
-
-
-def _cable_side(S: np.ndarray, dorsal: np.ndarray, back: np.ndarray) -> int:
-    """The Z face facing most toward the finger's back (dorsal), ties toward
-    the palm (`back`)."""
-    z = S[:3, 2]
-    score = float(z @ dorsal) * 10.0 + float(z @ back)
-    return 1 if score >= 0.0 else -1
 
 
 def finger_servos(hand: Hand, i: int) -> List[ServoSpot]:
@@ -436,10 +443,8 @@ def finger_servos(hand: Hand, i: int) -> List[ServoSpot]:
             parent, child, S_parent, S_child = before, ("link", i, j), Tpj @ S_joint, S_joint
         lo, hi = (math.degrees(x) for x in dv.joint_limits(hand, i, j))
         rot = tuple(sorted((sgn * lo, sgn * hi)))
-        dorsal = -np.array([0.0, 1.0, 0.0])        # the link frame's -y
-        cable = _cable_side(S_child, dorsal, -np.array([1.0, 0.0, 0.0]))
         yoke = "crossing" if crossing else ("single" if single else "u")
-        sp = ServoSpot(("f", i, j), parent, child, S_child, S_parent, rot, yoke, cable, turned, flip, sgn,
+        sp = ServoSpot(("f", i, j), parent, child, S_child, S_parent, rot, yoke, turned, flip, sgn,
                        flipped=flipped)
         if parent[0] == "link":
             # a servo lying across the finger (its 23 x 34 face toward the palm: a turned bend, a twist) gets a square
@@ -460,8 +465,7 @@ def hinge_servo(hand: Hand) -> Optional[ServoSpot]:
     sgn = float(np.sign(dv.palm_axis(hand) @ hb.axes[:, 0])) or 1.0
     lo, hi = (math.degrees(x) for x in dv.palm_limits())
     rot = tuple(sorted((sgn * lo, sgn * hi)))
-    cable = _cable_side(S, np.array([-1.0, 0.0, 0.0]), np.zeros(3))
-    return ServoSpot(("hinge",), ("palm", -1), ("palm", 0), S, S.copy(), rot, "u", cable, False, False, sgn)
+    return ServoSpot(("hinge",), ("palm", -1), ("palm", 0), S, S.copy(), rot, "u", False, False, sgn)
 
 
 # --------------------------------------------------------------------------
@@ -545,14 +549,21 @@ on 21.4 mm to clear its case's back corner, which swings forward on the
 back of the finger only, and left an 11 mm window on both faces)."""
 
 
-def _case_edge_points(cable: int, step: float = 0.25) -> np.ndarray:
-    """Points along the edges of a servo's case and its plug (its servo's
-    frame), `step` apart: over a convex piece cut by a plane, a linear
-    function is largest at a corner or where an edge crosses the plane."""
+def _plug_boxes() -> List[Tuple[Tuple[float, float, float], Tuple[float, float, float]]]:
+    """The room a plug and its cable's bend take on each of a servo's Z faces
+    (servo frame): every servo is daisy-chained, a cable in each socket
+    (Martin, 12/02: "both ports on every motor must be accessible")."""
     (x0, x1), (y0, y1), out = PLUG
-    z0, z1 = (CASE_Z, CASE_Z + out) if cable > 0 else (-CASE_Z - out, -CASE_Z)
+    return [((x0, y0, CASE_Z), (x1, y1, CASE_Z + out)), ((x0, y0, -CASE_Z - out), (x1, y1, -CASE_Z))]
+
+
+def _case_edge_points(step: float = 0.25) -> np.ndarray:
+    """Points along the edges of a servo's case and its two plugs (its
+    servo's frame), `step` apart: over a convex piece cut by a plane, a
+    linear function is largest at a corner or where an edge crosses the
+    plane."""
     pts = []
-    for lo, hi in (((-11.5, -9.5, -CASE_Z), (11.5, 24.5, CASE_Z)), ((x0, y0, z0), (x1, y1, z1))):
+    for lo, hi in [((-11.5, -9.5, -CASE_Z), (11.5, 24.5, CASE_Z))] + _plug_boxes():
         C = np.array([[(lo, hi)[i >> k & 1][k] for k in range(3)] for i in range(8)])
         for a in range(8):
             for b in range(a + 1, 8):
@@ -568,7 +579,7 @@ def _face_plates(sp: "ServoSpot", B: np.ndarray, a_lo: float, a_hi: float) -> Li
     plug, swept over the joint's range, keep away from the bridge, a 2 mm
     plate flush with the arms' and bridge's faces, from the sweep (and a
     case's clearance) to the bridge, across the arms."""
-    P = _case_edge_points(sp.cable)
+    P = _case_edge_points()
     Bi = np.linalg.inv(B) @ sp.S_child
     lo, hi = sp.rot_deg
     swept = []
@@ -626,15 +637,14 @@ def _horn_pieces(sp: ServoSpot) -> List[Piece]:
     return out
 
 
-def _case_pieces(S_in_body: np.ndarray, cable: int, idler_horn: bool = True) -> List[Piece]:
-    """A servo's case, its cable's plug (on the cable side) and, with the
-    idler horn off, the idler stub: convex, in the body holding it."""
+def _case_pieces(S_in_body: np.ndarray, idler_horn: bool = True) -> List[Piece]:
+    """A servo's case, the plugs in its two sockets and, with the idler horn
+    off, the idler stub: convex, in the body holding it."""
     S = mm(S_in_body)
-    (x0, x1), (y0, y1), out = PLUG
-    z0, z1 = (CASE_Z, CASE_Z + out) if cable > 0 else (-CASE_Z - out, -CASE_Z)
-    pieces: List[Piece] = [lambda g: f"{S} case_box({g});",
-                           lambda g: (f"{S} box_lh([{x0} - ({g}), {y0} - ({g}), {z0} - ({g})], "
-                                      f"[{x1} + ({g}), {y1} + ({g}), {z1} + ({g})]);")]
+    pieces: List[Piece] = [lambda g: f"{S} case_box({g});"]
+    pieces += [lambda g, lo=lo, hi=hi: (f"{S} box_lh([{lo[0]} - ({g}), {lo[1]} - ({g}), {lo[2]} - ({g})], "
+                                        f"[{hi[0]} + ({g}), {hi[1]} + ({g}), {hi[2]} + ({g})]);")
+               for lo, hi in _plug_boxes()]
     if not idler_horn:
         pieces.append(lambda g: f"{S} cyl_x(STUB_R + ({g}), STUB_X - ({g}), 0);")
     return pieces
@@ -663,7 +673,7 @@ def _hole_clear(S_yoke: np.ndarray, s: int, a: float, cases: List["ServoSpot"], 
         Q = (inv(c.S_parent) @ S_yoke @ P.T).T
         inside = (Q[:, 0] > x0) & (Q[:, 0] < x1) & (Q[:, 1] > y0) & (Q[:, 1] < y1)
         z = Q[:, 2]
-        boxes = [WINDOW_Z, (-WINDOW_Z[1], -WINDOW_Z[0]), (CASE_Z, CASE_Z + out) if c.cable > 0 else (-CASE_Z - out, -CASE_Z)]
+        boxes = [WINDOW_Z, (-WINDOW_Z[1], -WINDOW_Z[0]), (CASE_Z, CASE_Z + out), (-CASE_Z - out, -CASE_Z)]
         if np.any(inside & np.any([(z > lo) & (z < hi) for lo, hi in boxes], axis=0)):
             return False
     P = points(0.0)
@@ -876,10 +886,9 @@ class Design:
             self.tubes[(i, j)] = np.array([(F @ np.array([0.0, sy * sz_[0] / 2.0, sz * sz_[1] / 2.0, 1.0]))[:3]
                                            for F, sz_ in ((A, sa), (B, sb)) for sy in (-1, 1) for sz in (-1, 1)])
             for e in ends:
-                if e["kind"] == "case":
-                    side = e["side"]
-                    if side in (1, -1) and e["sp"].cable == side:
-                        e["sp"].cable = -side                    # the tube lands on that side: the cable takes the other
+                if e["kind"] == "case" and e["side"] in (1, -1):
+                    # the tube lands on that Z face, over its socket: the plug's room opens through the tube
+                    e["sp"].ways[e["side"]] = _plug_way(e["sp"].S_parent)
             # its ends reach into a bridge and a cradle (a single arm's face stays on its horn's face: nothing round
             # a horn)
             ea, eb = lead["reach"], other["reach"]
@@ -907,7 +916,7 @@ class Design:
                         continue
                     o = ends[1 - k]
                     for Bx, sbx, fx in self._tube_ends(e["sp"]):
-                        if fx != e["side"] and not (fx != 0 and fx == e["sp"].cable):
+                        if fx != e["side"]:
                             Ax, sax, Bx, sbx = self._connector(o["face"], o["size"], Bx, sbx, square=square)
                             extra.append(lambda g, A=Ax, B=Bx, sa=sax, sb=sbx, ea=o["reach"]:
                                          f"tube({_mat(A)}, {list(sa)}, {_mat(B)}, {list(sb)}, {g}, {ea}, {REACH_MM});")
@@ -980,10 +989,11 @@ class Design:
             Sc = mm(c.S_parent)
             part.tunnels.append(f"{Sc} case_screw_tunnels(40, {str(c.flange).lower()});")
             if c.flange:
-                part.negative.append(f"{Sc} flange_keepout({c.cable});")
+                part.negative.append(f"{Sc} flange_keepout();")
             else:
                 ch = 80 if c.yoke == "crossing" else CRADLE_CHANNEL_MM
-                part.negative.append(f"{Sc} housing_keepout({str(c.yoke != 'u').lower()}, {c.cable}, {ch});")
+                part.negative.append(f"{Sc} housing_keepout({str(c.yoke != 'u').lower()}, {ch});")
+            part.negative += [f"{Sc} plug_way({face}, {k}, {s}, {PLUG_WAY_MM});" for face, (k, s) in c.ways.items()]
 
     @staticmethod
     def _horn_holes(y: ServoSpot, cases: List[ServoSpot], swung=()) -> None:
@@ -1257,7 +1267,7 @@ class Design:
                        for o in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1))]
                 behind.append(_ccw(dv._hull2d(np.vstack(pts))))
             ch, back = (0, 80) if from_back else ((80, 0) if (crossing or not at_plate) else (CRADLE_CHANNEL_MM, 0))
-            keepout = f"{Sp} housing_keepout({str(sp.yoke != 'u').lower()}, {sp.cable}, {ch}, {back}, PALM_FIT, BUTT_FIT);"
+            keepout = f"{Sp} housing_keepout({str(sp.yoke != 'u').lower()}, {ch}, {back}, PALM_FIT, BUTT_FIT);"
             part.negative.append(keepout)
             # (the case, its horns' keyholes and its way in, seen from the face: no insert or standoff goes there)
             r = HL3915.horn_r + PART_CLEAR
@@ -2190,7 +2200,7 @@ class Design:
             lo, hi = sp.rot_deg
             # the child gives room to the servo case (and plug) it turns against (a link: before its rounding)
             Sc = sp.S_child
-            for pc in _case_pieces(np.eye(4), sp.cable, sp.idler_horn):
+            for pc in _case_pieces(np.eye(4), sp.idler_horn):
                 (child.relief if child.body[0] == "link" else child.negative).append(
                     f"{mm(Sc)} sweep_x({-hi:.3f}, {-lo:.3f}) {pc('CASE_CLEAR')}")
             # the parent gives room to everything the child carries: its pieces, its horns,
@@ -2199,7 +2209,7 @@ class Design:
             to_child = inv(Sc)                      # child frame -> servo frame
             occupants = list(child.pieces) + _horn_pieces(sp)
             for h in child.holds:
-                occupants += _case_pieces(h.S_parent, h.cable, h.idler_horn)
+                occupants += _case_pieces(h.S_parent, h.idler_horn)
             if sp.parent[0] == "palm" and sp.key[0] == "f":
                 # a finger's base turns in its pocket in the palm (`_pocket`); past it the finger stops on
                 # the palm, as in the simulator
@@ -2259,7 +2269,7 @@ class Design:
         Tn = inv(sp.S_child) @ nxt.S_parent          # servo j + 1's frame in servo j's
         occupants = list(far.pieces) + _horn_pieces(nxt) if sp.parent[0] != "palm" else []
         for h in far.holds if sp.parent[0] != "palm" else []:
-            occupants += _case_pieces(h.S_parent, h.cable, h.idler_horn)
+            occupants += _case_pieces(h.S_parent, h.idler_horn)
         for pc in occupants:
             stmt = (f"{mm(sp.S_parent)} sweep_x2({_mat(Tn)}, {lo1:.3f}, {hi1:.3f}, {lo2:.3f}, "
                     f"{hi2:.3f}) {mm(inv(nxt.S_child))} {pc('PART_CLEAR')}")
@@ -2272,7 +2282,7 @@ class Design:
         # in lobes there (Martin, 10/26: a bridge's edge looked bitten); cut before the
         # rounding, so its edges come out round (11/02)
         Tb = inv(nxt.S_parent) @ sp.S_child          # servo j's frame in servo j + 1's
-        for pc in _case_pieces(np.eye(4), sp.cable, sp.idler_horn):
+        for pc in _case_pieces(np.eye(4), sp.idler_horn):
             sw = (f"{mm(nxt.S_child)} sweep_x2({_mat(Tb)}, {-hi2:.3f}, {-lo2:.3f}, {-hi1:.3f}, "
                   f"{-lo1:.3f}) {pc('CASE_CLEAR')}")
             far.relief += [f"hull() intersection() {{ {q} {sw} }}" for q in far.positive]
