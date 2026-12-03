@@ -18,7 +18,8 @@ the grammar's +a has S = (a, v, w); flipped (driven on -a), S = (-a, v, -w).
     horns         16 mm across, the driven one X 11.5..14.5 (from the case's
                   face), the idler -14.5..-12.1; 8 x M2 tapped on a 12 mm
                   circle every 45 degrees (0 along +Z)
-    centre screws heads 5 mm across (Martin, 2026-11-04), out to |X| = 17.0
+    centre screws heads 6 mm across on the HLS2915M (Martin, 2026-12-03; 5 mm
+                  on 2026-11-04), out to |X| = 17.0
     idler stub    5 mm across, out to X = -14.0 once the idler horn is off
     case holes    4 x M2 tapped on each horn face at Y -7.5 / 22.5, Z +/-8
     connectors    a 3-pin 1.25 mm socket on each Z face, Y 6.1..11.85,
@@ -63,7 +64,7 @@ class Servo:
     idler_horn_x: Range = (-14.5, -12.1)
     horn_hole_circle_r: float = 6.0
     horn_hole_count: int = 8
-    centre_head_r: float = 2.5
+    centre_head_r: float = 3.0
     centre_head_x: float = 17.0
     idler_stub_r: float = 2.5
     idler_stub_x: float = -14.0

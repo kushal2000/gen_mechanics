@@ -165,6 +165,7 @@ def test_every_part_renders_and_every_check_passes(name, tmp_path):
     kit = package.generate(HANDS[name](), tmp_path)
     assert kit.report.ok, kit.report.summary()
     assert kit.zip_path.exists()
+    assert all(kit.labels.get(n) for n in kit.parts), kit.labels       # each part's name engraved (Martin, 12/03)
     import trimesh
 
     for n in kit.parts:

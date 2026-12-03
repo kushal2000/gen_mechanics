@@ -4,7 +4,8 @@ the assembly steps, the check report, all in one folder and a zip.
     outputs/designs/<id>/
         hand.json                 the genotype
         scad/hand.scad            the parametric source (and the library)
-        stl/<part>.stl            what to print: each part once, on the bed the way up it prints (`print_up`)
+        stl/<part>.stl            what to print: each part once, on the bed the way up it prints (`print_up`),
+                                  its name engraved on it (`label.py`)
         step/<part>.step          each part as a solid for CAD (`step.py`: its mesh, flat faces merged)
         BOM.md  ASSEMBLY.md  checks.md  report.json
         parts/<part>.stl, .off    each part in its own frame: the checks', the STEP files' and the viewer's
@@ -21,6 +22,7 @@ import re
 import json
 import math
 import shutil
+import tempfile
 import time
 import zipfile
 from dataclasses import dataclass, field
@@ -33,7 +35,7 @@ from hand_sampler.grammar import derive as dv
 from hand_sampler.grammar import motor as mt
 from hand_sampler.grammar.hand import Hand, finger_section, hand_to_json
 
-from . import checks, render, scad, step
+from . import checks, label, render, scad, step
 from .design import ARM_MM, ARM_X0, TIP_COVER_MM, Design, Part, ServoSpot
 from .servo import HL3915
 
@@ -71,6 +73,8 @@ class Kit:
     rendered: Dict = field(default_factory=dict, repr=False)   # part name -> render.Rendered
     scad_path: Optional[Path] = None
     started: float = 0.0
+    ups: Dict = field(default_factory=dict, repr=False)        # part name -> the way up it prints (its label's)
+    labels: Dict = field(default_factory=dict, repr=False)     # part name -> its label's text size, None if none
 
     @property
     def ready(self) -> bool:
@@ -99,8 +103,8 @@ def generate(hand: Hand, out_root: Path = DESIGNS_DIR, progress: Optional[Callab
 def build_parts(hand: Hand, out_root: Path = DESIGNS_DIR, progress: Optional[Callable[[str], None]] = None,
                 name: Optional[str] = None, tpu_tips: bool = False) -> Kit:
     """What drawing the parts needs: the design and every part rendered
-    (a link that came out in pieces is joined again). `finish` does the
-    rest."""
+    (a link that came out in pieces is joined again), its name engraved
+    (`label.py`). `finish` does the rest."""
     say = progress or (lambda s: None)
     t0 = time.time()
     did = kit_name(name, hand) + ("_tpu" if tpu_tips else "")
@@ -124,7 +128,9 @@ def build_parts(hand: Hand, out_root: Path = DESIGNS_DIR, progress: Optional[Cal
         d = Design(hand, more_tubes=split, tpu_tips=tpu_tips)
         path = scad.write(d, folder / "scad")
         res = render.render_all(path, names, folder / PARTS_DIR)
-    return Kit(folder, None, None, names, time.time() - t0, d, res, path, t0)
+    say("engraving the part names")
+    ups, labels = label_parts(d, res, folder / PARTS_DIR)
+    return Kit(folder, None, None, names, time.time() - t0, d, res, path, t0, ups, labels)
 
 
 def finish(kit: Kit, progress: Optional[Callable[[str], None]] = None) -> Kit:
@@ -147,9 +153,12 @@ def finish(kit: Kit, progress: Optional[Callable[[str], None]] = None) -> Kit:
     by_name = {p.name: p for p in d.part_list()}
     for n in names:
         if res[n].ok:
-            ext, info = lay_for_print(folder / PARTS_DIR / f"{n}.stl", folder / PRINT_DIR / f"{n}.stl", d, by_name[n])
+            ext, info = lay_for_print(folder / PARTS_DIR / f"{n}.stl", folder / PRINT_DIR / f"{n}.stl", d, by_name[n],
+                                      kit.ups.get(n))
             rep.parts[n]["print_extent_mm"] = ext
             rep.parts[n].update(info)
+            if kit.labels.get(n) is None:
+                rep.warnings.append(f"{n}: no flat face takes its name, it is not engraved")
             if max(ext[:2]) > PRINT_BED_MM:
                 rep.warnings.append(f"{n} is {max(ext[:2]):.0f} mm across: larger than a {PRINT_BED_MM:.0f} mm bed")
     say("writing the STEP files")
@@ -175,6 +184,24 @@ def finish(kit: Kit, progress: Optional[Callable[[str], None]] = None) -> Kit:
                 z.write(f, f"hand_{did}/{f.relative_to(folder)}")
     kit.report, kit.zip_path, kit.seconds = rep, zpath, time.time() - kit.started
     return kit
+
+
+def label_parts(d: Design, res: Dict, parts: Path):
+    """Engrave each rendered part's name on it (`label.engrave`), on a face
+    that prints without support the way `print_up` lays the part. Returns
+    (part name -> that way up, part name -> the text size or None)."""
+    import trimesh
+
+    by_name = {p.name: p for p in d.part_list()}
+    ups, sizes = {}, {}
+    with tempfile.TemporaryDirectory() as work:
+        for n, r in res.items():
+            if not r.ok:
+                continue
+            off = parts / f"{n}.off"
+            ups[n], _ = print_up(d, by_name[n], trimesh.Trimesh(*step.opened(*step.part_mesh(off)), process=False))
+            sizes[n] = label.engrave(off, parts / f"{n}.stl", n, by_name[n], ups[n], Path(work))
+    return ups, sizes
 
 
 def _pieces(stl: Path) -> int:
@@ -215,7 +242,7 @@ def fit_faces(part: Part, centres: np.ndarray) -> np.ndarray:
     return out
 
 
-def print_up(d: Design, part: Part, mesh) -> tuple:
+def print_up(d: Design, part: Part, mesh, up: Optional[np.ndarray] = None) -> tuple:
     """The direction in `part`'s frame that points up on the printer, and
     how much support that leaves (cm2: all of it, and on fit surfaces).
 
@@ -228,13 +255,15 @@ def print_up(d: Design, part: Part, mesh) -> tuple:
     then the one needing the least support. A U lies flat where nothing
     else it holds says otherwise: both arms and the bridge stand as walls,
     nothing inside the U needs support. A palm part lies on its face, on
-    whichever side has more of it flat on the bed."""
+    whichever side has more of it flat on the bed. `up` given (the way its
+    label was placed for), that way."""
+    fixed = part.print_up if up is None else up
     V = np.asarray(mesh.vertices, dtype=float)
     N = np.asarray(mesh.face_normals, dtype=float)
     C = np.asarray(mesh.triangles_center, dtype=float)
     A = np.asarray(mesh.area_faces, dtype=float)
-    link = part.body[0] == "link" and part.print_up is None
-    dirs = [np.eye(3)[0]] if part.print_up is None else [np.asarray(part.print_up, dtype=float)]
+    link = part.body[0] == "link" and fixed is None
+    dirs = [np.eye(3)[0]] if fixed is None else [np.asarray(fixed, dtype=float)]
     if link:
         dirs = [np.eye(3)[k] for k in range(3)]
         for sp in part.holds:
@@ -250,7 +279,7 @@ def print_up(d: Design, part: Part, mesh) -> tuple:
         for v in (u, -u):
             if all(float(v @ w) < 0.999 for w in cands):
                 cands.append(v)
-    fit = fit_faces(part, C) if link else np.zeros(len(C), dtype=bool)
+    fit = fit_faces(part, C) if part.body[0] == "link" else np.zeros(len(C), dtype=bool)
     cos_o = math.cos(math.radians(OVERHANG_DEG))
     rows = []
     for u in cands:
@@ -258,7 +287,7 @@ def print_up(d: Design, part: Part, mesh) -> tuple:
         down = (N @ u < -cos_o) & (z > z0 + 0.3)
         foot = (N @ u < -0.99) & (z < z0 + 0.2)
         rows.append((u, float(A[down & fit].sum()), float(A[down].sum()), float(A[foot].sum())))
-    if part.print_up is not None:
+    if fixed is not None:
         u, f, sup, _ = rows[0]
     elif link:
         least = min(r[1] for r in rows)
@@ -270,7 +299,7 @@ def print_up(d: Design, part: Part, mesh) -> tuple:
                "fit_support_cm2": round(f / 100.0, 2)}
 
 
-def lay_for_print(src: Path, dst: Path, d: Design, part: Part) -> tuple:
+def lay_for_print(src: Path, dst: Path, d: Design, part: Part, up: Optional[np.ndarray] = None) -> tuple:
     """The part with `print_up` pointing up, turned on the bed to its
     smallest rectangle, at z = 0, centred, its mesh the STEP file's (a
     slicer, joining its vertices, reads one closed solid: `step.opened`).
@@ -278,7 +307,7 @@ def lay_for_print(src: Path, dst: Path, d: Design, part: Part) -> tuple:
     import trimesh
 
     m = trimesh.Trimesh(*step.opened(*step.part_mesh(src)), process=False)
-    up, info = print_up(d, part, m)
+    up, info = print_up(d, part, m, up)
     m.apply_transform(trimesh.geometry.align_vectors(up, [0.0, 0.0, 1.0]))
     T2, _ = trimesh.bounds.oriented_bounds_2D(m.vertices[:, :2])      # turned on the bed to its smallest rectangle
     R = np.eye(4)
@@ -337,7 +366,7 @@ def bom(d: Design, rep: checks.Report) -> str:
     lines += ["", f"About {sum(grams.values()):.0f} g of filament in all.", "",
               f"{len(rep.parts)} parts, one file each in `stl/`: print every file once. No part is printed twice; "
               "parts that look alike (links of one length on different fingers) are separate files, each fitted "
-              "to its own place.", ""]
+              "to its own place, and each has its file's name engraved on it.", ""]
     return "\n".join(lines)
 
 
@@ -431,7 +460,8 @@ def assembly(d: Design, orders: Optional[Dict] = None, steps: Optional[Dict] = N
     ports = wiring(d)
     L = ["# Assembly", "",
          f"Hand `{design_id(hand)}`. Parts are named `f<finger>_l<link>` (the link after joint <link>), "
-         "`f<finger>_tip`, `palm` (and `palm_beyond` past the cut).", "",
+         "`f<finger>_tip`, `palm` (and `palm_beyond` past the cut); each part has its name engraved on a flat "
+         "face.", "",
          "## Printing", "",
          "Print every file in `stl/` once, as it lies. Each part lies the way that keeps support off its fit "
          "surfaces, the arms of a U where they sit on the horns and the servo sockets (support there leaves "
