@@ -31,11 +31,15 @@ ARM_GAP = 0;        // each yoke arm's inner face to its horn's face: the U 29 m
 ARM_T = 3.0;        // each yoke arm, on either horn (4 x M2 x 4, counterbored; Martin, 11/03: both alike)
 ARM_R = 9.5;        // an arm's disc around the axis
 SCREW_LEN = 4.0;    // every M2 pan head: 4 mm of thread under a 3.5 mm head 1.4 mm tall (Martin, 12/01)
-SCREW_GRIP = 1.3;   // plastic under a horn screw's head: 2.7 mm of its thread in the 3 mm horn, its tip 0.3 mm short
-                    // of the horn's back (Martin, 12/01: "make the counterbore deeper"); its head 0.8 mm under a
-                    // crossing plate's face (3.5 mm: the next servo slides past it), 0.3 under a 3 mm arm's
-HEAD_SEAT = 0.6;    // case screws: counterbore depth in the side plates (1.5 mm under the head, 2.5 of a 4 mm
-                    // screw in the case; deeper, a flange cup's bosses fall under the checks' 70%)
+SCREW_GRIP = 1.1;   // plastic under a horn screw's head (Martin, 12/01: "make the counterbore deeper"; 12/03: support
+                    // left in the deep ways lifts the heads, "just a tiny bit deeper ... or even less if we're tight
+                    // already"; 1.3 until then): in the STEP the horn's disc is 2.5 mm at its holes (X 12.0-14.5,
+                    // 0.5 mm off the case's face), so the screw's thread runs through all of it and its tip stops
+                    // 0.1 mm short of the case; its head 1.0 mm under a crossing plate's face (3.5 mm: the next
+                    // servo slides past it), 0.5 under a 3 mm arm's
+HEAD_SEAT = 1.1;    // case screws: counterbore depth in the side plates (12/03, as SCREW_GRIP: 0.6 until then): 0.9 mm
+                    // of plate under the head, 3.0 of a 4 mm screw in the case, whose wall is 3.5 mm on the driven
+                    // face and 4.5 on the idler face before its hollow (the STEP)
 SWEEP_STEP = 5;     // degrees between swept copies
 CROSS_STEP = 10;    // the same about both joints of a crossing
 HORN_REACH = 18.5;  // how far out along the axis the horns' clearance reaches (an arm's outer face and a gap)

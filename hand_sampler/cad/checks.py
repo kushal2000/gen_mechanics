@@ -149,7 +149,9 @@ def check(design: Design, stl_dir: Path) -> Report:
 """A servo screwed into a socket or housing is held if three of the four
 screw bosses round its case's far holes are there (`BOSS_SHARE`; a warning
 below four) and most of its back wall (`BACK_SHARE`)."""
-BOSS_SHARE = 0.7            # a boss counts if this much of it is there; three of four must
+BOSS_SHARE = 0.75           # a boss counts if this much of it is there; three of four must (12/03: the boss less
+                            # its head's seat; 0.7 of it with the seat, which a perfect boss filled to 0.91)
+HEAD_SEAT_MM = 1.1          # a case screw's head sits this deep in its 2 mm plate (library HEAD_SEAT)
 BACK_SHARE = 0.4            # under this much back wall, a warning (the screws carry the load)
 
 
@@ -159,13 +161,17 @@ NEAR_YZ = ((-7.5, -8.0), (-7.5, 8.0))
 
 def _bosses(flange: bool = False):
     """The four screw bosses that hold a servo (servo frame), each less its
-    hole: round the case's far holes on both horn faces, or (a flange cup)
-    round the four holes of its idler face."""
+    hole and its head's seat (meant to be empty: on 12/03 the seats went
+    0.5 mm deeper, and a boss that counted its seat read as cut away):
+    round the case's far holes on both horn faces, or (a flange cup) round
+    the four holes of its idler face."""
     import manifold3d as m3
 
     def boss(x0, y, z):
         c = m3.Manifold.cylinder(2.0, 3.5, 3.5, 24).rotate([0.0, 90.0, 0.0]).translate([x0, y, z])
-        return c - m3.Manifold.cylinder(2.2, 1.2, 1.2, 16).rotate([0.0, 90.0, 0.0]).translate([x0 - 0.1, y, z])
+        c = c - m3.Manifold.cylinder(2.2, 1.2, 1.2, 16).rotate([0.0, 90.0, 0.0]).translate([x0 - 0.1, y, z])
+        seat = 13.6 - HEAD_SEAT_MM if x0 > 0 else -13.6 - 0.1                 # from the plate's outer face
+        return c - m3.Manifold.cylinder(HEAD_SEAT_MM + 0.1, 2.2, 2.2, 24).rotate([0.0, 90.0, 0.0]).translate([seat, y, z])
 
     if flange:
         return [boss(-13.6, y, z) for y, z in FAR_YZ + NEAR_YZ]

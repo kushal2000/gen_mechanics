@@ -204,7 +204,7 @@ def test_each_part_prints_with_its_fit_surfaces_free(tmp_path):
     up, info = ups["f1_tip"]
     sp = by_name["f1_tip"].carries[0]
     assert sp.yoke == "u" and abs(float(up @ sp.S_child[:3, 0])) < 1e-6 and abs(float(up[0])) < 1e-6
-    assert info["fit_support_cm2"] < 1.0
+    assert info["fit_support_cm2"] < 1.1     # 1.0 until 12/03: the horn screws' seats 0.2 mm deeper add 0.07 of their roofs
 
 
 def _step_shell(path):
