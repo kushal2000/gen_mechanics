@@ -157,12 +157,14 @@ def main():
         st[r["status"]] += 1
     summary = dict(generation=G, cells_total=len(cells), feasible=len(feas), occupied=sum(r["n_labelled"] > 0 for r in rows),
                    **{f"cells_{k}": v for k, v in st.items()}, archive_members=len(mrows),
-                   label_gen_of_best=dict(sorted(defaultdict(int, {}).items())))
+                   label_gen_of_best={})
     lg = defaultdict(int)
     for r in rows:
         if r.get("best_id"):
             lg[r["best_label_gen"]] += 1
     summary["label_gen_of_best"] = dict(sorted(lg.items()))
+    summary["cells_ge_1_goal"] = st["competent"] + st["strong"]; summary["cells_ge_10_goals"] = st["strong"]
+    summary["status_key"] = "strong >= 10 goals/ep; competent 1-10; not_competent < 1 (best member)"
     (HERE / f"summary_gen{G}.json").write_text(json.dumps(summary, indent=1))
     print(json.dumps(summary))
     if a.no_copy:

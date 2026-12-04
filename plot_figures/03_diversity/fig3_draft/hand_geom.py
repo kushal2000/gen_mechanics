@@ -56,8 +56,9 @@ def _mesh_of(g, urdf, caps):
     return None
 
 
-def hand_triangles(spec: str, caps: int = 10, max_faces: int | None = None) -> np.ndarray:
-    """(T, 3, 3) float32 triangles, (n, w, l) mm from the palm centre. max_faces: decimate big vendor meshes."""
+def hand_triangles(spec: str, caps: int = 10, max_faces: int | None = None, visual: bool = False) -> np.ndarray:
+    """(T, 3, 3) float32 triangles, (n, w, l) mm from the palm centre, from the collision geometry (visual=True: the
+    visual meshes, used for vendor hands so that every commercial hand is drawn from its real shape)."""
     import yourdfpy
     from isaacsimenvs.common.robots import get_robot_spec
     s = get_robot_spec(_abs(spec)); r = yourdfpy.URDF.load(s.urdf_path, load_meshes=False, build_scene_graph=True)
@@ -65,7 +66,7 @@ def hand_triangles(spec: str, caps: int = 10, max_faces: int | None = None) -> n
     tris = []
     for link, L in r.link_map.items():
         M = r.get_transform(link, r.base_link)
-        for col in L.collisions:
+        for col in (L.visuals if visual else L.collisions):
             m = _mesh_of(col.geometry, s.urdf_path, caps)
             if m is None:
                 continue
@@ -95,7 +96,7 @@ def shaded_polys(tris: np.ndarray, colour, offset=(0.0, 0.0)):
 def draw(ax, tris, colour, lim=None, title=None, fontsize=6.5):
     from matplotlib.collections import PolyCollection
     P, fc = shaded_polys(tris, colour)
-    ax.add_collection(PolyCollection(P, facecolors=fc, edgecolors="none", antialiased=False))
+    ax.add_collection(PolyCollection(P, facecolors=fc, edgecolors="none", antialiased=False, rasterized=len(P) > 5000))   # vendor meshes: raster in the PDF
     if lim is not None:
         ax.set_xlim(*lim[0]); ax.set_ylim(*lim[1])
     ax.set_aspect("equal"); ax.axis("off")
@@ -148,3 +149,7 @@ def save(fig, stem, dpi: int = 300):
     for ext in ("png", "pdf"):
         fig.savefig(stem.with_suffix(f".{ext}"), dpi=dpi, bbox_inches="tight", pad_inches=0.02, facecolor="white", edgecolor="none")
         print(stem.with_suffix(f".{ext}"))
+
+
+def commercial_urdf(name: str) -> str:
+    return str(CAL2 / f"{COMMERCIAL[name]}_gkc2.urdf")

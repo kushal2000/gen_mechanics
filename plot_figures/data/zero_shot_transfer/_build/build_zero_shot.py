@@ -117,12 +117,12 @@ def main():
     for (run, g), samples in sorted(gen.items(), key=lambda kv: (list(METHODS).index(kv[0][0]), kv[0][1])):
         means = np.array([np.mean([h["goals_per_episode"] for h in hs.values()]) for _, hs in samples])
         share = np.array([np.mean([h["share_with_goal"] for h in hs.values()]) for _, hs in samples])
-        # per-hand mean over samples, then the across-hand s.e.m. (how much the 8-hand mean depends on which hands)
+        # per-hand mean over samples; sd_across_hands describes how different the hands are, never use it as an error bar
         ph = np.array([np.mean([hs[h]["goals_per_episode"] for _, hs in samples]) for h in BASE_ORDER])
         mbg.append({"method": METHODS[run][0], "method_label": METHODS[run][1], "run": run, "generation": g,
                     "n_samples": len(samples), "mean_goals_8hands": fmt(means.mean()),
                     "sd_over_samples": fmt(means.std(ddof=1)) if len(means) > 1 else "",
-                    "sem_across_hands": fmt(ph.std(ddof=1) / np.sqrt(8)),
+                    "sd_across_hands": fmt(ph.std(ddof=1)),   # hand-to-hand variation (hands differ by design): NOT uncertainty
                     "median_hand_goals": fmt(np.median(ph)), "min_hand_goals": fmt(ph.min()),
                     "mean_share_with_goal": fmt(share.mean()), "samples": ";".join(s for s, _ in samples)})
     write(OUT / "mean_by_generation.csv", mbg)

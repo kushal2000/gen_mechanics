@@ -12,7 +12,8 @@ import matplotlib.pyplot as plt
 sys.path.insert(0, "/share/portal/kk837/one-phase-paper/figures_drafts")
 import paper_style as ps
 R = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists()); HERE = Path(__file__).resolve().parent
-rows = list(csv.DictReader(open(R / "plot_figures/data/zero_shot_transfer/zero_shot/headline.csv")))
+rows = [r for r in csv.DictReader(open(R / "plot_figures/data/zero_shot_transfer/zero_shot/headline.csv"))
+        if r["generation"].isdigit()]          # single generations only (the 3-gen window rows are "G0-G2")
 HANDS = ["wuji", "allegro", "leap", "xhand", "tesollo", "dex3", "shadow", "sharpa", "ALL"]
 NAME = {"wuji": "Wuji", "allegro": "Allegro", "leap": "LEAP", "xhand": "XHand", "tesollo": "Tesollo", "dex3": "Dex3",
         "shadow": "Shadow", "sharpa": "SHARPA", "ALL": "Mean"}
@@ -32,7 +33,7 @@ for k, (m, g, name, col) in enumerate(BARS):
     hs.append((ax.bar(x + (k - (len(BARS) - 1) / 2) * w, mu, w * 0.92, color=col, alpha=ps.BAR_ALPHA,
                       yerr=sd, error_kw=dict(elinewidth=0.7, capsize=1.2, ecolor=ps.COLORS["spine"])), f"{name} (n={n})"))
 ax.axvline((x[-2] + x[-1]) / 2, color=ps.COLORS["neutral"], lw=0.6, ls=":")
-ax.set_xticks(x); ax.set_xticklabels([NAME[h] for h in HANDS], fontsize=7); ax.set_ylabel("Zero-shot goals / episode")
+ax.set_xticks(x); ax.set_xticklabels([NAME[h] for h in HANDS], fontsize=6.5); ax.set_ylabel("Zero-shot goals / episode")
 fig.subplots_adjust(bottom=0.3)
 ps.bottom_legend(fig, [h for h, _ in hs], [n for _, n in hs], ncol=2, y=0.0)
 for ext, dpi in (("png", 300), ("pdf", None)):     # user rule: PNG (300 dpi) + PDF side by side, same name

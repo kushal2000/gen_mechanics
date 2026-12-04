@@ -149,6 +149,9 @@ def main():
         return
     # ---- 3. + 4. renders
     render([INS / "urdfs" / r["design_id"] for r in ins], INS / "renders", a.res)
+    for old in (INS / "renders").glob("*.png"):                    # keep only this generation's corners
+        if old.stem not in {r["design_id"] for r in ins}:
+            old.unlink()
     render([GAL / "urdfs" / r["id"] for r in top + gal], GAL / "renders", a.res)
     if a.table_heroes:
         render([GAL / "urdfs" / r["id"] for r in top], GAL / "renders_table", a.res, ("--look", "table", "--fit", "square"))

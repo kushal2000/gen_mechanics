@@ -1,0 +1,73 @@
+step,id,born_generation,search_round,operator,edit,edit_source,edit_desc,niche,motors,fingers,pred_value,in_archive,trained_generations,goals_per_episode_by_gen,folder,build,missing
+0,f3_uniform_s120_balanced_large_kn1dof_01,0,0,seed,,,,f3_uniform_s120_balanced_large_kn1dof,12,3,,1,1;3;4;5;6,1:0.000;3:0.000;4:0.047;5:0.369;6:0.640,step_00_f3_uniform_s120_balanced_large_kn1dof_01,copied,0
+1,g0005r01_025799,5,1,length,"[0, 0, 25]",derived,finger 0: link 0 set to 25 mm,f3_uniform_s120_balanced_large_kn1dof,12,3,0.0315,0,,,step_01_g0005r01_025799,rebuilt,0
+2,g0005r02_024866,5,2,remove_finger,2,derived,finger 2 removed,f2_uniform_s60_balanced_large_kn1dof,8,2,0.0086,0,,,step_02_g0005r02_024866,rebuilt,0
+3,g0005r03_080544,5,3,move_finger,"[0, -5, 0]",derived,"finger 0: base moved -5 mm in y, +0 mm in z",f2_uniform_s60_balanced_large_kn1dof,8,2,0.0089,0,,,step_03_g0005r03_080544,rebuilt,0
+4,g0005r04_080495,5,4,tilt_finger,"[0, -15]",derived,finger 0: tilt -15 deg,f2_uniform_s60_balanced_large_kn1dof,8,2,0.0109,0,,,step_04_g0005r04_080495,rebuilt,0
+5,g0005r05_080318,5,5,roll_finger,"[1, -15]",logged,finger 1: rolled -15 deg about its own length,f2_uniform_s60_balanced_large_kn1dof,8,2,0.0123,1,5;6;8;10,5:0.208;6:0.380;8:0.396;10:0.545,step_05_g0005r05_080318,copied,0
+6,g0006r01_100471,6,1,length,"[1, 0, 25]",derived,finger 1: link 0 set to 25 mm,f2_uniform_s60_balanced_mid_kn1dof,8,2,0.2265,0,,,step_06_g0006r01_100471,rebuilt,0
+7,g0006r02_042407,6,2,move_finger,"[0, 5, 0]",derived_ambiguous_2,"finger 0: base moved +5 mm in y, +0 mm in z",f2_uniform_s60_balanced_mid_kn1dof,8,2,0.228,0,,,step_07_g0006r02_042407,rebuilt,0
+8,g0006r03_041831,6,3,length,"[1, 3, 30]",derived,finger 1: link 3 set to 30 mm,f2_uniform_s60_balanced_large_kn1dof,8,2,0.2277,0,,,step_08_g0006r03_041831,rebuilt,0
+9,g0006r04_094354,6,4,skew,"[0, 0, 135, 0]",logged,"finger 0: joint 0 axis set to azimuth 135, elevation 0 deg",f2_mosaic_s60_balanced_large_kn1dof,8,2,0.2383,1,6;7,6:0.486;7:0.446,step_09_g0006r04_094354,copied,0
+10,g0007r01_013818,7,1,move_finger,"[0, 0, 5]",derived_ambiguous_2,"finger 0: base moved +0 mm in y, +5 mm in z",f2_mosaic_s60_balanced_large_kn1dof,8,2,0.461,0,,,step_10_g0007r01_013818,rebuilt,0
+11,g0007r02_013251,7,2,skew,"[0, 1, 45, 0]",derived,"finger 0: joint 1 axis set to azimuth 45, elevation 0 deg",f2_mosaic_s60_balanced_large_kn1dof,8,2,0.4911,0,,,step_11_g0007r02_013251,rebuilt,0
+12,g0007r03_012980,7,3,skew,"[1, 1, -30, 0]",derived,"finger 1: joint 1 axis set to azimuth -30, elevation 0 deg",f2_mosaic_s60_steer_large_kn1dof,8,2,0.4607,0,,,step_12_g0007r03_012980,rebuilt,0
+13,g0007r04_045798,7,4,skew,"[1, 0, 60, 0]",derived,"finger 1: joint 0 axis set to azimuth 60, elevation 0 deg",f2_uniform_s60_steer_large_kn1dof,8,2,0.4651,0,,,step_13_g0007r04_045798,rebuilt,0
+14,g0007r05_045280,7,5,roll_finger,"[1, 15]",logged,finger 1: rolled +15 deg about its own length,f2_uniform_s60_steer_large_kn1dof,8,2,0.4958,1,7,7:0.696,step_14_g0007r05_045280,copied,0
+15,g0008r01_082067,8,1,length,"[1, 0, 20]",derived,finger 1: link 0 set to 20 mm,f2_uniform_s60_steer_mid_kn1dof,8,2,0.6745,0,,,step_15_g0008r01_082067,rebuilt,0
+16,g0008r02_019483,8,2,roll_finger,"[0, -15]",derived,finger 0: rolled -15 deg about its own length,f2_uniform_s60_steer_mid_kn1dof,8,2,0.688,0,,,step_16_g0008r02_019483,rebuilt,0
+17,g0008r05_019108,8,5,length,"[1, 0, 15]",logged,finger 1: link 0 set to 15 mm,f2_uniform_s60_steer_mid_kn1dof,8,2,0.7032,1,8;9,8:0.841;9:0.918,step_17_g0008r05_019108,copied,0
+18,g0009r01_009507,9,1,length,"[1, 2, 50]",derived,finger 1: link 2 set to 50 mm,f2_uniform_s60_steer_mid_kn1dof,8,2,0.8475,0,,,step_18_g0009r01_009507,rebuilt,0
+19,g0009r02_008995,9,2,move_finger,"[1, 5, 0]",derived,"finger 1: base moved +5 mm in y, +0 mm in z",f2_uniform_s60_steer_mid_kn1dof,8,2,0.8556,0,,,step_19_g0009r02_008995,rebuilt,0
+20,g0009r03_008906,9,3,length,"[0, 0, 30]",derived,finger 0: link 0 set to 30 mm,f2_uniform_s60_steer_mid_kn1dof,8,2,0.8557,0,,,step_20_g0009r03_008906,rebuilt,0
+21,g0009r04_008900,9,4,length,"[1, 2, 55]",logged,finger 1: link 2 set to 55 mm,f2_uniform_s60_steer_large_kn1dof,8,2,0.8513,1,9,9:0.961,step_21_g0009r04_008900,copied,0
+22,g0010r01_006839,10,1,add_finger,"[1, -65, -10]",derived,"copy of finger 1 added at palm grid spot y=-65, z=-10 mm (before re-centring)",f3_uniform_s60_steer_large_kn1dof,12,3,0.9821,0,,,step_22_g0010r01_006839,rebuilt,0
+23,g0010r02_066888,10,2,roll_finger,"[2, -15]",derived,finger 2: rolled -15 deg about its own length,f3_uniform_s60_steer_large_kn1dof,12,3,0.981,0,,,step_23_g0010r02_066888,rebuilt,0
+24,g0010r03_066509,10,3,add_finger,"[1, 15, 65]",derived,"copy of finger 1 added at palm grid spot y=15, z=65 mm (before re-centring)",f4_uniform_s60_steer_large_kn1dof,16,4,0.9701,0,,,step_24_g0010r03_066509,rebuilt,0
+25,g0010r04_002312,10,4,tilt_finger,"[3, 15]",logged,finger 3: tilt +15 deg,f4_uniform_s60_steer_large_kn1dof,16,4,0.9876,1,10;19,10:1.020;19:13.111,step_25_g0010r04_002312,copied,0
+26,g0010r05_002276,10,5,move_finger,"[1, 0, 5]",logged,"finger 1: base moved +0 mm in y, +5 mm in z",f4_uniform_s60_steer_large_kn1dof,16,4,0.9873,1,10,10:1.051,step_26_g0010r05_002276,copied,0
+27,g0011r01_000776,11,1,turn_finger,"[2, 15]",derived,finger 2: facing +15 deg,f4_uniform_s60_steer_large_kn1dof,16,4,0.9508,0,,,step_27_g0011r01_000776,rebuilt,0
+28,g0011r03_000770,11,3,tilt_finger,"[0, 15]",derived,finger 0: tilt +15 deg,f4_uniform_s60_steer_large_kn1dof,16,4,0.9722,0,,,step_28_g0011r03_000770,rebuilt,0
+29,g0011r04_000729,11,4,move_finger,"[0, 0, 5]",derived,"finger 0: base moved +0 mm in y, +5 mm in z",f4_uniform_s60_steer_large_kn1dof,16,4,0.9766,0,,,step_29_g0011r04_000729,rebuilt,0
+30,g0011r05_000768,11,5,tilt_finger,"[3, -15]",logged,finger 3: tilt -15 deg,f4_uniform_s60_steer_large_kn1dof,16,4,0.9929,1,11;12;13;14,11:0.941;12:1.346;13:2.004;14:2.779,step_30_g0011r05_000768,copied,0
+31,g0013r03_066951,13,3,add_finger,"[3, 30, 85]",derived,"copy of finger 3 added at palm grid spot y=30, z=85 mm (before re-centring)",f5_uniform_s60_steer_large_kn1dof,20,5,1.1018,0,,,step_31_g0013r03_066951,rebuilt,0
+32,g0013r04_003931,13,4,move_finger,"[1, -5, 0]",derived,"finger 1: base moved -5 mm in y, +0 mm in z",f5_uniform_s60_steer_large_kn1dof,20,5,1.1165,0,,,step_32_g0013r04_003931,rebuilt,0
+33,g0013r05_003930,13,5,roll_finger,"[1, -15]",logged,finger 1: rolled -15 deg about its own length,f5_uniform_s60_steer_large_kn1dof,20,5,1.2045,1,13;14;15,13:1.244;14:1.580;15:2.637,step_33_g0013r05_003930,copied,0
+34,g0014r01_009954,14,1,move_finger,"[0, 0, -5]",derived,"finger 0: base moved +0 mm in y, -5 mm in z",f5_uniform_s60_steer_large_kn1dof,20,5,1.8403,0,,,step_34_g0014r01_009954,rebuilt,0
+35,g0014r02_009832,14,2,add_finger,"[1, -65, -5]",derived_ambiguous_2,"copy of finger 1 added at palm grid spot y=-65, z=-5 mm (before re-centring)",f6_uniform_s60_steer_large_kn1dof,24,6,1.8185,0,,,step_35_g0014r02_009832,rebuilt,0
+36,g0014r03_021759,14,3,move_finger,"[0, 5, 0]",derived,"finger 0: base moved +5 mm in y, +0 mm in z",f6_uniform_s60_steer_large_kn1dof,24,6,1.8187,0,,,step_36_g0014r03_021759,rebuilt,0
+37,g0014r04_021515,14,4,length,"[0, 2, 40]",derived,finger 0: link 2 set to 40 mm,f6_uniform_s60_steer_large_kn1dof,24,6,1.8321,0,,,step_37_g0014r04_021515,rebuilt,0
+38,g0014r05_021426,14,5,turn_finger,"[2, -15]",logged,finger 2: facing -15 deg,f6_uniform_s60_steer_large_kn1dof,24,6,1.9981,1,14,14:1.030,step_38_g0014r05_021426,copied,0
+39,g0015r01_071160,15,1,tilt_finger,"[3, 15]",derived,finger 3: tilt +15 deg,f6_uniform_s60_steer_large_kn1dof,24,6,2.5185,0,,,step_39_g0015r01_071160,rebuilt,0
+40,g0015r02_068163,15,2,length,"[4, 3, 35]",derived,finger 4: link 3 set to 35 mm,f6_uniform_s60_steer_large_kn1dof,24,6,2.5332,0,,,step_40_g0015r02_068163,rebuilt,0
+41,g0015r03_067345,15,3,roll_finger,"[0, -15]",derived,finger 0: rolled -15 deg about its own length,f6_uniform_s60_steer_large_kn1dof,24,6,3.595,0,,,step_41_g0015r03_067345,rebuilt,0
+42,g0015r04_066756,15,4,move_finger,"[0, 0, -5]",derived,"finger 0: base moved +0 mm in y, -5 mm in z",f6_uniform_s60_steer_large_kn1dof,24,6,3.6586,0,,,step_42_g0015r04_066756,rebuilt,0
+43,g0015r05_066448,15,5,length,"[3, 1, 55]",logged,finger 3: link 1 set to 55 mm,f6_uniform_s60_steer_large_kn1dof,24,6,3.6751,1,15,15:3.463,step_43_g0015r05_066448,copied,0
+44,g0016r01_028468,16,1,remove_finger,4,derived,finger 4 removed,f5_uniform_s60_steer_large_kn1dof,20,5,2.2199,0,,,step_44_g0016r01_028468,rebuilt,0
+45,g0016r02_091768,16,2,length,"[2, 2, 60]",derived,finger 2: link 2 set to 60 mm,f5_uniform_s60_steer_large_kn1dof,20,5,2.2587,0,,,step_45_g0016r02_091768,rebuilt,0
+46,g0016r03_090667,16,3,roll_finger,"[1, -15]",derived,finger 1: rolled -15 deg about its own length,f5_uniform_s60_steer_large_kn1dof,20,5,2.2206,0,,,step_46_g0016r03_090667,rebuilt,0
+47,g0016r04_090033,16,4,roll_finger,"[2, 15]",logged,finger 2: rolled +15 deg about its own length,f5_uniform_s60_steer_large_kn1dof,20,5,2.3904,1,16,16:6.695,step_47_g0016r04_090033,copied,0
+48,g0016r05_089428,16,5,length,"[4, 2, 60]",logged,finger 4: link 2 set to 60 mm,f5_uniform_s60_steer_large_kn1dof,20,5,2.3955,1,16;20,16:6.431;20:14.072,step_48_g0016r05_089428,copied,0
+49,g0020r01_066571,20,1,tilt_finger,"[2, 15]",derived,finger 2: tilt +15 deg,f5_uniform_s60_steer_large_kn1dof,20,5,2.3509,0,,,step_49_g0020r01_066571,rebuilt,0
+50,g0020r02_065233,20,2,roll_finger,"[0, -15]",derived,finger 0: rolled -15 deg about its own length,f5_uniform_s60_steer_large_kn1dof,20,5,3.9648,0,,,step_50_g0020r02_065233,rebuilt,0
+51,g0020r04_064111,20,4,remove_finger,4,derived,finger 4 removed,f4_uniform_s60_steer_large_kn1dof,16,4,3.3465,0,,,step_51_g0020r04_064111,rebuilt,0
+52,g0020r05_045453,20,5,remove_finger,3,logged,finger 3 removed,f3_uniform_s60_steer_large_kn1dof,12,3,4.1814,1,20,20:20.389,step_52_g0020r05_045453,copied,0
+53,g0021r01_091734,21,1,tilt_finger,"[2, 15]",derived,finger 2: tilt +15 deg,f3_uniform_s60_steer_large_kn1dof,12,3,3.6223,0,,,step_53_g0021r01_091734,rebuilt,0
+54,g0021r02_090263,21,2,tilt_finger,"[2, 15]",derived,finger 2: tilt +15 deg,f3_uniform_s60_steer_large_kn1dof,12,3,6.612,0,,,step_54_g0021r02_090263,rebuilt,0
+55,g0021r03_089647,21,3,tilt_finger,"[2, 15]",derived,finger 2: tilt +15 deg,f3_uniform_s60_steer_large_kn1dof,12,3,7.6021,0,,,step_55_g0021r03_089647,rebuilt,0
+56,g0021r04_089063,21,4,length,"[1, 2, 50]",logged,finger 1: link 2 set to 50 mm,f3_uniform_s60_steer_large_kn1dof,12,3,7.7629,1,21;22,21:20.928;22:26.174,step_56_g0021r04_089063,copied,0
+57,g0022r01_003068,22,1,length,"[1, 3, 35]",derived,finger 1: link 3 set to 35 mm,f3_uniform_s60_steer_large_kn1dof,12,3,11.8435,0,,,step_57_g0022r01_003068,rebuilt,0
+58,g0022r02_002942,22,2,move_finger,"[2, -5, 0]",derived,"finger 2: base moved -5 mm in y, +0 mm in z",f3_uniform_s60_steer_large_kn1dof,12,3,12.0541,0,,,step_58_g0022r02_002942,rebuilt,0
+59,g0022r03_002912,22,3,length,"[0, 2, 35]",derived,finger 0: link 2 set to 35 mm,f3_uniform_s60_steer_large_kn1dof,12,3,12.15,0,,,step_59_g0022r03_002912,rebuilt,0
+60,g0022r04_002917,22,4,roll_finger,"[2, -15]",derived,finger 2: rolled -15 deg about its own length,f3_uniform_s60_steer_large_kn1dof,12,3,12.3714,0,,,step_60_g0022r04_002917,rebuilt,0
+61,g0022r05_002892,22,5,skew,"[2, 1, 0, 0]",logged,"finger 2: joint 1 axis set to azimuth 0, elevation 0 deg",f3_modular_s60_balanced_large_kn1dof,12,3,11.2255,1,22;24,22:22.769;24:26.115,step_61_g0022r05_002892,copied,0
+62,g0024r01_093107,24,1,length,"[1, 3, 30]",derived,finger 1: link 3 set to 30 mm,f3_modular_s60_balanced_large_kn1dof,12,3,20.2075,0,,,step_62_g0024r01_093107,rebuilt,0
+63,g0024r02_089371,24,2,move_finger,"[2, 0, 5]",derived,"finger 2: base moved +0 mm in y, +5 mm in z",f3_modular_s60_balanced_large_kn1dof,12,3,20.3826,0,,,step_63_g0024r02_089371,rebuilt,0
+64,g0024r03_088391,24,3,roll_finger,"[0, -15]",derived,finger 0: rolled -15 deg about its own length,f3_modular_s60_balanced_large_kn1dof,12,3,21.2721,0,,,step_64_g0024r03_088391,rebuilt,0
+65,g0024r04_087939,24,4,skew,"[2, 1, 0, -30]",derived,"finger 2: joint 1 axis set to azimuth 0, elevation -30 deg",f3_modular_s60_steer_large_kn1dof,12,3,21.7096,0,,,step_65_g0024r04_087939,rebuilt,0
+66,g0024r05_031976,24,5,roll_finger,"[1, 15]",logged,finger 1: rolled +15 deg about its own length,f3_modular_s60_steer_large_kn1dof,12,3,22.3208,1,24,24:30.471,step_66_g0024r05_031976,copied,0
+67,g0025r01_055324,25,1,remove_joint,"[2, 1]",derived,finger 2: joint 1 and its link removed,f3_modular_s60_balanced_mid_kn1dof,11,3,14.504,0,,,step_67_g0025r01_055324,rebuilt,0
+68,g0025r02_053976,25,2,add_joint,"[2, 2, ""flex"", 30]",derived_ambiguous_2,finger 2: flex joint inserted at position 2 carrying a 30 mm link,f3_modular_s60_balanced_mid_kn1dof,12,3,18.6194,0,,,step_68_g0025r02_053976,rebuilt,0
+69,g0025r03_053368,25,3,roll_finger,"[1, 15]",derived,finger 1: rolled +15 deg about its own length,f3_modular_s60_balanced_mid_kn1dof,12,3,21.1718,0,,,step_69_g0025r03_053368,rebuilt,0
+70,g0025r04_053312,25,4,length,"[1, 1, 55]",derived,finger 1: link 1 set to 55 mm,f3_modular_s60_balanced_mid_kn1dof,12,3,21.8281,0,,,step_70_g0025r04_053312,rebuilt,0
+71,g0025r05_053266,25,5,move_finger,"[1, 5, 0]",logged,"finger 1: base moved +5 mm in y, +0 mm in z",f3_modular_s60_balanced_mid_kn1dof,12,3,21.8993,1,25,25:38.174,step_71_g0025r05_053266,copied,0

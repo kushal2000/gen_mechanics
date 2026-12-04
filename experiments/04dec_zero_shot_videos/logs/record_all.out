@@ -1,1 +1,3 @@
 allegro gen 23: [rec] allegro gen 23: 1.555 goals/ep, 94% >= 1 goal, max 7 over 128 episodes (62 s) -> /share/portal/kk837/gen_mechanics
+leap gen 23: [rec] leap gen 23: 1.125 goals/ep, 80% >= 1 goal, max 5 over 128 episodes (153 s) -> /share/portal/kk837/gen_mechanics/e
+xhand gen 23: [rec] xhand gen 23: 0.547 goals/ep, 51% >= 1 goal, max 2 over 128 episodes (157 s) -> /share/portal/kk837/gen_mechanics/

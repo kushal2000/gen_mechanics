@@ -18,5 +18,8 @@
   "23": 83,
   "24": 519,
   "25": 342
- }
+ },
+ "cells_ge_1_goal": 1065,
+ "cells_ge_10_goals": 767,
+ "status_key": "strong >= 10 goals/ep; competent 1-10; not_competent < 1 (best member)"
 }

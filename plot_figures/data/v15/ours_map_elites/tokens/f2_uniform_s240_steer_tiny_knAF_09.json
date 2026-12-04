@@ -1,0 +1,459 @@
+{
+ "id": "f2_uniform_s240_steer_tiny_knAF_09",
+ "fingers": 2,
+ "motors": 4,
+ "value_net_hand_vector": {
+  "fingers_over_6": 0.3333333432674408,
+  "motors_over_25": 0.1599999964237213
+ },
+ "finger_tokens": [
+  {
+   "finger": 0,
+   "base_type": "knAF",
+   "n_joints": 2,
+   "y_mm": -7,
+   "z_mm": 55,
+   "facing_deg": 330,
+   "tilt_deg": 0,
+   "roll_deg": -60,
+   "slots": [
+    {
+     "slot": 0,
+     "present": 1,
+     "kind": "abd",
+     "axis_deg": [
+      30,
+      0
+     ],
+     "link_mm": 0,
+     "value_net": {
+      "joint_point_x": 0.0,
+      "joint_point_y": -0.07500000298023224,
+      "joint_point_z": 0.550000011920929,
+      "axis_x": 0.5,
+      "axis_y": 0.75,
+      "axis_z": 0.4330126941204071,
+      "link_x": 0.0,
+      "link_y": -0.0,
+      "link_z": 0.0,
+      "limit_lo": -0.5235987901687622,
+      "limit_hi": 0.5235987901687622,
+      "present": 1.0
+     },
+     "policy_static": {
+      "joint_origin": [
+       0.0,
+       -0.0075,
+       0.055
+      ],
+      "joint_axis": [
+       0.5000000024038276,
+       0.7499999844181326,
+       0.4330126950178554
+      ],
+      "joint_link_vec": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "slot": 1,
+     "present": 1,
+     "kind": "flex",
+     "axis_deg": [
+      -60,
+      0
+     ],
+     "link_mm": 25,
+     "value_net": {
+      "joint_point_x": 0.0,
+      "joint_point_y": -0.07500000298023224,
+      "joint_point_z": 0.550000011920929,
+      "axis_x": -0.8660253882408142,
+      "axis_y": 0.4330126941204071,
+      "axis_z": 0.25,
+      "link_x": 0.0,
+      "link_y": -0.125,
+      "link_z": 0.21650634706020355,
+      "limit_lo": -0.5235987901687622,
+      "limit_hi": 1.5707963705062866,
+      "present": 1.0
+     },
+     "policy_static": {
+      "joint_origin": [
+       0.0,
+       -0.0075,
+       0.055
+      ],
+      "joint_axis": [
+       -0.8660253868529637,
+       0.4330127043687708,
+       0.25000000051814203
+      ],
+      "joint_link_vec": [
+       -4.006379386367997e-11,
+       -0.012500000212171616,
+       0.021650635402273098
+      ]
+     }
+    },
+    {
+     "slot": 2,
+     "present": 0,
+     "kind": "",
+     "axis_deg": null,
+     "link_mm": null,
+     "value_net": {
+      "joint_point_x": 0.0,
+      "joint_point_y": 0.0,
+      "joint_point_z": 0.0,
+      "axis_x": 0.0,
+      "axis_y": 0.0,
+      "axis_z": 0.0,
+      "link_x": 0.0,
+      "link_y": 0.0,
+      "link_z": 0.0,
+      "limit_lo": 0.0,
+      "limit_hi": 0.0,
+      "present": 0.0
+     },
+     "policy_static": null
+    },
+    {
+     "slot": 3,
+     "present": 0,
+     "kind": "",
+     "axis_deg": null,
+     "link_mm": null,
+     "value_net": {
+      "joint_point_x": 0.0,
+      "joint_point_y": 0.0,
+      "joint_point_z": 0.0,
+      "axis_x": 0.0,
+      "axis_y": 0.0,
+      "axis_z": 0.0,
+      "link_x": 0.0,
+      "link_y": 0.0,
+      "link_z": 0.0,
+      "limit_lo": 0.0,
+      "limit_hi": 0.0,
+      "present": 0.0
+     },
+     "policy_static": null
+    },
+    {
+     "slot": 4,
+     "present": 0,
+     "kind": "",
+     "axis_deg": null,
+     "link_mm": null,
+     "value_net": {
+      "joint_point_x": 0.0,
+      "joint_point_y": 0.0,
+      "joint_point_z": 0.0,
+      "axis_x": 0.0,
+      "axis_y": 0.0,
+      "axis_z": 0.0,
+      "link_x": 0.0,
+      "link_y": 0.0,
+      "link_z": 0.0,
+      "limit_lo": 0.0,
+      "limit_hi": 0.0,
+      "present": 0.0
+     },
+     "policy_static": null
+    }
+   ],
+   "value_net_token": [
+    0.0,
+    -0.075,
+    0.55,
+    0.5,
+    0.75,
+    0.43301,
+    0.0,
+    -0.0,
+    0.0,
+    -0.5236,
+    0.5236,
+    1.0,
+    0.0,
+    -0.075,
+    0.55,
+    -0.86603,
+    0.43301,
+    0.25,
+    0.0,
+    -0.125,
+    0.21651,
+    -0.5236,
+    1.5708,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.4
+   ]
+  },
+  {
+   "finger": 1,
+   "base_type": "knAF",
+   "n_joints": 2,
+   "y_mm": 8,
+   "z_mm": -55,
+   "facing_deg": 195,
+   "tilt_deg": 0,
+   "roll_deg": -60,
+   "slots": [
+    {
+     "slot": 0,
+     "present": 1,
+     "kind": "abd",
+     "axis_deg": [
+      30,
+      0
+     ],
+     "link_mm": 0,
+     "value_net": {
+      "joint_point_x": 0.0,
+      "joint_point_y": 0.07500000298023224,
+      "joint_point_z": -0.550000011920929,
+      "axis_x": 0.5,
+      "axis_y": -0.8365163207054138,
+      "axis_z": 0.2241438627243042,
+      "link_x": 0.0,
+      "link_y": -0.0,
+      "link_z": -0.0,
+      "limit_lo": -0.5235987901687622,
+      "limit_hi": 0.5235987901687622,
+      "present": 1.0
+     },
+     "policy_static": {
+      "joint_origin": [
+       0.0,
+       0.0075,
+       -0.055
+      ],
+      "joint_axis": [
+       0.49999999731887873,
+       -0.8365162905514685,
+       0.2241438631789534
+      ],
+      "joint_link_vec": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "slot": 1,
+     "present": 1,
+     "kind": "flex",
+     "axis_deg": [
+      -60,
+      0
+     ],
+     "link_mm": 25,
+     "value_net": {
+      "joint_point_x": 0.0,
+      "joint_point_y": 0.07500000298023224,
+      "joint_point_z": -0.550000011920929,
+      "axis_x": -0.8660253882408142,
+      "axis_y": -0.4829629063606262,
+      "axis_z": 0.129409521818161,
+      "link_x": 0.0,
+      "link_y": -0.0647047609090805,
+      "link_z": -0.2414814531803131,
+      "limit_lo": -0.5235987901687622,
+      "limit_hi": 1.5707963705062866,
+      "present": 1.0
+     },
+     "policy_static": {
+      "joint_origin": [
+       0.0,
+       0.0075,
+       -0.055
+      ],
+      "joint_axis": [
+       -0.8660253897887603,
+       -0.4829629104987931,
+       0.12940952206624345
+      ],
+      "joint_link_vec": [
+       -2.073854562125524e-11,
+       -0.00647047619972978,
+       -0.02414814602356011
+      ]
+     }
+    },
+    {
+     "slot": 2,
+     "present": 0,
+     "kind": "",
+     "axis_deg": null,
+     "link_mm": null,
+     "value_net": {
+      "joint_point_x": 0.0,
+      "joint_point_y": 0.0,
+      "joint_point_z": 0.0,
+      "axis_x": 0.0,
+      "axis_y": 0.0,
+      "axis_z": 0.0,
+      "link_x": 0.0,
+      "link_y": 0.0,
+      "link_z": 0.0,
+      "limit_lo": 0.0,
+      "limit_hi": 0.0,
+      "present": 0.0
+     },
+     "policy_static": null
+    },
+    {
+     "slot": 3,
+     "present": 0,
+     "kind": "",
+     "axis_deg": null,
+     "link_mm": null,
+     "value_net": {
+      "joint_point_x": 0.0,
+      "joint_point_y": 0.0,
+      "joint_point_z": 0.0,
+      "axis_x": 0.0,
+      "axis_y": 0.0,
+      "axis_z": 0.0,
+      "link_x": 0.0,
+      "link_y": 0.0,
+      "link_z": 0.0,
+      "limit_lo": 0.0,
+      "limit_hi": 0.0,
+      "present": 0.0
+     },
+     "policy_static": null
+    },
+    {
+     "slot": 4,
+     "present": 0,
+     "kind": "",
+     "axis_deg": null,
+     "link_mm": null,
+     "value_net": {
+      "joint_point_x": 0.0,
+      "joint_point_y": 0.0,
+      "joint_point_z": 0.0,
+      "axis_x": 0.0,
+      "axis_y": 0.0,
+      "axis_z": 0.0,
+      "link_x": 0.0,
+      "link_y": 0.0,
+      "link_z": 0.0,
+      "limit_lo": 0.0,
+      "limit_hi": 0.0,
+      "present": 0.0
+     },
+     "policy_static": null
+    }
+   ],
+   "value_net_token": [
+    0.0,
+    0.075,
+    -0.55,
+    0.5,
+    -0.83652,
+    0.22414,
+    0.0,
+    -0.0,
+    -0.0,
+    -0.5236,
+    0.5236,
+    1.0,
+    0.0,
+    0.075,
+    -0.55,
+    -0.86603,
+    -0.48296,
+    0.12941,
+    0.0,
+    -0.0647,
+    -0.24148,
+    -0.5236,
+    1.5708,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.4
+   ]
+  }
+ ],
+ "why": "population_gen0_seed",
+ "urdf_folder": "population/gen_00/f2_uniform_s240_steer_tiny_knAF_09"
+}

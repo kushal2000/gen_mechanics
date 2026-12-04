@@ -1,0 +1,62 @@
+step,id,born_generation,search_round,operator,edit,edit_source,edit_desc,niche,motors,fingers,pred_value,in_archive,trained_generations,goals_per_episode_by_gen,folder,build,missing
+0,f4_uniform_s360_curl_mid_kn1dof_09,0,0,seed,,,,f4_uniform_s360_curl_mid_kn1dof,12,4,,1,0,0:0.000,step_00_f4_uniform_s360_curl_mid_kn1dof_09,copied,0
+1,g0007r01_041172,7,1,base_type,"""knAF""",derived,every finger's base switched to knAF,f4_uniform_s360_balanced_mid_knAF,16,4,0.6697,0,,,step_01_g0007r01_041172,rebuilt,0
+2,g0007r02_095631,7,2,turn_finger,"[2, -15]",derived,finger 2: facing -15 deg,f4_uniform_s360_balanced_mid_knAF,16,4,0.6874,0,,,step_02_g0007r02_095631,rebuilt,0
+3,g0007r03_094378,7,3,roll_finger,"[1, -15]",derived,finger 1: rolled -15 deg about its own length,f4_uniform_s360_balanced_mid_knAF,16,4,0.6983,0,,,step_03_g0007r03_094378,rebuilt,0
+4,g0007r04_093855,7,4,move_finger,"[3, 0, -5]",derived,"finger 3: base moved +0 mm in y, -5 mm in z",f4_uniform_s360_balanced_mid_knAF,16,4,0.6962,0,,,step_04_g0007r04_093855,rebuilt,0
+5,g0007r05_093054,7,5,turn_finger,"[3, 15]",logged,finger 3: facing +15 deg,f4_uniform_s360_balanced_mid_knAF,16,4,0.7062,1,7;8,7:0.965;8:1.093,step_05_g0007r05_093054,copied,0
+6,g0008r01_087791,8,1,turn_finger,"[3, 15]",derived,finger 3: facing +15 deg,f4_uniform_s360_balanced_mid_knAF,16,4,0.9238,0,,,step_06_g0008r01_087791,rebuilt,0
+7,g0008r02_082380,8,2,move_finger,"[0, 0, 5]",derived,"finger 0: base moved +0 mm in y, +5 mm in z",f4_uniform_s360_balanced_mid_knAF,16,4,0.9261,0,,,step_07_g0008r02_082380,rebuilt,0
+8,g0008r03_081592,8,3,move_finger,"[3, 0, -5]",derived,"finger 3: base moved +0 mm in y, -5 mm in z",f4_uniform_s360_balanced_mid_knAF,16,4,0.9294,0,,,step_08_g0008r03_081592,rebuilt,0
+9,g0008r04_081145,8,4,skew,"[3, 2, -15, 0]",derived,"finger 3: joint 2 axis set to azimuth -15, elevation 0 deg",f4_modular_s360_balanced_mid_knAF,16,4,0.9248,0,,,step_09_g0008r04_081145,rebuilt,0
+10,g0008r05_013977,8,5,turn_finger,"[0, 15]",logged,finger 0: facing +15 deg,f4_modular_s360_balanced_mid_knAF,16,4,0.9402,1,8;12;17,8:1.165;12:6.400;17:33.154,step_10_g0008r05_013977,copied,0
+11,g0009r01_082779,9,1,skew,"[1, 2, 30, 0]",derived,"finger 1: joint 2 axis set to azimuth 30, elevation 0 deg",f4_modular_s360_balanced_mid_knAF,16,4,1.1242,0,,,step_11_g0009r01_082779,rebuilt,0
+12,g0009r02_077939,9,2,skew,"[2, 2, 45, 0]",derived,"finger 2: joint 2 axis set to azimuth 45, elevation 0 deg",f4_modular_s360_balanced_mid_knAF,16,4,1.1271,0,,,step_12_g0009r02_077939,rebuilt,0
+13,g0009r03_077197,9,3,skew,"[1, 1, -30, 0]",logged,"finger 1: joint 1 axis set to azimuth -30, elevation 0 deg",f4_modular_s360_steer_mid_knAF,16,4,1.1105,1,9;10,9:1.092;10:1.442,step_13_g0009r03_077197,copied,0
+14,g0010r02_020084,10,2,skew,"[0, 2, -15, 0]",derived,"finger 0: joint 2 axis set to azimuth -15, elevation 0 deg",f4_modular_s360_steer_mid_knAF,16,4,1.222,0,,,step_14_g0010r02_020084,rebuilt,0
+15,g0010r03_019946,10,3,base_type,"""knFA""",derived,every finger's base switched to knFA,f4_uniform_s360_steer_mid_knFA,16,4,1.9897,0,,,step_15_g0010r03_019946,rebuilt,0
+16,g0010r04_062079,10,4,add_finger,"[0, -60, -15]",logged,"copy of finger 0 added at palm grid spot y=-60, z=-15 mm (before re-centring)",f5_uniform_s360_steer_mid_knFA,20,5,2.6022,1,10;11,10:3.695;11:11.280,step_16_g0010r04_062079,copied,0
+17,g0011r01_033684,11,1,remove_finger,0,derived,finger 0 removed,f4_uniform_s240_steer_mid_knFA,16,4,2.6173,0,,,step_17_g0011r01_033684,rebuilt,0
+18,g0011r02_035726,11,2,roll_finger,"[2, -15]",derived,finger 2: rolled -15 deg about its own length,f4_uniform_s240_steer_mid_knFA,16,4,2.8387,0,,,step_18_g0011r02_035726,rebuilt,0
+19,g0011r03_035413,11,3,length,"[3, 3, 40]",derived,finger 3: link 3 set to 40 mm,f4_uniform_s240_steer_large_knFA,16,4,2.8566,0,,,step_19_g0011r03_035413,rebuilt,0
+20,g0011r04_058683,11,4,move_finger,"[0, -5, 0]",logged,"finger 0: base moved -5 mm in y, +0 mm in z",f4_uniform_s240_steer_large_knFA,16,4,2.8612,1,11;12,11:6.830;12:8.424,step_20_g0011r04_058683,copied,0
+21,g0012r01_006505,12,1,move_finger,"[2, 0, 5]",derived,"finger 2: base moved +0 mm in y, +5 mm in z",f4_uniform_s240_steer_large_knFA,16,4,4.2578,0,,,step_21_g0012r01_006505,rebuilt,0
+22,g0012r02_006326,12,2,turn_finger,"[2, 15]",derived,finger 2: facing +15 deg,f4_uniform_s360_steer_large_knFA,16,4,4.7504,0,,,step_22_g0012r02_006326,rebuilt,0
+23,g0012r03_043985,12,3,turn_finger,"[3, -15]",derived,finger 3: facing -15 deg,f4_uniform_s360_steer_large_knFA,16,4,5.5716,0,,,step_23_g0012r03_043985,rebuilt,0
+24,g0012r04_043580,12,4,roll_finger,"[2, -15]",derived,finger 2: rolled -15 deg about its own length,f4_uniform_s360_steer_large_knFA,16,4,6.9084,0,,,step_24_g0012r04_043580,rebuilt,0
+25,g0012r05_043360,12,5,turn_finger,"[3, -15]",logged,finger 3: facing -15 deg,f4_uniform_s360_steer_mid_knFA,16,4,7.5945,1,12;13,12:10.225;13:13.457,step_25_g0012r05_043360,copied,0
+26,g0013r01_062993,13,1,roll_finger,"[2, -15]",derived,finger 2: rolled -15 deg about its own length,f4_uniform_s360_steer_mid_knFA,16,4,6.391,0,,,step_26_g0013r01_062993,rebuilt,0
+27,g0013r02_060926,13,2,roll_finger,"[1, 15]",derived,finger 1: rolled +15 deg about its own length,f4_uniform_s360_steer_mid_knFA,16,4,7.4114,0,,,step_27_g0013r02_060926,rebuilt,0
+28,g0013r03_060008,13,3,turn_finger,"[0, -15]",derived,finger 0: facing -15 deg,f4_uniform_s360_steer_mid_knFA,16,4,7.4371,0,,,step_28_g0013r03_060008,rebuilt,0
+29,g0013r05_059115,13,5,turn_finger,"[2, 15]",logged,finger 2: facing +15 deg,f4_uniform_s240_steer_mid_knFA,16,4,7.5993,1,13;14;15,13:15.623;14:22.000;15:24.448,step_29_g0013r05_059115,copied,0
+30,g0015r01_077966,15,1,length,"[3, 3, 35]",derived,finger 3: link 3 set to 35 mm,f4_uniform_s240_steer_mid_knFA,16,4,15.3647,0,,,step_30_g0015r01_077966,rebuilt,0
+31,g0015r02_074687,15,2,move_finger,"[3, 0, -5]",derived,"finger 3: base moved +0 mm in y, -5 mm in z",f4_uniform_s240_steer_mid_knFA,16,4,15.4266,0,,,step_31_g0015r02_074687,rebuilt,0
+32,g0015r03_073780,15,3,turn_finger,"[2, -15]",derived,finger 2: facing -15 deg,f4_uniform_s360_steer_mid_knFA,16,4,15.8728,0,,,step_32_g0015r03_073780,rebuilt,0
+33,g0015r04_093518,15,4,move_finger,"[1, 0, 5]",derived,"finger 1: base moved +0 mm in y, +5 mm in z",f4_uniform_s360_steer_mid_knFA,16,4,16.1047,0,,,step_33_g0015r04_093518,rebuilt,0
+34,g0015r05_092987,15,5,length,"[1, 3, 40]",logged,finger 1: link 3 set to 40 mm,f4_uniform_s360_steer_mid_knFA,16,4,16.1653,1,15,15:29.466,step_34_g0015r05_092987,copied,0
+35,g0018r01_069764,18,1,length,"[2, 3, 40]",derived,finger 2: link 3 set to 40 mm,f4_uniform_s360_steer_mid_knFA,16,4,19.3357,0,,,step_35_g0018r01_069764,rebuilt,0
+36,g0018r02_067960,18,2,add_finger,"[2, 25, -30]",derived,"copy of finger 2 added at palm grid spot y=25, z=-30 mm (before re-centring)",f5_uniform_s360_steer_mid_knFA,20,5,21.7541,0,,,step_36_g0018r02_067960,rebuilt,0
+37,g0018r03_019442,18,3,length,"[2, 3, 45]",derived,finger 2: link 3 set to 45 mm,f5_uniform_s360_steer_mid_knFA,20,5,22.0837,0,,,step_37_g0018r03_019442,rebuilt,0
+38,g0018r04_019315,18,4,skew,"[1, 1, 150, 0]",derived,"finger 1: joint 1 axis set to azimuth 150, elevation 0 deg",f5_modular_s360_steer_mid_knFA,20,5,22.5936,0,,,step_38_g0018r04_019315,rebuilt,0
+39,g0018r05_081923,18,5,skew,"[2, 1, 30, 0]",logged,"finger 2: joint 1 axis set to azimuth 30, elevation 0 deg",f5_modular_s360_steer_mid_knFA,20,5,24.1721,1,18,18:42.400,step_39_g0018r05_081923,copied,0
+40,g0019r01_018844,19,1,base_type,"""knAF""",derived,every finger's base switched to knAF,f5_uniform_s360_steer_mid_knAF,20,5,5.9668,0,,,step_40_g0019r01_018844,rebuilt,0
+41,g0019r02_004269,19,2,kind,"[4, 2]",derived,finger 4: joint 2 kind switched (flexion/abduction; a non-knuckle base cycles flex->abd->roll),f5_modular_s360_steer_mid_knAF,20,5,9.2513,0,,,step_41_g0019r02_004269,rebuilt,0
+42,g0019r03_078831,19,3,roll_finger,"[0, 15]",derived,finger 0: rolled +15 deg about its own length,f5_modular_s360_steer_mid_knAF,20,5,13.1307,0,,,step_42_g0019r03_078831,rebuilt,0
+43,g0019r04_078052,19,4,move_finger,"[4, 0, -5]",logged,"finger 4: base moved +0 mm in y, -5 mm in z",f5_modular_s360_steer_mid_knAF,20,5,13.3074,1,19;20;21,19:17.849;20:25.710;21:30.426,step_43_g0019r04_078052,copied,0
+44,g0021r01_019278,21,1,move_finger,"[3, -5, 0]",derived,"finger 3: base moved -5 mm in y, +0 mm in z",f5_modular_s360_steer_mid_knAF,20,5,23.0783,0,,,step_44_g0021r01_019278,rebuilt,0
+45,g0021r02_019033,21,2,remove_finger,4,derived,finger 4 removed,f4_uniform_s360_steer_large_knAF,16,4,18.0295,0,,,step_45_g0021r02_019033,rebuilt,0
+46,g0021r04_033146,21,4,length,"[2, 3, 50]",derived,finger 2: link 3 set to 50 mm,f4_uniform_s360_steer_large_knAF,16,4,18.2417,0,,,step_46_g0021r04_033146,rebuilt,0
+47,g0021r05_033093,21,5,turn_finger,"[2, 15]",logged,finger 2: facing +15 deg,f4_uniform_s240_steer_large_knAF,16,4,21.3077,1,21;22,21:30.521;22:36.000,step_47_g0021r05_033093,copied,0
+48,g0022r01_048106,22,1,remove_finger,1,derived,finger 1 removed,f3_uniform_s240_steer_mid_knAF,12,3,13.4906,0,,,step_48_g0022r01_048106,rebuilt,0
+49,g0022r02_026575,22,2,turn_finger,"[0, -15]",derived,finger 0: facing -15 deg,f3_uniform_s120_steer_mid_knAF,12,3,13.2575,0,,,step_49_g0022r02_026575,rebuilt,0
+50,g0022r03_081223,22,3,move_finger,"[2, -5, 0]",derived,"finger 2: base moved -5 mm in y, +0 mm in z",f3_uniform_s120_steer_mid_knAF,12,3,13.5055,0,,,step_50_g0022r03_081223,rebuilt,0
+51,g0022r05_080147,22,5,add_finger,"[1, 30, -25]",logged,"copy of finger 1 added at palm grid spot y=30, z=-25 mm (before re-centring)",f4_uniform_s120_steer_mid_knAF,16,4,12.5976,1,22;23,22:26.354;23:21.430,step_51_g0022r05_080147,copied,0
+52,g0023r01_085153,23,1,move_finger,"[1, 0, -5]",derived,"finger 1: base moved +0 mm in y, -5 mm in z",f4_uniform_s120_steer_mid_knAF,16,4,10.6618,0,,,step_52_g0023r01_085153,rebuilt,0
+53,g0023r02_082007,23,2,roll_finger,"[0, -15]",derived,finger 0: rolled -15 deg about its own length,f4_uniform_s120_steer_mid_knAF,16,4,14.9798,0,,,step_53_g0023r02_082007,rebuilt,0
+54,g0023r03_081146,23,3,remove_finger,3,derived,finger 3 removed,f3_uniform_s120_steer_mid_knAF,12,3,14.4068,0,,,step_54_g0023r03_081146,rebuilt,0
+55,g0023r04_077008,23,4,move_finger,"[0, 0, 5]",derived,"finger 0: base moved +0 mm in y, +5 mm in z",f3_uniform_s120_steer_mid_knAF,12,3,14.3969,0,,,step_55_g0023r04_077008,rebuilt,0
+56,g0023r05_076558,23,5,roll_finger,"[0, -15]",logged,finger 0: rolled -15 deg about its own length,f3_uniform_s120_steer_mid_knAF,12,3,15.3486,1,23,23:24.468,step_56_g0023r05_076558,copied,0
+57,g0024r01_075013,24,1,remove_finger,2,derived,finger 2 removed,f2_uniform_s120_steer_mid_knAF,8,2,8.0151,0,,,step_57_g0024r01_075013,rebuilt,0
+58,g0024r02_016079,24,2,length,"[0, 3, 40]",derived,finger 0: link 3 set to 40 mm,f2_uniform_s120_steer_mid_knAF,8,2,9.2743,0,,,step_58_g0024r02_016079,rebuilt,0
+59,g0024r03_015922,24,3,roll_finger,"[0, 15]",logged,finger 0: rolled +15 deg about its own length,f2_uniform_s120_steer_mid_knAF,8,2,12.0944,1,24,24:4.782,step_59_g0024r03_015922,copied,0
+60,g0024r05_015706,24,5,length,"[0, 3, 45]",logged,finger 0: link 3 set to 45 mm,f2_uniform_s120_steer_mid_knAF,8,2,12.7425,1,24;25,24:5.314;25:4.844,step_60_g0024r05_015706,copied,0

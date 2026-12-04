@@ -29,8 +29,9 @@ Files:
   `goals_sem` (over the 300 episodes), `share_with_goal` (share of episodes with ≥ 1 goal), `max_goals`,
   `pen_lift_max_mm`, `share_lifted_2cm`, `envs`, `hand_order`, `policy_position`, `source_file`.
 - `mean_by_generation.csv`: per (method, generation): `mean_goals_8hands` = mean over samples of each sample's 8-hand
-  mean; `sd_over_samples` (blank when n = 1); `sem_across_hands` = s.e.m. of the 8 per-hand means (what the panel-a
-  band shows); median / min hand; `mean_share_with_goal`.
+  mean; `sd_over_samples` (blank when n = 1; the ONLY uncertainty to plot); `sd_across_hands` = sd of the 8 per-hand
+  means, i.e. how different the hands are (Wuji ~3 vs Dex3 ~0.2 goals/ep by design), **not** uncertainty: never use it
+  as an error bar or band; median / min hand; `mean_share_with_goal`.
 - `headline.csv`: each method at its headline generation, per hand plus `ALL` (the 8-hand mean): `goals_mean`,
   `goals_sd` over samples, min / max, `n_samples`. Rows: ours at gen 19 (**matched budget**: the baselines' final
   generation) and at its latest evaluated generation; HoD gen 19; greedy gen 19; LP and v16 at their latest.
@@ -39,6 +40,9 @@ Files:
   the hand-order sd at one generation is 0.01-0.04), so a single generation's number depends on which checkpoint is
   picked. The window rows are the more honest headline.
 - `raw_evals/`: the Fig. 5 repeat evals (jobs `EVAL_fig5_*`, results JSON + logs).
+
+**Error bars in every Fig. 5 panel = ±1 sd over repeat evaluations of the same policy** (or a per-episode s.e.m.,
+labelled as such), never a spread across hands.
 
 **What a "sample" is (important for error bars).** The evaluator's `--seed` flag has no effect: the same policy on the
 same hands in the same order gives bit-identical numbers. An independent repeat comes from a different hand order
@@ -62,11 +66,17 @@ repeats) and `zero_shot/raw_evals/results*.json`. Not used: `debug_outputs/recen
 > `_canonmount`), not the cal2 set of the zero-shot numbers. Same task, observations, network and learner as v14;
 > 24,576 envs on one GPU, seed 100, one run per arm.
 
-- `finetune_curves.csv`: `hand, mode, steps_B, goals_per_episode`. The training log's `episode_final/successes`
+- `finetune_curves.csv`: `hand, mode, steps_B, goals_per_episode, extrapolated`. The training log's `episode_final/successes`
   (goals per finished episode over all envs), averaged in 0.02 B-step bins. Read from wandb `wuji_single_30nov` +
   `vendor_single_30nov` through `experiments/30nov_wuji/plot_finetune_vs_scratch.runs()`, which joins each run with its
   `_cont` continuations (later segments win; a resumed segment's first 0.05 B steps are dropped).
-- `finetune_summary.csv`: per hand × mode: `steps_to_1/10/30` = first 0.02 B bin whose mean reaches 1 / 10 / 30
+  **Carry-forward (`extrapolated` = True):** a run that ended (or has not yet reached) 5 B steps is held at its final
+  value out to 5 B, so the 8-hand mean spans 0–5 B. Final value = mean of its last 2% of logged points (not the noisy
+  last point). Only done if the run had **plateaued**: the mean over its last 0.25 B steps differs from the mean over
+  the 0.25 B before that by at most max(2 goals/ep, 5% of the value) (`plateau()` in `_build/build_finetune.py`;
+  `plateaued`, `plateau_change_last_0.5B`, `carried_forward_to_5B` in the summary). Drop the `extrapolated` rows to
+  use logged data only. Each rebuild re-pulls wandb, so carried rows shrink as the running jobs reach 5 B.
+- `finetune_summary.csv`: per hand × mode (logged data only, never the carried part): `steps_to_1/10/30` = first 0.02 B bin whose mean reaches 1 / 10 / 30
   goals/ep (blank = never); `goals_at_0.5B/1B/2B` (interpolated on the binned curve; blank = not reached yet);
   `final_goals_last_0.05B` = mean over the last 0.05 B steps; `final_steps_B`; `still_running`.
 - `run_status.csv`: per run: last logged step, newest wandb segment and its state, matching Slurm job and state. On

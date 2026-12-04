@@ -21,7 +21,7 @@ for name, run, col in RUNS:
         v = np.array([x["policies"][p]["goals_per_episode"] for x in d.values() if p in x["policies"]])
         G.append(g); M.append(v.mean()); S.append(v.std(ddof=1) / np.sqrt(len(v)))
     G, M, S = map(np.array, (G, M, S)); rows[name] = dict(zip(G.tolist(), M.round(3).tolist()))
-    ax.plot(G, M, color=col, lw=1.8, label=name); ax.fill_between(G, M - S, M + S, color=col, alpha=ps.BAND_ALPHA, lw=0)
+    ax.plot(G, M, color=col, lw=1.8, label=name)   # no band: the 8 hands differ by design, so a spread across hands is not an error bar
 ax.set_xlabel("Generation"); ax.set_ylabel("Zero-shot goals / episode"); ps.style_axis(ax)
-h, l = ax.get_legend_handles_labels(); fig.subplots_adjust(bottom=0.3, left=0.16); ps.bottom_legend(fig, h, l, ncol=1, y=0.0)   # band: s.e.m. across the 8 hands
+h, l = ax.get_legend_handles_labels(); fig.subplots_adjust(bottom=0.3, left=0.16); ps.bottom_legend(fig, h, l, ncol=1, y=0.0)
 ps.save_figure(fig, HERE / "transfer_cal2_by_gen"); json.dump(rows, open(HERE / "data.json", "w"), indent=1)

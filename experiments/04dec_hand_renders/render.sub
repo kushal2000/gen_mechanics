@@ -1,0 +1,16 @@
+#!/bin/bash
+#SBATCH --job-name=HANDRENDER
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=16000
+#SBATCH --partition=portal
+#SBATCH --gres=gpu:1
+#SBATCH --time=01:30:00
+#SBATCH --output=/share/portal/kk837/gen_mechanics/experiments/04dec_hand_renders/logs/%x-%j.out
+# 4 Dec: Blender Cycles renders of one generation's Fig. 1 insets + gallery (make_assets.py) on any portal GPU node.
+#   mkdir -p experiments/04dec_hand_renders/logs
+#   sbatch --export=ALL,GEN=29 experiments/04dec_hand_renders/render.sub
+set -uo pipefail
+cd /share/portal/kk837/gen_mechanics
+.venv_isaacsim/bin/python experiments/04dec_hand_renders/make_assets.py --gen "$GEN" --table-heroes ${EXTRA:-}

@@ -1,16 +1,22 @@
 """Fig. 3 draft, "We discover diverse hand designs" (4 Dec 2026; Result 1 of the 2 Dec notes, redone on the latest v15
-MAP-Elites generation). Same renderer as experiments/02dec_sharpa_kin/fig_human_vs_evolved.py (URDF collision geometry
-at rest, palm face-on, one scale per figure), via hand_geom.py here.
+MAP-Elites generation).
 
 (a) fig3a_diversity: human-like commercial hands (LEAP, Allegro, Wuji, SHARPA; calibrated cal2 URDFs) vs the best evolved
     hands from very different niches. Selection (data/fig3a_selection.csv): cells whose best design has >= MIN_EP
-    episodes and >= max(MIN_GPE, 0.6 x the best of its finger count) goals/ep; greedy max-min Hamming distance over the
-    six niche axes, starting from the best cell, ties by goals/ep; at most two per finger count; N_OURS picks.
-(b) fig3b_closest: each of the 8 calibrated commercial hands (top) and its closest evolved design (match_commercial.py:
-    finger-by-finger base + tip layout, scale-free, same finger count), plus the closest one with >= 10 goals/ep.
-    data/fig3b_matches.csv.
-    .venv_isaacsim/bin/python plot_figures/03_diversity/fig3_draft/match_commercial.py     (first; caches descriptors)
-    .venv_isaacsim/bin/python plot_figures/03_diversity/fig3_draft/plot.py [--gen G]
+    episodes and >= min(MIN_GPE, 0.6 x the best of its finger count) goals/ep; greedy: start from the best cell, then
+    unseen finger counts first, max-min Hamming distance over the six niche axes, ties by goals/ep; <= 2 per finger
+    count; N_OURS picks.
+(b) fig3b_closest: each of the 8 calibrated commercial hands (top row), its closest evolved design and its closest
+    evolved design with >= 10 goals/ep (match_commercial.py: finger-by-finger base + tip layout, scale-free, same finger
+    count). data/fig3b_matches.csv.
+
+Renderer: Blender (render_fig3.py: one look, one camera distance = one scale for every hand; vendor colours for the
+commercial hands, joint-kind colours for ours) when renders/ has every hand; the matplotlib fallback (collision geometry
+for ours, VISUAL meshes for the vendors, palm face-on, one scale) is always written too, as *_mpl.{png,pdf}.
+    .venv_isaacsim/bin/python plot_figures/03_diversity/fig3_draft/match_commercial.py      # 1. matches (cached)
+    .venv_isaacsim/bin/python plot_figures/03_diversity/fig3_draft/plot.py --list-only      # 2. data/ + render list
+    experiments/04dec_hand_renders/.venv_bpy/bin/python plot_figures/03_diversity/fig3_draft/render_fig3.py   # 3. renders
+    .venv_isaacsim/bin/python plot_figures/03_diversity/fig3_draft/plot.py                  # 4. figures
 """
 from __future__ import annotations
 
@@ -21,7 +27,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 import hand_geom as HG  # noqa: E402
-R = HG.R; DATA = R / "plot_figures/data/v15/ours_map_elites/niches"
+R = HG.R; DATA = R / "plot_figures/data/v15/ours_map_elites/niches"; REN = HERE / "renders"
 import matplotlib; matplotlib.use("Agg")  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 import paper_style as ps  # noqa: E402
@@ -35,10 +41,8 @@ PREH_W = {"curl": "curl joints", "balanced": "balanced joints", "steer": "steeri
 BASE_W = {"kn1dof": "1-DOF bases", "knFA": "FA knuckles", "knAF": "AF knuckles"}
 
 
-def label(r, g=None):
-    g = float(r["best_goals_per_episode"]) if g is None else g
-    return (f"{r['fingers']} fingers, {SPREAD_W[r['spread']]}\n{IDENT_W[r['identity']].split()[0]}, {PREH_W[r['prehension']].split()[0]}, "
-            f"{r['size']}, {BASE_W[r['base']]}\n{g:.1f} goals/ep")
+def short_label(r):
+    return f"{r['fingers']} fingers · {SPREAD_W[r['spread']]}\n{float(r['best_goals_per_episode']):.1f} goals/ep"
 
 
 def select_diverse(rows):
@@ -54,14 +58,78 @@ def select_diverse(rows):
         pool = [r for r in cand if r not in picks and nf[r["fingers"]] < PER_F]
         if not pool:
             break
-        # max-min Hamming distance; unseen finger counts first; then goals/ep
         sc = lambda r: (nf[r["fingers"]] == 0, min(sum(r[a] != p[a] for a in AXES) for p in picks), float(r["best_goals_per_episode"]))  # noqa: E731
         picks.append(max(pool, key=sc))
     return sorted(picks, key=lambda r: (-int(r["fingers"]), -float(r["best_goals_per_episode"]))), len(cand)
 
 
-def spec_of(r, k="best"):
-    return str(DATA / r[f"{k}_urdf"])[: -len(".urdf")] + ".spec.json"
+def spec_of(r):
+    return str(DATA / r["best_urdf"])[: -len(".urdf")] + ".spec.json"
+
+
+def urdf_of_spec(spec):
+    return str(R / spec if not spec.startswith("/") else spec)[: -len(".spec.json")] + ".urdf"
+
+
+# ------------------------------------------------------------------ data
+def build_data(G, rows):
+    picks, ncand = select_diverse(rows)
+    keys = ["cell", "label", "fingers", "identity", "spread", "prehension", "size", "base", "best_id", "best_goals_per_episode",
+            "best_episodes", "best_label_gen", "best_motors"]
+    with open(HERE / "data/fig3a_selection.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=keys + ["figure_label", "urdf"]); w.writeheader()      # urdf: absolute
+        for r in picks:
+            w.writerow({**{k: r[k] for k in keys}, "figure_label": short_label(r).replace("\n", " | "), "urdf": str(DATA / r["best_urdf"])})
+    print(f"(a) {ncand} candidate cells; picks:")
+    for r in picks:
+        print("   ", r["cell"], r["best_goals_per_episode"], r["best_id"])
+    M = json.load(open(HERE / f"data/match_commercial_gen{G}.json"))
+    out = []
+    for n in HG.COMMERCIAL:
+        h = M["hands"][n]
+        for kind, e in (("closest", h["nearest"][0]), ("closest_strong", h["nearest_strong"]), ("closest_competent", h["nearest_competent"]),
+                        ("closest_in_archive", h["nearest_in_archive"])):
+            out.append(dict(commercial=n, kind=kind, id=e["id"], dist=e["dist"], goals_per_episode=e["goals"], label_gen=e["label_gen"],
+                            cell=e["cell"], in_archive=e["in_archive"], spec=e["spec"], urdf=urdf_of_spec(e["spec"]),
+                            closest_commercial=h["closest_commercial"][1] if h["closest_commercial"] else "",
+                            closest_commercial_dist=h["closest_commercial"][0] if h["closest_commercial"] else "",
+                            dist_median_population=h["dist_quantiles_0_1_10_50pct"][3]))
+    with open(HERE / "data/fig3b_matches.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
+    rl = [dict(name=f"cm_{n}", urdf=HG.commercial_urdf(n), colours="vendor") for n in HG.COMMERCIAL]
+    rl += [dict(name=r["best_id"], urdf=str(DATA / r["best_urdf"]), colours="jointkind") for r in picks]
+    rl += [dict(name=o["id"], urdf=o["urdf"], colours="jointkind") for o in out if o["kind"] in ("closest", "closest_strong")]
+    seen, uniq = set(), []
+    for r in rl:
+        if r["name"] not in seen:
+            seen.add(r["name"]); uniq.append(r)
+    with open(HERE / "data/render_list.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["name", "urdf", "colours"]); w.writeheader(); w.writerows(uniq)
+    return picks, M
+
+
+# ------------------------------------------------------------------ panels
+class Blender:
+    """Draw a render: every PNG has the same resolution and camera distance, so equal-size axes = one scale."""
+    tag = ""
+
+    def __init__(self, names):
+        from PIL import Image
+        self.im = {n: np.asarray(Image.open(REN / f"{n}.png")) for n in names}
+
+    def draw(self, ax, name, colour, title, fontsize):
+        ax.imshow(self.im[name]); ax.axis("off"); ax.set_title(title, fontsize=fontsize, pad=1)
+
+
+class Mpl:
+    tag = "_mpl"
+
+    def __init__(self, items):        # name -> (spec, is_commercial)
+        self.T = {n: HG.hand_triangles(s, visual=c) for n, (s, c) in items.items()}
+        self.lim = HG.common_lim(self.T.values())
+
+    def draw(self, ax, name, colour, title, fontsize):
+        HG.draw(ax, self.T[name], colour, self.lim, title, fontsize=fontsize)
 
 
 def block_title(fig, axs, text, y):
@@ -69,86 +137,65 @@ def block_title(fig, axs, text, y):
     fig.text((x0 + x1) / 2, y, text, ha="center", va="top", fontsize=8, weight="bold")
 
 
-def fig_a(G, rows):
-    picks, ncand = select_diverse(rows)
-    with open(HERE / "data/fig3a_selection.csv", "w", newline="") as f:
-        keys = ["cell", "label", "fingers", "identity", "spread", "prehension", "size", "base", "best_id", "best_goals_per_episode",
-                "best_episodes", "best_label_gen", "best_motors", "best_urdf"]
-        w = csv.DictWriter(f, fieldnames=keys + ["urdf_path"]); w.writeheader()
-        for r in picks:
-            w.writerow({**{k: r[k] for k in keys}, "urdf_path": f"plot_figures/data/v15/ours_map_elites/niches/{r['best_urdf']}"})
-    print(f"(a) {ncand} candidate cells; picks:"); [print("   ", r["cell"], r["best_goals_per_episode"], r["best_id"]) for r in picks]
-    T = {n: HG.hand_triangles(HG.commercial_spec(n)) for n in HUMAN}
-    T.update({r["best_id"]: HG.hand_triangles(spec_of(r)) for r in picks})
-    lim = HG.common_lim(T.values())
+def fig_a(G, picks, Rr):
     ps.configure(scale=1.0)
     nc = (len(picks) + 1) // 2
-    fig = plt.figure(figsize=(ps.TEXT_WIDTH, 2.9))
-    gs = fig.add_gridspec(2, 2 + 1 + nc, width_ratios=[1, 1, 0.22] + [1] * nc, wspace=0.05, hspace=0.22)
+    fig = plt.figure(figsize=(ps.TEXT_WIDTH, 3.0))
+    gs = fig.add_gridspec(2, 2 + 1 + nc, width_ratios=[1, 1, 0.15] + [1] * nc, wspace=0.04, hspace=0.18, top=0.9, bottom=0.07)
     hax = [fig.add_subplot(gs[i // 2, i % 2]) for i in range(4)]
     oax = [fig.add_subplot(gs[i // nc, 3 + i % nc]) for i in range(len(picks))]
     for a, n in zip(hax, HUMAN):
-        HG.draw(a, T[n], ps.COLORS["foil"], lim, n, fontsize=6.5)
+        Rr.draw(a, f"cm_{n}", ps.COLORS["foil"], n, 6.5)
     for a, r in zip(oax, picks):
-        HG.draw(a, T[r["best_id"]], ps.COLORS["hero"], lim, label(r), fontsize=4.8)
+        Rr.draw(a, r["best_id"], ps.COLORS["hero"], short_label(r), 5.5)
     block_title(fig, hax, "Human-like commercial hands", 0.995); block_title(fig, oax, "Evolved hands from diverse niches (ours)", 0.995)
-    fig.text(0.5, 0.0, f"All hands at rest, palm face-on, same scale. Ours: best design of its niche in v15 MAP-Elites (gen {G}), "
-             "goals / episode (cap 50).", ha="center", va="bottom", fontsize=6, color=ps.COLORS["muted_ink"])
-    HG.save(fig, HERE / "fig3a_diversity")
-    plt.close(fig)
+    fig.text(0.5, 0.0, f"All hands at one scale. Ours: the best design of its niche in v15 MAP-Elites (gen {G}), goals / episode "
+             "(cap 50); full niches in data/fig3a_selection.csv.", ha="center", va="bottom", fontsize=5.5, color=ps.COLORS["muted_ink"])
+    HG.save(fig, HERE / f"fig3a_diversity{Rr.tag}"); plt.close(fig)
 
 
-def fig_b(G):
-    M = json.load(open(HERE / f"data/match_commercial_gen{G}.json"))
+def fig_b(G, M, Rr):
     names = list(HG.COMMERCIAL)
-    rows_out = []
-    for n in names:
-        h = M["hands"][n]
-        for kind, e in (("closest", h["nearest"][0]), ("closest_strong", h["nearest_strong"]), ("closest_competent", h["nearest_competent"]),
-                        ("closest_in_archive", h["nearest_in_archive"])):
-            rows_out.append(dict(commercial=n, kind=kind, id=e["id"], dist=e["dist"], goals_per_episode=e["goals"], label_gen=e["label_gen"],
-                                 cell=e["cell"], in_archive=e["in_archive"], spec=e["spec"], closest_commercial=h["closest_commercial"][1] if h["closest_commercial"] else "",
-                                 closest_commercial_dist=h["closest_commercial"][0] if h["closest_commercial"] else "",
-                                 dist_median_population=h["dist_quantiles_0_1_10_50pct"][3]))
-    with open(HERE / "data/fig3b_matches.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows_out[0])); w.writeheader(); w.writerows(rows_out)
-    T = {}
-    for n in names:
-        T[n] = HG.hand_triangles(HG.commercial_spec(n))
-        for kind in ("nearest", "nearest_strong"):
-            e = M["hands"][n][kind] if kind != "nearest" else M["hands"][n]["nearest"][0]
-            T[(n, kind)] = HG.hand_triangles(e["spec"])
-    lim = HG.common_lim(T.values())
     ps.configure(scale=1.0)
-    fig, axes = plt.subplots(3, len(names), figsize=(ps.TEXT_WIDTH, 4.2), gridspec_kw=dict(wspace=0.03, hspace=0.42))
+    fig, axes = plt.subplots(3, len(names), figsize=(ps.TEXT_WIDTH, 3.4), gridspec_kw=dict(wspace=0.03, hspace=0.3, top=0.93, bottom=0.08))
     for j, n in enumerate(names):
         h = M["hands"][n]
-        HG.draw(axes[0, j], T[n], ps.COLORS["foil"], lim, f"{n}\n({h['fingers']} fingers)", fontsize=6.5)
-        for i, kind in ((1, "nearest"), (2, "nearest_strong")):
-            e = h["nearest"][0] if kind == "nearest" else h[kind]
-            HG.draw(axes[i, j], T[(n, kind)], ps.COLORS["hero"], lim, f"d = {e['dist']:.2f}\n{e['goals']:.1f} goals/ep", fontsize=5.5)
-    for i, lab in enumerate(["Commercial", "Closest\nevolved", "Closest with\n>= 10 goals/ep"]):
-        axes[i, 0].text(-0.06, 0.5, lab, transform=axes[i, 0].transAxes, ha="right", va="center", fontsize=6.5, weight="bold")
+        Rr.draw(axes[0, j], f"cm_{n}", ps.COLORS["foil"], f"{n} ({h['fingers']} fingers)", 6)
+        for i, e in ((1, h["nearest"][0]), (2, h["nearest_strong"])):
+            Rr.draw(axes[i, j], e["id"], ps.COLORS["hero"], f"d = {e['dist']:.2f} · {e['goals']:.1f} goals/ep", 5.2)
+    for i, lab in enumerate(["Commercial", "Closest\nevolved", "Closest with\n≥ 10 goals/ep"]):
+        axes[i, 0].text(-0.05, 0.5, lab, transform=axes[i, 0].transAxes, ha="right", va="center", fontsize=6.5, weight="bold")
     btw = M["between_commercial"]
-    fig.text(0.5, 0.0, f"d: mean per-finger distance of base + tip positions (scale-free, Hungarian-paired, same finger count) over "
-             f"{M['population']:,} designs trained in v15 gens 0-{G}. For reference, LEAP-Allegro d = {btw['LEAP']['Allegro']:.2f}, "
-             f"Wuji-SHARPA {btw['Wuji']['SHARPA']:.2f}.", ha="center", va="bottom", fontsize=5.5, color=ps.COLORS["muted_ink"], wrap=True)
-    HG.save(fig, HERE / "fig3b_closest")
-    plt.close(fig)
+    fig.text(0.5, 0.0, f"d: mean per-finger distance of base + tip positions (scale-free, same finger count, fingers paired one-to-one) "
+             f"over {M['population']:,} designs trained in v15 gens 0-{G}. For reference, LEAP-Allegro d = {btw['LEAP']['Allegro']:.2f}, "
+             f"Wuji-SHARPA {btw['Wuji']['SHARPA']:.2f}.", ha="center", va="bottom", fontsize=5, color=ps.COLORS["muted_ink"])
+    HG.save(fig, HERE / f"fig3b_closest{Rr.tag}"); plt.close(fig)
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--gen", type=int); ap.add_argument("--only", choices=["a", "b"])
+    ap = argparse.ArgumentParser(); ap.add_argument("--gen", type=int); ap.add_argument("--list-only", action="store_true")
+    ap.add_argument("--no-mpl", action="store_true")
     a = ap.parse_args()
     G = a.gen if a.gen is not None else max(int(p.stem.split("gen")[1]) for p in DATA.glob("niches_gen*.csv"))
     rows = [r for r in csv.DictReader(open(DATA / f"niches_gen{G}.csv")) if r["best_id"]]
     for r in rows:
         r["fingers"] = int(r["fingers"])
     (HERE / "data").mkdir(exist_ok=True)
-    if a.only != "b":
-        fig_a(G, rows)
-    if a.only != "a":
-        fig_b(G)
+    picks, M = build_data(G, rows)
+    if a.list_only:
+        return
+    names = [r["name"] for r in csv.DictReader(open(HERE / "data/render_list.csv"))]
+    if all((REN / f"{n}.png").exists() for n in names):
+        B = Blender(names); fig_a(G, picks, B); fig_b(G, M, B)
+    else:
+        print("renders/ incomplete: run render_fig3.py for the Blender version", [n for n in names if not (REN / f"{n}.png").exists()][:5])
+    if not a.no_mpl:
+        items = {f"cm_{n}": (HG.commercial_spec(n), True) for n in HG.COMMERCIAL}
+        items.update({r["best_id"]: (spec_of(r), False) for r in picks})
+        for n in HG.COMMERCIAL:
+            for e in (M["hands"][n]["nearest"][0], M["hands"][n]["nearest_strong"]):
+                items[e["id"]] = (e["spec"], False)
+        P = Mpl(items); fig_a(G, picks, P); fig_b(G, M, P)
 
 
 if __name__ == "__main__":

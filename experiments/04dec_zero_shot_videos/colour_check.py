@@ -32,7 +32,7 @@ def ours(h: str) -> Path:
     rp = Replay(npz); Z = rp.Z
     T = len(Z["t"]); s = T // 3
     top = float(Z["table_top"])
-    bl.setup_scene(preset="fast", resolution=(1000, 1000), table="tslot", table_z=top, light_target=(0, 0, top + 0.08))
+    bl.setup_scene(preset="fast", resolution=(1000, 1000), table="matte", table_z=top, light_target=(0, 0, top + 0.08))
     rob = bl.add_urdf(rp.urdf, colours="vendor"); rob.set_link_poses(rp.link_poses(s))
     L, D = float(Z["pen_length"]), float(Z["pen_diameter"])
     pen = box_obj("pen", (L, D, D), PEN_HEX); bl.set_pose(pen, bl.pose_matrix(Z["pen_pos"][s], Z["pen_quat"][s]))
@@ -42,7 +42,7 @@ def ours(h: str) -> Path:
 
 def vendor(h: str) -> Path:
     urdf = next(u for u in VENDOR_URDF[VNAME.get(h, h)] if u.exists())
-    bl.setup_scene(preset="fast", resolution=(1000, 1000), table="tslot", table_z=0.0, light_target=(0, 0, 0.1))
+    bl.setup_scene(preset="fast", resolution=(1000, 1000), table="matte", table_z=0.0, light_target=(0, 0, 0.1))
     kin = bl.Hand(urdf)
     up, fw = kin.palm_frame()
     Rw = np.eye(4); Rw[:3, :3] = np.stack([np.cross(-up, fw), fw, -up]); Rw[:3, 3] = [0, 0, 0.16]
