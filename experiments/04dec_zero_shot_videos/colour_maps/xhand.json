@@ -1,0 +1,116 @@
+{
+ "left_hand_link": {
+  "rgba": "0.0549 0.0549 0.0627 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_hand_link",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/xhand/vendor_left/meshes/left_hand_link.STL"
+ },
+ "left_hand_ee_link": {
+  "rgba": "0.0549 0.0549 0.0627 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_hand_ee_link",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/xhand/vendor_left/meshes/left_hand_ee_link.STL"
+ },
+ "left_hand_thumb_bend_link": {
+  "rgba": "0.0549 0.0549 0.0627 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_hand_thumb_bend_link",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/xhand/vendor_left/meshes/left_hand_thumb_bend_link.STL"
+ },
+ "left_hand_thumb_rota_link1": {
+  "rgba": "0.0549 0.0549 0.0627 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_hand_thumb_rota_link1",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/xhand/vendor_left/meshes/left_hand_thumb_rota_link1.STL"
+ },
+ "left_hand_thumb_rota_link2": {
+  "rgba": "0.0549 0.0549 0.0627 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_hand_thumb_rota_link2",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/xhand/vendor_left/meshes/left_hand_thumb_rota_link2.STL"
+ },
+ "left_hand_thumb_rota_tip": {
+  "rgba": "0.0549 0.0549 0.0627 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_hand_thumb_rota_tip",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/xhand/vendor_left/meshes/left_hand_thumb_rota_tip.STL"
+ },
+ "left_hand_index_bend_link": {
+  "rgba": "0.0549 0.0549 0.0627 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_hand_index_bend_link",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/xhand/vendor_left/meshes/left_hand_index_bend_link.STL"
+ },
+ "left_hand_index_rota_link1": {
+  "rgba": "0.0549 0.0549 0.0627 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_hand_index_rota_link1",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/xhand/vendor_left/meshes/left_hand_index_rota_link1.STL"
+ },
+ "left_hand_index_rota_link2": {
+  "rgba": "0.0549 0.0549 0.0627 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_hand_index_rota_link2",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/xhand/vendor_left/meshes/left_hand_index_rota_link2.STL"
+ },
+ "left_hand_index_rota_tip": {
+  "rgba": "0.0549 0.0549 0.0627 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_hand_index_rota_tip",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/xhand/vendor_left/meshes/left_hand_index_rota_tip.STL"
+ },
+ "left_hand_mid_link1": {
+  "rgba": "0.0549 0.0549 0.0627 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_hand_mid_link1",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/xhand/vendor_left/meshes/left_hand_mid_link1.STL"
+ },
+ "left_hand_mid_link2": {
+  "rgba": "0.0549 0.0549 0.0627 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_hand_mid_link2",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/xhand/vendor_left/meshes/left_hand_mid_link2.STL"
+ },
+ "left_hand_mid_tip": {
+  "rgba": "0.0549 0.0549 0.0627 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_hand_mid_tip",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/xhand/vendor_left/meshes/left_hand_mid_tip.STL"
+ },
+ "left_hand_ring_link1": {
+  "rgba": "0.0549 0.0549 0.0627 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_hand_ring_link1",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/xhand/vendor_left/meshes/left_hand_ring_link1.STL"
+ },
+ "left_hand_ring_link2": {
+  "rgba": "0.0549 0.0549 0.0627 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_hand_ring_link2",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/xhand/vendor_left/meshes/left_hand_ring_link2.STL"
+ },
+ "left_hand_ring_tip": {
+  "rgba": "0.0549 0.0549 0.0627 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_hand_ring_tip",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/xhand/vendor_left/meshes/left_hand_ring_tip.STL"
+ },
+ "left_hand_pinky_link1": {
+  "rgba": "0.0549 0.0549 0.0627 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_hand_pinky_link1",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/xhand/vendor_left/meshes/left_hand_pinky_link1.STL"
+ },
+ "left_hand_pinky_link2": {
+  "rgba": "0.0549 0.0549 0.0627 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_hand_pinky_link2",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/xhand/vendor_left/meshes/left_hand_pinky_link2.STL"
+ },
+ "left_hand_pinky_tip": {
+  "rgba": "0.0549 0.0549 0.0627 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_hand_pinky_tip",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/xhand/vendor_left/meshes/left_hand_pinky_tip.STL"
+ }
+}

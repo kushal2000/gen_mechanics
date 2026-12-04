@@ -1,0 +1,158 @@
+{
+ "ll_dg_palm": {
+  "rgba": "0.2 0.2 0.17 1",
+  "source": "dae ll_dg_palm.dae {'1 1 1 1': 3203, '0.2 0.2 0.17 1': 4420, '0.8 0.8 0.8 1': 3642}",
+  "link": "ll_dg_palm",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_palm.stl"
+ },
+ "ll_dg_1_1": {
+  "rgba": "0.2 0.2 0.17 1",
+  "source": "dae ll_dg_1_1.dae {'0.2 0.2 0.17 1': 3129}",
+  "link": "ll_dg_1_1",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_1_1.stl"
+ },
+ "ll_dg_1_2": {
+  "rgba": "0.2 0.2 0.17 1",
+  "source": "dae ll_dg_1_2.dae {'0.2 0.2 0.17 1': 4192}",
+  "link": "ll_dg_1_2",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_1_2.stl"
+ },
+ "ll_dg_1_3": {
+  "rgba": "0.2 0.2 0.17 1",
+  "source": "dae ll_dg_1_3.dae {'0.2 0.2 0.17 1': 3158}",
+  "link": "ll_dg_1_3",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_1_3.stl"
+ },
+ "ll_dg_1_4": {
+  "rgba": "0.2 0.2 0.17 1",
+  "source": "dae ll_dg_1_4.dae {'0.2 0.2 0.17 1': 2014}",
+  "link": "ll_dg_1_4",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_1_4.stl"
+ },
+ "ll_dg_1_tip": {
+  "rgba": "0.8 0.8 0.8 1",
+  "source": "dae ll_dg_1_tip.dae {'0.8 0.8 0.8 1': 2620}",
+  "link": "ll_dg_1_tip",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_1_tip.stl"
+ },
+ "ll_dg_2_1": {
+  "rgba": "0.2 0.2 0.17 1",
+  "source": "dae ll_dg_2_1.dae {'0.2 0.2 0.17 1': 3510, '1 1 1 1': 1258}",
+  "link": "ll_dg_2_1",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_2_1.stl"
+ },
+ "ll_dg_2_2": {
+  "rgba": "0.2 0.2 0.17 1",
+  "source": "dae ll_dg_2_2.dae {'0.2 0.2 0.17 1': 3158}",
+  "link": "ll_dg_2_2",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_2_2.stl"
+ },
+ "ll_dg_2_3": {
+  "rgba": "0.2 0.2 0.17 1",
+  "source": "dae ll_dg_2_3.dae {'0.2 0.2 0.17 1': 3158}",
+  "link": "ll_dg_2_3",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_2_3.stl"
+ },
+ "ll_dg_2_4": {
+  "rgba": "0.2 0.2 0.17 1",
+  "source": "dae ll_dg_2_4.dae {'0.2 0.2 0.17 1': 2727}",
+  "link": "ll_dg_2_4",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_2_4.stl"
+ },
+ "ll_dg_2_tip": {
+  "rgba": "0.8 0.8 0.8 1",
+  "source": "dae ll_dg_2_tip.dae {'0.8 0.8 0.8 1': 2620}",
+  "link": "ll_dg_2_tip",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_2_tip.stl"
+ },
+ "ll_dg_3_1": {
+  "rgba": "0.2 0.2 0.17 1",
+  "source": "dae ll_dg_3_1.dae {'0.2 0.2 0.17 1': 3517, '1 1 1 1': 1281}",
+  "link": "ll_dg_3_1",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_3_1.stl"
+ },
+ "ll_dg_3_2": {
+  "rgba": "0.2 0.2 0.17 1",
+  "source": "dae ll_dg_3_2.dae {'0.2 0.2 0.17 1': 3158}",
+  "link": "ll_dg_3_2",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_3_2.stl"
+ },
+ "ll_dg_3_3": {
+  "rgba": "0.2 0.2 0.17 1",
+  "source": "dae ll_dg_3_3.dae {'0.2 0.2 0.17 1': 3158}",
+  "link": "ll_dg_3_3",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_3_3.stl"
+ },
+ "ll_dg_3_4": {
+  "rgba": "0.2 0.2 0.17 1",
+  "source": "dae ll_dg_3_4.dae {'0.2 0.2 0.17 1': 2727}",
+  "link": "ll_dg_3_4",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_3_4.stl"
+ },
+ "ll_dg_3_tip": {
+  "rgba": "0.8 0.8 0.8 1",
+  "source": "dae ll_dg_3_tip.dae {'0.8 0.8 0.8 1': 2620}",
+  "link": "ll_dg_3_tip",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_3_tip.stl"
+ },
+ "ll_dg_4_1": {
+  "rgba": "0.2 0.2 0.17 1",
+  "source": "dae ll_dg_4_1.dae {'0.2 0.2 0.17 1': 3516, '1 1 1 1': 1244}",
+  "link": "ll_dg_4_1",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_4_1.stl"
+ },
+ "ll_dg_4_2": {
+  "rgba": "0.2 0.2 0.17 1",
+  "source": "dae ll_dg_4_2.dae {'0.2 0.2 0.17 1': 3158}",
+  "link": "ll_dg_4_2",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_4_2.stl"
+ },
+ "ll_dg_4_3": {
+  "rgba": "0.2 0.2 0.17 1",
+  "source": "dae ll_dg_4_3.dae {'0.2 0.2 0.17 1': 3158}",
+  "link": "ll_dg_4_3",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_4_3.stl"
+ },
+ "ll_dg_4_4": {
+  "rgba": "0.2 0.2 0.17 1",
+  "source": "dae ll_dg_4_4.dae {'0.2 0.2 0.17 1': 2727}",
+  "link": "ll_dg_4_4",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_4_4.stl"
+ },
+ "ll_dg_4_tip": {
+  "rgba": "0.8 0.8 0.8 1",
+  "source": "dae ll_dg_4_tip.dae {'0.8 0.8 0.8 1': 2620}",
+  "link": "ll_dg_4_tip",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_4_tip.stl"
+ },
+ "ll_dg_5_1": {
+  "rgba": "0.2 0.2 0.17 1",
+  "source": "dae ll_dg_5_1.dae {'0.2 0.2 0.17 1': 3110, '1 1 1 1': 1694}",
+  "link": "ll_dg_5_1",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_5_1.stl"
+ },
+ "ll_dg_5_2": {
+  "rgba": "0.2 0.2 0.17 1",
+  "source": "dae ll_dg_5_2.dae {'0.2 0.2 0.17 1': 4192}",
+  "link": "ll_dg_5_2",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_5_2.stl"
+ },
+ "ll_dg_5_3": {
+  "rgba": "0.2 0.2 0.17 1",
+  "source": "dae ll_dg_5_3.dae {'0.2 0.2 0.17 1': 3158}",
+  "link": "ll_dg_5_3",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_5_3.stl"
+ },
+ "ll_dg_5_4": {
+  "rgba": "0.2 0.2 0.17 1",
+  "source": "dae ll_dg_5_4.dae {'0.2 0.2 0.17 1': 2014}",
+  "link": "ll_dg_5_4",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_5_4.stl"
+ },
+ "ll_dg_5_tip": {
+  "rgba": "0.8 0.8 0.8 1",
+  "source": "dae ll_dg_5_tip.dae {'0.8 0.8 0.8 1': 2620}",
+  "link": "ll_dg_5_tip",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/tesollo/visual_stl/ll_dg_5_tip.stl"
+ }
+}

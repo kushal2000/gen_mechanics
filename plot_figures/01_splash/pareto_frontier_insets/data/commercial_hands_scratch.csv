@@ -1,0 +1,9 @@
+hand,motors,fingers,scratch_goals_per_episode,scratch_steps_B,urdf
+Wuji,20,5,46.12,2.964,assets/urdf/unified_dynamics_commercial_hands/wuji2/wuji2_left_canoncmount.urdf
+Allegro,16,4,45.62,4.866,assets/urdf/unified_dynamics_commercial_hands/allegro/allegro_left_canoncmount.urdf
+LEAP,16,4,44.54,4.021,assets/urdf/unified_dynamics_commercial_hands/leap/leap_left_canoncmount_abd30.urdf
+XHand,12,5,0.89,4.995,assets/urdf/unified_dynamics_commercial_hands/xhand/xhand_left_canoncmount.urdf
+Dex3,7,3,30.38,4.998,assets/urdf/unified_dynamics_commercial_hands/dex3/dex3_left_canoncmount.urdf
+Tesollo,20,5,43.99,4.329,assets/urdf/unified_dynamics_commercial_hands/tesollo/tesollo_left_canoncmount.urdf
+Shadow,22,5,44.03,3.192,assets/urdf/unified_dynamics_commercial_hands/shadow/shadow_left_canonmount.urdf
+SHARPA,22,5,45.35,5.001,assets/urdf/unified_dynamics_commercial_hands/sharpa/sharpa_left_canonmount.urdf

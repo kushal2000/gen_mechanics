@@ -1,0 +1,109 @@
+method,method_label,run,generation,role,hand,n_samples,goals_mean,goals_sd,goals_min,goals_max,share_with_goal_mean,envs_per_sample,samples
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,19,matched budget (gen 19 = baselines' final generation),wuji,4,3.0433,0.1386,2.9533,3.25,0.9875,300,base;orderrev;orderrot4/pos1;ordershuf
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,19,matched budget (gen 19 = baselines' final generation),allegro,4,1.5117,0.1048,1.4133,1.66,0.9042,300,base;orderrev;orderrot4/pos1;ordershuf
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,19,matched budget (gen 19 = baselines' final generation),leap,4,0.8467,0.0309,0.8033,0.8733,0.6842,300,base;orderrev;orderrot4/pos1;ordershuf
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,19,matched budget (gen 19 = baselines' final generation),xhand,4,0.3058,0.0341,0.2633,0.3367,0.2775,300,base;orderrev;orderrot4/pos1;ordershuf
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,19,matched budget (gen 19 = baselines' final generation),tesollo,4,1.1975,0.054,1.1233,1.25,0.8442,300,base;orderrev;orderrot4/pos1;ordershuf
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,19,matched budget (gen 19 = baselines' final generation),dex3,4,0.2217,0.0145,0.2,0.23,0.2183,300,base;orderrev;orderrot4/pos1;ordershuf
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,19,matched budget (gen 19 = baselines' final generation),shadow,4,1.8458,0.0387,1.8,1.8933,0.925,300,base;orderrev;orderrot4/pos1;ordershuf
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,19,matched budget (gen 19 = baselines' final generation),sharpa,4,0.7458,0.0191,0.7233,0.77,0.5583,300,base;orderrev;orderrot4/pos1;ordershuf
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,19,matched budget (gen 19 = baselines' final generation),ALL,4,1.2148,0.0273,1.1787,1.2442,0.6749,300,base;orderrev;orderrot4/pos1;ordershuf
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,25,"ours, latest evaluated generation",wuji,4,3.2042,0.1941,3.02,3.43,0.9958,300,base;orderrev;orderrot4;ordershuf
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,25,"ours, latest evaluated generation",allegro,4,1.1733,0.0213,1.1567,1.2033,0.8717,300,base;orderrev;orderrot4;ordershuf
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,25,"ours, latest evaluated generation",leap,4,0.8875,0.0235,0.8533,0.9067,0.6967,300,base;orderrev;orderrot4;ordershuf
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,25,"ours, latest evaluated generation",xhand,4,0.7925,0.0251,0.7633,0.8167,0.6983,300,base;orderrev;orderrot4;ordershuf
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,25,"ours, latest evaluated generation",tesollo,4,0.8108,0.0335,0.7667,0.84,0.66,300,base;orderrev;orderrot4;ordershuf
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,25,"ours, latest evaluated generation",dex3,4,0.1517,0.0299,0.11,0.18,0.1408,300,base;orderrev;orderrot4;ordershuf
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,25,"ours, latest evaluated generation",shadow,4,2.06,0.0747,1.95,2.1167,0.9733,300,base;orderrev;orderrot4;ordershuf
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,25,"ours, latest evaluated generation",sharpa,4,0.7008,0.0505,0.6367,0.76,0.3683,300,base;orderrev;orderrot4;ordershuf
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,25,"ours, latest evaluated generation",ALL,4,1.2226,0.0216,1.2037,1.2425,0.6756,300,base;orderrev;orderrot4;ordershuf
+hod,House of Dextra (no evolution),v15/noevo_xsec,19,final generation,wuji,4,0.7,0.0415,0.6633,0.7467,0.695,300,base/pos1;orderrev;orderrot4;ordershuf
+hod,House of Dextra (no evolution),v15/noevo_xsec,19,final generation,allegro,4,0.4767,0.0237,0.45,0.4967,0.475,300,base/pos1;orderrev;orderrot4;ordershuf
+hod,House of Dextra (no evolution),v15/noevo_xsec,19,final generation,leap,4,0.3258,0.0247,0.3033,0.3533,0.3258,300,base/pos1;orderrev;orderrot4;ordershuf
+hod,House of Dextra (no evolution),v15/noevo_xsec,19,final generation,xhand,4,0.1275,0.0157,0.1133,0.15,0.1275,300,base/pos1;orderrev;orderrot4;ordershuf
+hod,House of Dextra (no evolution),v15/noevo_xsec,19,final generation,tesollo,4,0.1275,0.0129,0.12,0.1467,0.1267,300,base/pos1;orderrev;orderrot4;ordershuf
+hod,House of Dextra (no evolution),v15/noevo_xsec,19,final generation,dex3,4,0.1133,0.0183,0.0867,0.1267,0.1133,300,base/pos1;orderrev;orderrot4;ordershuf
+hod,House of Dextra (no evolution),v15/noevo_xsec,19,final generation,shadow,4,0.41,0.0313,0.37,0.4433,0.4092,300,base/pos1;orderrev;orderrot4;ordershuf
+hod,House of Dextra (no evolution),v15/noevo_xsec,19,final generation,sharpa,4,0.0867,0.0125,0.0733,0.1033,0.0867,300,base/pos1;orderrev;orderrot4;ordershuf
+hod,House of Dextra (no evolution),v15/noevo_xsec,19,final generation,ALL,4,0.2959,0.003,0.2917,0.2979,0.2949,300,base/pos1;orderrev;orderrot4;ordershuf
+greedy,CoEvolve-greedy (no MAP-Elites),v15/noniche_greedy,19,final generation,wuji,4,0.0,0.0,0.0,0.0,0.0,300,base;orderrev/pos1;orderrot4/pos1;ordershuf/pos1
+greedy,CoEvolve-greedy (no MAP-Elites),v15/noniche_greedy,19,final generation,allegro,4,0.0033,0.0027,0.0,0.0067,0.0033,300,base;orderrev/pos1;orderrot4/pos1;ordershuf/pos1
+greedy,CoEvolve-greedy (no MAP-Elites),v15/noniche_greedy,19,final generation,leap,4,0.0,0.0,0.0,0.0,0.0,300,base;orderrev/pos1;orderrot4/pos1;ordershuf/pos1
+greedy,CoEvolve-greedy (no MAP-Elites),v15/noniche_greedy,19,final generation,xhand,4,0.0,0.0,0.0,0.0,0.0,300,base;orderrev/pos1;orderrot4/pos1;ordershuf/pos1
+greedy,CoEvolve-greedy (no MAP-Elites),v15/noniche_greedy,19,final generation,tesollo,4,0.0,0.0,0.0,0.0,0.0,300,base;orderrev/pos1;orderrot4/pos1;ordershuf/pos1
+greedy,CoEvolve-greedy (no MAP-Elites),v15/noniche_greedy,19,final generation,dex3,4,0.0,0.0,0.0,0.0,0.0,300,base;orderrev/pos1;orderrot4/pos1;ordershuf/pos1
+greedy,CoEvolve-greedy (no MAP-Elites),v15/noniche_greedy,19,final generation,shadow,4,0.0025,0.0032,0.0,0.0067,0.0025,300,base;orderrev/pos1;orderrot4/pos1;ordershuf/pos1
+greedy,CoEvolve-greedy (no MAP-Elites),v15/noniche_greedy,19,final generation,sharpa,4,0.0,0.0,0.0,0.0,0.0,300,base;orderrev/pos1;orderrot4/pos1;ordershuf/pos1
+greedy,CoEvolve-greedy (no MAP-Elites),v15/noniche_greedy,19,final generation,ALL,4,0.0007,0.0004,0.0004,0.0013,0.0007,300,base;orderrev/pos1;orderrot4/pos1;ordershuf/pos1
+lp,"MAP-Elites, learning-progress selection (ablation)",v15/evo_xsec_lp,23,latest evaluated generation (extra column),wuji,3,1.0133,0.0088,1.0033,1.02,0.9722,300,base;orderrev;ordershuf
+lp,"MAP-Elites, learning-progress selection (ablation)",v15/evo_xsec_lp,23,latest evaluated generation (extra column),allegro,3,0.6444,0.0077,0.64,0.6533,0.6144,300,base;orderrev;ordershuf
+lp,"MAP-Elites, learning-progress selection (ablation)",v15/evo_xsec_lp,23,latest evaluated generation (extra column),leap,3,0.4367,0.0306,0.41,0.47,0.4189,300,base;orderrev;ordershuf
+lp,"MAP-Elites, learning-progress selection (ablation)",v15/evo_xsec_lp,23,latest evaluated generation (extra column),xhand,3,0.1656,0.025,0.1367,0.18,0.1611,300,base;orderrev;ordershuf
+lp,"MAP-Elites, learning-progress selection (ablation)",v15/evo_xsec_lp,23,latest evaluated generation (extra column),tesollo,3,0.59,0.0291,0.5567,0.61,0.5756,300,base;orderrev;ordershuf
+lp,"MAP-Elites, learning-progress selection (ablation)",v15/evo_xsec_lp,23,latest evaluated generation (extra column),dex3,3,0.0733,0.0088,0.0667,0.0833,0.0733,300,base;orderrev;ordershuf
+lp,"MAP-Elites, learning-progress selection (ablation)",v15/evo_xsec_lp,23,latest evaluated generation (extra column),shadow,3,0.9122,0.015,0.8967,0.9267,0.8767,300,base;orderrev;ordershuf
+lp,"MAP-Elites, learning-progress selection (ablation)",v15/evo_xsec_lp,23,latest evaluated generation (extra column),sharpa,3,0.6522,0.0246,0.6333,0.68,0.6389,300,base;orderrev;ordershuf
+lp,"MAP-Elites, learning-progress selection (ablation)",v15/evo_xsec_lp,23,latest evaluated generation (extra column),ALL,3,0.561,0.0085,0.5525,0.5696,0.5414,300,base;orderrev;ordershuf
+v16,v16 MAP-Elites (+ finger-shell randomisation),v16/evo_shell_motor,23,latest evaluated generation (extra column),wuji,4,7.7675,0.6468,7.0733,8.33,0.9967,300,base;base/pos1;orderrev/pos1;ordershuf/pos1
+v16,v16 MAP-Elites (+ finger-shell randomisation),v16/evo_shell_motor,23,latest evaluated generation (extra column),allegro,4,1.19,0.0719,1.1133,1.28,0.86,300,base;base/pos1;orderrev/pos1;ordershuf/pos1
+v16,v16 MAP-Elites (+ finger-shell randomisation),v16/evo_shell_motor,23,latest evaluated generation (extra column),leap,4,1.2542,0.0232,1.2333,1.2867,0.8258,300,base;base/pos1;orderrev/pos1;ordershuf/pos1
+v16,v16 MAP-Elites (+ finger-shell randomisation),v16/evo_shell_motor,23,latest evaluated generation (extra column),xhand,4,1.3392,0.0304,1.3067,1.3667,0.8625,300,base;base/pos1;orderrev/pos1;ordershuf/pos1
+v16,v16 MAP-Elites (+ finger-shell randomisation),v16/evo_shell_motor,23,latest evaluated generation (extra column),tesollo,4,1.2358,0.0171,1.2167,1.2533,0.8542,300,base;base/pos1;orderrev/pos1;ordershuf/pos1
+v16,v16 MAP-Elites (+ finger-shell randomisation),v16/evo_shell_motor,23,latest evaluated generation (extra column),dex3,4,0.3942,0.0179,0.3767,0.4167,0.3717,300,base;base/pos1;orderrev/pos1;ordershuf/pos1
+v16,v16 MAP-Elites (+ finger-shell randomisation),v16/evo_shell_motor,23,latest evaluated generation (extra column),shadow,4,2.3758,0.1871,2.1233,2.56,0.9675,300,base;base/pos1;orderrev/pos1;ordershuf/pos1
+v16,v16 MAP-Elites (+ finger-shell randomisation),v16/evo_shell_motor,23,latest evaluated generation (extra column),sharpa,4,1.5042,0.1872,1.3733,1.7767,0.6767,300,base;base/pos1;orderrev/pos1;ordershuf/pos1
+v16,v16 MAP-Elites (+ finger-shell randomisation),v16/evo_shell_motor,23,latest evaluated generation (extra column),ALL,4,2.1326,0.085,2.0525,2.2067,0.8019,300,base;base/pos1;orderrev/pos1;ordershuf/pos1
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,17-19,3-gen window ending at the matched-budget gen,wuji,3,3.6578,0.6491,3.0433,4.3367,0.9881,300,"generations 17,18,19"
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,17-19,3-gen window ending at the matched-budget gen,allegro,3,1.4194,0.1729,1.22,1.5267,0.8514,300,"generations 17,18,19"
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,17-19,3-gen window ending at the matched-budget gen,leap,3,0.7922,0.0914,0.6867,0.8467,0.6447,300,"generations 17,18,19"
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,17-19,3-gen window ending at the matched-budget gen,xhand,3,0.2808,0.1598,0.11,0.4267,0.2647,300,"generations 17,18,19"
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,17-19,3-gen window ending at the matched-budget gen,tesollo,3,0.9247,0.25,0.7067,1.1975,0.6969,300,"generations 17,18,19"
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,17-19,3-gen window ending at the matched-budget gen,dex3,3,0.2139,0.0703,0.14,0.28,0.2039,300,"generations 17,18,19"
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,17-19,3-gen window ending at the matched-budget gen,shadow,3,2.0164,0.1704,1.8458,2.1867,0.9461,300,"generations 17,18,19"
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,17-19,3-gen window ending at the matched-budget gen,sharpa,3,0.6753,0.12,0.5367,0.7458,0.4839,300,"generations 17,18,19"
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,17-19,3-gen window ending at the matched-budget gen,ALL,3,1.2476,0.0666,1.2037,1.3242,0.635,300,"generations 17,18,19"
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,23-25,3-gen window ending at ours' latest,wuji,3,4.1255,1.5429,3.2042,5.9067,0.9908,300,"generations 23,24,25"
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,23-25,3-gen window ending at ours' latest,allegro,3,1.4089,0.3066,1.1733,1.7556,0.8957,300,"generations 23,24,25"
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,23-25,3-gen window ending at ours' latest,leap,3,0.9425,0.1712,0.8056,1.1344,0.7141,300,"generations 23,24,25"
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,23-25,3-gen window ending at ours' latest,xhand,3,0.7042,0.1644,0.5144,0.8056,0.635,300,"generations 23,24,25"
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,23-25,3-gen window ending at ours' latest,tesollo,3,1.0025,0.2796,0.8108,1.3233,0.7126,300,"generations 23,24,25"
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,23-25,3-gen window ending at ours' latest,dex3,3,0.1646,0.0621,0.11,0.2322,0.1577,300,"generations 23,24,25"
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,23-25,3-gen window ending at ours' latest,shadow,3,2.2822,0.212,2.06,2.4822,0.9763,300,"generations 23,24,25"
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,23-25,3-gen window ending at ours' latest,sharpa,3,1.3573,0.8478,0.7008,2.3144,0.5269,300,"generations 23,24,25"
+ours,Ours (v15 MAP-Elites),v15/evo_xsec,23-25,3-gen window ending at ours' latest,ALL,3,1.4985,0.3711,1.2226,1.9204,0.7011,300,"generations 23,24,25"
+hod,House of Dextra (no evolution),v15/noevo_xsec,17-19,3-gen window ending at the final gen,wuji,3,0.7144,0.0532,0.67,0.7733,0.705,300,"generations 17,18,19"
+hod,House of Dextra (no evolution),v15/noevo_xsec,17-19,3-gen window ending at the final gen,allegro,3,0.4544,0.0474,0.4,0.4867,0.4494,300,"generations 17,18,19"
+hod,House of Dextra (no evolution),v15/noevo_xsec,17-19,3-gen window ending at the final gen,leap,3,0.3686,0.0406,0.3258,0.4067,0.3653,300,"generations 17,18,19"
+hod,House of Dextra (no evolution),v15/noevo_xsec,17-19,3-gen window ending at the final gen,xhand,3,0.2125,0.1837,0.0867,0.4233,0.2092,300,"generations 17,18,19"
+hod,House of Dextra (no evolution),v15/noevo_xsec,17-19,3-gen window ending at the final gen,tesollo,3,0.1069,0.0378,0.0633,0.13,0.1056,300,"generations 17,18,19"
+hod,House of Dextra (no evolution),v15/noevo_xsec,17-19,3-gen window ending at the final gen,dex3,3,0.1322,0.0356,0.11,0.1733,0.1322,300,"generations 17,18,19"
+hod,House of Dextra (no evolution),v15/noevo_xsec,17-19,3-gen window ending at the final gen,shadow,3,0.3689,0.0375,0.3367,0.41,0.3686,300,"generations 17,18,19"
+hod,House of Dextra (no evolution),v15/noevo_xsec,17-19,3-gen window ending at the final gen,sharpa,3,0.0667,0.024,0.04,0.0867,0.0667,300,"generations 17,18,19"
+hod,House of Dextra (no evolution),v15/noevo_xsec,17-19,3-gen window ending at the final gen,ALL,3,0.3031,0.0471,0.26,0.3533,0.3002,300,"generations 17,18,19"
+greedy,CoEvolve-greedy (no MAP-Elites),v15/noniche_greedy,17-19,3-gen window ending at the final gen,wuji,3,0.0011,0.0019,0.0,0.0033,0.0011,300,"generations 17,18,19"
+greedy,CoEvolve-greedy (no MAP-Elites),v15/noniche_greedy,17-19,3-gen window ending at the final gen,allegro,3,0.0067,0.0088,0.0,0.0167,0.0067,300,"generations 17,18,19"
+greedy,CoEvolve-greedy (no MAP-Elites),v15/noniche_greedy,17-19,3-gen window ending at the final gen,leap,3,0.0,0.0,0.0,0.0,0.0,300,"generations 17,18,19"
+greedy,CoEvolve-greedy (no MAP-Elites),v15/noniche_greedy,17-19,3-gen window ending at the final gen,xhand,3,0.0,0.0,0.0,0.0,0.0,300,"generations 17,18,19"
+greedy,CoEvolve-greedy (no MAP-Elites),v15/noniche_greedy,17-19,3-gen window ending at the final gen,tesollo,3,0.0,0.0,0.0,0.0,0.0,300,"generations 17,18,19"
+greedy,CoEvolve-greedy (no MAP-Elites),v15/noniche_greedy,17-19,3-gen window ending at the final gen,dex3,3,0.0,0.0,0.0,0.0,0.0,300,"generations 17,18,19"
+greedy,CoEvolve-greedy (no MAP-Elites),v15/noniche_greedy,17-19,3-gen window ending at the final gen,shadow,3,0.0197,0.0157,0.0025,0.0333,0.0197,300,"generations 17,18,19"
+greedy,CoEvolve-greedy (no MAP-Elites),v15/noniche_greedy,17-19,3-gen window ending at the final gen,sharpa,3,0.0,0.0,0.0,0.0,0.0,300,"generations 17,18,19"
+greedy,CoEvolve-greedy (no MAP-Elites),v15/noniche_greedy,17-19,3-gen window ending at the final gen,ALL,3,0.0034,0.0028,0.0007,0.0063,0.0034,300,"generations 17,18,19"
+lp,"MAP-Elites, learning-progress selection (ablation)",v15/evo_xsec_lp,21-23,3-gen window ending at the latest,wuji,3,0.9933,0.02,0.9733,1.0133,0.9519,300,"generations 21,22,23"
+lp,"MAP-Elites, learning-progress selection (ablation)",v15/evo_xsec_lp,21-23,3-gen window ending at the latest,allegro,3,0.4593,0.1607,0.3567,0.6444,0.4437,300,"generations 21,22,23"
+lp,"MAP-Elites, learning-progress selection (ablation)",v15/evo_xsec_lp,21-23,3-gen window ending at the latest,leap,3,0.44,0.0451,0.3967,0.4867,0.4252,300,"generations 21,22,23"
+lp,"MAP-Elites, learning-progress selection (ablation)",v15/evo_xsec_lp,21-23,3-gen window ending at the latest,xhand,3,0.3619,0.1739,0.1656,0.4967,0.357,300,"generations 21,22,23"
+lp,"MAP-Elites, learning-progress selection (ablation)",v15/evo_xsec_lp,21-23,3-gen window ending at the latest,tesollo,3,0.4489,0.1452,0.3,0.59,0.4407,300,"generations 21,22,23"
+lp,"MAP-Elites, learning-progress selection (ablation)",v15/evo_xsec_lp,21-23,3-gen window ending at the latest,dex3,3,0.0856,0.0107,0.0733,0.0933,0.0844,300,"generations 21,22,23"
+lp,"MAP-Elites, learning-progress selection (ablation)",v15/evo_xsec_lp,21-23,3-gen window ending at the latest,shadow,3,0.7385,0.1935,0.53,0.9122,0.7144,300,"generations 21,22,23"
+lp,"MAP-Elites, learning-progress selection (ablation)",v15/evo_xsec_lp,21-23,3-gen window ending at the latest,sharpa,3,0.6163,0.0361,0.58,0.6522,0.603,300,"generations 21,22,23"
+lp,"MAP-Elites, learning-progress selection (ablation)",v15/evo_xsec_lp,21-23,3-gen window ending at the latest,ALL,3,0.518,0.0457,0.47,0.561,0.5025,300,"generations 21,22,23"
+v16,v16 MAP-Elites (+ finger-shell randomisation),v16/evo_shell_motor,21-23,3-gen window ending at the latest,wuji,3,7.9025,1.5777,6.3967,9.5433,0.9967,300,"generations 21,22,23"
+v16,v16 MAP-Elites (+ finger-shell randomisation),v16/evo_shell_motor,21-23,3-gen window ending at the latest,allegro,3,1.0744,0.1261,0.94,1.19,0.8222,300,"generations 21,22,23"
+v16,v16 MAP-Elites (+ finger-shell randomisation),v16/evo_shell_motor,21-23,3-gen window ending at the latest,leap,3,1.2425,0.0939,1.1433,1.33,0.8097,300,"generations 21,22,23"
+v16,v16 MAP-Elites (+ finger-shell randomisation),v16/evo_shell_motor,21-23,3-gen window ending at the latest,xhand,3,1.3419,0.11,1.2333,1.4533,0.8575,300,"generations 21,22,23"
+v16,v16 MAP-Elites (+ finger-shell randomisation),v16/evo_shell_motor,21-23,3-gen window ending at the latest,tesollo,3,1.3775,0.2651,1.2133,1.6833,0.8547,300,"generations 21,22,23"
+v16,v16 MAP-Elites (+ finger-shell randomisation),v16/evo_shell_motor,21-23,3-gen window ending at the latest,dex3,3,0.3814,0.0243,0.3533,0.3967,0.3694,300,"generations 21,22,23"
+v16,v16 MAP-Elites (+ finger-shell randomisation),v16/evo_shell_motor,21-23,3-gen window ending at the latest,shadow,3,3.2319,0.844,2.3758,4.0633,0.9747,300,"generations 21,22,23"
+v16,v16 MAP-Elites (+ finger-shell randomisation),v16/evo_shell_motor,21-23,3-gen window ending at the latest,sharpa,3,1.5147,0.2868,1.2333,1.8067,0.6978,300,"generations 21,22,23"
+v16,v16 MAP-Elites (+ finger-shell randomisation),v16/evo_shell_motor,21-23,3-gen window ending at the latest,ALL,3,2.2584,0.3614,1.9767,2.6658,0.7978,300,"generations 21,22,23"

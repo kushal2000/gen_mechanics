@@ -1,0 +1,158 @@
+{
+ "l_wrist": {
+  "rgba": "0.792156862745098 0.819607843137255 0.933333333333333 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_wrist",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_wrist.STL"
+ },
+ "l_thumb_proximal": {
+  "rgba": "0.627450980392157 0.627450980392157 0.627450980392157 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_thumb_proximal",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_thumb_proximal.STL"
+ },
+ "l_thumb_proximal_abd": {
+  "rgba": "0.627450980392157 0.627450980392157 0.627450980392157 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_thumb_proximal_abd",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_thumb_proximal_abd.STL"
+ },
+ "l_thumb_middle": {
+  "rgba": "0.627450980392157 0.627450980392157 0.627450980392157 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_thumb_middle",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_thumb_middle.STL"
+ },
+ "l_thumb_distal": {
+  "rgba": "0.792156862745098 0.819607843137255 0.933333333333333 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_thumb_distal",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_thumb_distal.STL"
+ },
+ "l_thumb_tip_sensor_frame": {
+  "rgba": "0.55 0.78 0.95 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_thumb_tip_sensor_frame",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_thumb_tip_sensor_frame.STL"
+ },
+ "l_index_finger_proximal": {
+  "rgba": "1 1 1 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_index_finger_proximal",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_index_finger_proximal.STL"
+ },
+ "l_index_finger_proximal_abd": {
+  "rgba": "1 1 1 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_index_finger_proximal_abd",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_index_finger_proximal_abd.STL"
+ },
+ "l_index_finger_middle": {
+  "rgba": "1 1 1 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_index_finger_middle",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_index_finger_middle.STL"
+ },
+ "l_index_finger_distal": {
+  "rgba": "0.792156862745098 0.819607843137255 0.933333333333333 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_index_finger_distal",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_index_finger_distal.STL"
+ },
+ "l_index_finger_tip_sensor_frame": {
+  "rgba": "0.55 0.78 0.95 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_index_finger_tip_sensor_frame",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_index_finger_tip_sensor_frame.STL"
+ },
+ "l_middle_finger_proximal": {
+  "rgba": "1 1 1 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_middle_finger_proximal",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_middle_finger_proximal.STL"
+ },
+ "l_middle_finger_proximal_abd": {
+  "rgba": "1 1 1 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_middle_finger_proximal_abd",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_middle_finger_proximal_abd.STL"
+ },
+ "l_middle_finger_middle": {
+  "rgba": "1 1 1 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_middle_finger_middle",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_middle_finger_middle.STL"
+ },
+ "l_middle_finger_distal": {
+  "rgba": "0.792156862745098 0.819607843137255 0.933333333333333 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_middle_finger_distal",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_middle_finger_distal.STL"
+ },
+ "l_middle_finger_tip_sensor_frame": {
+  "rgba": "0.55 0.78 0.95 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_middle_finger_tip_sensor_frame",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_middle_finger_tip_sensor_frame.STL"
+ },
+ "l_ring_finger_proximal": {
+  "rgba": "1 1 1 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_ring_finger_proximal",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_ring_finger_proximal.STL"
+ },
+ "l_ring_finger_proximal_abd": {
+  "rgba": "1 1 1 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_ring_finger_proximal_abd",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_ring_finger_proximal_abd.STL"
+ },
+ "l_ring_finger_middle": {
+  "rgba": "1 1 1 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_ring_finger_middle",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_ring_finger_middle.STL"
+ },
+ "l_ring_finger_distal": {
+  "rgba": "0.792156862745098 0.819607843137255 0.933333333333333 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_ring_finger_distal",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_ring_finger_distal.STL"
+ },
+ "l_ring_finger_tip_sensor_frame": {
+  "rgba": "0.55 0.78 0.95 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_ring_finger_tip_sensor_frame",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_ring_finger_tip_sensor_frame.STL"
+ },
+ "l_pinky_proximal": {
+  "rgba": "1 1 1 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_pinky_proximal",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_pinky_proximal.STL"
+ },
+ "l_pinky_proximal_abd": {
+  "rgba": "1 1 1 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_pinky_proximal_abd",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_pinky_proximal_abd.STL"
+ },
+ "l_pinky_middle": {
+  "rgba": "1 1 1 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_pinky_middle",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_pinky_middle.STL"
+ },
+ "l_pinky_distal": {
+  "rgba": "0.792156862745098 0.819607843137255 0.933333333333333 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_pinky_distal",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_pinky_distal.STL"
+ },
+ "l_pinky_tip_sensor_frame": {
+  "rgba": "0.55 0.78 0.95 1",
+  "source": "cal2 urdf rgba",
+  "link": "l_pinky_tip_sensor_frame",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/wuji2/vendor_left/meshes/l_pinky_tip_sensor_frame.STL"
+ }
+}

@@ -217,6 +217,7 @@ def main() -> None:
     ap.add_argument("--key", type=float, default=2600.0, help="key (distant) light intensity")
     ap.add_argument("--quality", default="quality", choices=("performance", "balanced", "quality"))
     ap.add_argument("--probe", action="store_true", help="render 3 stills of the reset pose and exit")
+    ap.add_argument("--zero-pose", action="store_true", help="probe: hand joints at q = 0 (the colour check)")
     a = ap.parse_args()
     os.environ.setdefault("GENMECH_KEEP_VISUALS", "1")
     sys.path.insert(0, str(REPO))
@@ -244,8 +245,10 @@ def main() -> None:
     spec = json.loads((REPO / a.hand).read_text())
     urdf = Path(spec["urdf"]); urdf = urdf if urdf.is_absolute() else REPO / urdf
     colours = {}
-    if a.colour == "vendor":
-        colours = vendor_colours(urdf)
+    if a.colour == "vendor":                 # vendor_colours.py: cal2 / vendor URDF rgba, then .mtl, then .dae
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from vendor_colours import colour_map
+        colours = {k: v["rgba"] for k, v in colour_map(a.hand).items()}
     elif a.colour == "links":
         colours = link_colours(a.hand, urdf)
     ref = f"multi:finger:{a.hand}"          # as the transfer evals load it (physics identical; colours bound on the stage)
@@ -316,7 +319,14 @@ def main() -> None:
         for i in range(N):
             if i:
                 UsdGeom.Imageable(stage.GetPrimAtPath(f"/World/envs/env_{i}")).MakeInvisible()
-        o0 = origins[0].cpu().numpy()
+        if a.zero_pose:
+            q = env.robot.data.joint_pos[0:1].clone()
+            names = list(env.robot.joint_names)
+            for j, n in enumerate(names):
+                if not n.startswith("wrist"):
+                    q[0, j] = 0.0
+            env.robot.write_joint_state_to_sim(q, torch.zeros_like(q), env_ids=torch.tensor([0], device=env.device))
+            env.sim.forward()
         mid = 0.5 * (env.robot.data.body_pos_w[0, env.palm_body] + env.pen.data.root_pos_w[0]).cpu().numpy()
         mid[2] += a.target_dz
         for k, eye in enumerate([EYE, EYE * np.array([1, -1, 1]), np.array([0.0, -0.36, 0.10])]):

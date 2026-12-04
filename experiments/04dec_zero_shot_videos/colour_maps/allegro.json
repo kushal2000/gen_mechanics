@@ -1,0 +1,62 @@
+{
+ "base_link_left": {
+  "rgba": "0.004025 0.004025 0.004025 1",
+  "source": "mtl base_link_left.obj",
+  "link": "base_link",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/allegro/vendor_left/meshes/base_link_left.obj"
+ },
+ "link_0_0": {
+  "rgba": "0.004025 0.004025 0.004025 1",
+  "source": "mtl link_0.0.obj",
+  "link": "link_8_0",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/allegro/vendor_left/meshes/link_0.0.obj"
+ },
+ "link_1_0": {
+  "rgba": "0.004025 0.004025 0.004025 1",
+  "source": "mtl link_1.0.obj",
+  "link": "link_9_0",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/allegro/vendor_left/meshes/link_1.0.obj"
+ },
+ "link_2_0": {
+  "rgba": "0.004025 0.004025 0.004025 1",
+  "source": "mtl link_2.0.obj",
+  "link": "link_10_0",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/allegro/vendor_left/meshes/link_2.0.obj"
+ },
+ "link_3_0": {
+  "rgba": "0.004025 0.004025 0.004025 1",
+  "source": "mtl link_3.0.obj",
+  "link": "link_11_0",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/allegro/vendor_left/meshes/link_3.0.obj"
+ },
+ "link_tip": {
+  "rgba": "0.95 0.95 0.95 1",
+  "source": "mtl link_tip.obj",
+  "link": "link_15_0_tip",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/allegro/vendor_left/meshes/link_tip.obj"
+ },
+ "link_12_0_left": {
+  "rgba": "0.004025 0.004025 0.004025 1",
+  "source": "mtl link_12.0_left.obj",
+  "link": "link_12_0",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/allegro/vendor_left/meshes/link_12.0_left.obj"
+ },
+ "link_13_0": {
+  "rgba": "0.004025 0.004025 0.004025 1",
+  "source": "mtl link_13.0.obj",
+  "link": "link_13_0",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/allegro/vendor_left/meshes/link_13.0.obj"
+ },
+ "link_14_0": {
+  "rgba": "0.004025 0.004025 0.004025 1",
+  "source": "mtl link_14.0.obj",
+  "link": "link_14_0",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/allegro/vendor_left/meshes/link_14.0.obj"
+ },
+ "link_15_0": {
+  "rgba": "0.004025 0.004025 0.004025 1",
+  "source": "mtl link_15.0.obj",
+  "link": "link_15_0",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/allegro/vendor_left/meshes/link_15.0.obj"
+ }
+}

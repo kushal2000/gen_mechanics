@@ -50,7 +50,7 @@ def trained_gens() -> list[int]:
 
 def searched_gens() -> list[int]:
     """Generations whose search (after training) has all K round logs."""
-    return sorted(int(p.parent.name[4:]) for p in RUN.glob(f"gen_*/search/round_{K_ROUNDS:02d}_children.jsonl.gz"))
+    return sorted(int(p.parent.parent.name[4:]) for p in RUN.glob(f"gen_*/search/round_{K_ROUNDS:02d}_children.jsonl.gz"))
 
 
 @lru_cache(None)

@@ -1,0 +1,12 @@
+role,id,operator,edit,edit_desc,niche,motors,fingers,pred_value,cell_threshold_round1,admitted_round1,in_next_archive,goals_this_gen,goals_next_gen,folder,build
+parent,g0024r05_082762,,,,f4_uniform_s360_steer_mid_knFA,16,4,21.8403,,,1,45.9,,parent_g0024r05_082762,copied
+child,g0025r01_071611,add_finger,"[0, 25, 30]","copy of finger 0 added at palm grid spot y=25, z=30 mm (before re-centring)",f5_uniform_s360_steer_mid_knFA,20,5,23.1474,19.8382,1,0,,,child_admitted_add_finger_g0025r01_071611,rebuilt
+child,g0025r01_071616,skew,"[0, 2, 60, 0]","finger 0: joint 2 axis set to azimuth 60, elevation 0 deg",f4_modular_s360_steer_mid_knFA,16,4,22.0237,21.3103,1,0,,,child_admitted_skew_g0025r01_071616,rebuilt
+child,g0025r01_071613,remove_joint,"[3, 2]",finger 3: joint 2 and its link removed,f4_modular_s360_balanced_mid_knFA,15,4,21.9703,19.7232,1,0,,,child_admitted_remove_joint_g0025r01_071613,rebuilt
+child,g0025r01_071610,kind,"[1, 2]",finger 1: joint 2 kind switched (flexion/abduction; a non-knuckle base cycles flex->abd->roll),f4_modular_s360_steer_mid_knFA,16,4,21.3103,21.3103,1,0,,,child_admitted_kind_g0025r01_071610,rebuilt
+child,g0025r01_071612,remove_finger,1,finger 1 removed,f3_uniform_s240_steer_mid_knFA,12,3,22.4952,22.5102,0,0,,,child_rejected_remove_finger_g0025r01_071612,rebuilt
+child,g0025r01_071609,length,"[0, 3, 40]",finger 0: link 3 set to 40 mm,f4_uniform_s360_steer_mid_knFA,16,4,21.9556,22.2277,0,0,,,child_rejected_length_g0025r01_071609,rebuilt
+child,g0025r01_071614,roll_finger,"[3, -15]",finger 3: rolled -15 deg about its own length,f4_uniform_s360_steer_mid_knFA,16,4,21.7508,22.2277,0,0,,,child_rejected_roll_finger_g0025r01_071614,rebuilt
+child,g0025r01_071607,move_finger,"[2, -5, 0]","finger 2: base moved -5 mm in y, +0 mm in z",f4_uniform_s360_steer_mid_knFA,16,4,21.5645,22.2277,0,0,,,child_rejected_move_finger_g0025r01_071607,rebuilt
+child,g0025r01_071608,turn_finger,"[0, -15]",finger 0: facing -15 deg,f4_uniform_s360_steer_mid_knFA,16,4,20.5493,22.2277,0,0,,,child_rejected_turn_finger_g0025r01_071608,rebuilt
+child,g0025r01_071615,base_type,"""kn1dof""",every finger's base switched to kn1dof,f4_uniform_s360_steer_mid_kn1dof,12,4,1.8953,14.9327,0,0,,,child_rejected_base_type_g0025r01_071615,rebuilt

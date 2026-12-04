@@ -1,0 +1,9 @@
+{
+ "search_generation": 24,
+ "children_born": 25,
+ "round": 1,
+ "parent": "g0024r05_082762",
+ "value_net": "gen_0024/value_net.pt",
+ "per_cell": 10,
+ "child_margin_std": 0.0
+}

@@ -1,0 +1,14 @@
+#!/bin/bash
+#SBATCH --job-name=FIG3_MATCH
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=12
+#SBATCH --mem=32000
+#SBATCH --partition=default_partition
+#SBATCH --time=02:00:00
+#SBATCH --output=/share/portal/kk837/gen_mechanics/plot_figures/03_diversity/fig3_draft/logs/%x-%j.out
+# 4 Dec: CPU-only descriptor cache + commercial-hand matching for the Fig. 3 draft (modelled on experiments/30nov_evals/eval_any.sub).
+#   sbatch plot_figures/03_diversity/fig3_draft/match_commercial.sub        [--export=ALL,GEN=27 for a fixed generation]
+set -uo pipefail
+cd /share/portal/kk837/gen_mechanics
+nice -n 10 .venv_isaacsim/bin/python plot_figures/03_diversity/fig3_draft/match_commercial.py --workers 12 ${GEN:+--gen $GEN}

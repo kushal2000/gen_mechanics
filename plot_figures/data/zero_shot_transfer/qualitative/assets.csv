@@ -1,0 +1,5 @@
+hand,kind,goals,path,size_MB
+allegro,clip_video,4,plot_figures/01_splash/zero_shot/videos/allegro_colour_ep01_4goals.mp4,2.36
+wuji,clip_video,7,plot_figures/01_splash/zero_shot/videos/wuji2_colour_ep01_7goals.mp4,3.92
+wuji,clip_video,4,plot_figures/01_splash/zero_shot/videos/wuji2_colour_ep02_4goals.mp4,2.5
+wuji,clip_video,1,plot_figures/01_splash/zero_shot/videos/wuji2_colour_ep03_1goals.mp4,0.7

@@ -1,0 +1,207 @@
+method,method_label,generation,env_steps_B,basis,available,n_designs_gen,n_designs_cum,qd_score_cum,cells_reached_cum,cells_ge1_cum,cells_ge10_cum,cells_reached_feasible_cum,qd_score_gen,cells_reached_gen,cells_ge1_gen,cells_ge10_gen,cells_reached_feasible_gen
+ours,"CoEvolve (MAP-Elites, ours)",0,1.024,train_label,1,4096,4096,0.2799,969,0,0,969,0.2799,969,0,0,969
+ours,"CoEvolve (MAP-Elites, ours)",0,1.024,reeval,1,100,100,0.0,52,0,0,52,0.0,52,0,0,52
+ours,"CoEvolve (MAP-Elites, ours)",1,2.048,train_label,1,4096,8192,0.908,1061,0,0,1061,0.6436,1061,0,0,1061
+ours,"CoEvolve (MAP-Elites, ours)",1,2.048,reeval,1,100,200,0.02,129,0,0,129,0.02,85,0,0,85
+ours,"CoEvolve (MAP-Elites, ours)",2,3.072,train_label,1,4096,12288,1.4439,1069,0,0,1069,0.6205,1069,0,0,1069
+ours,"CoEvolve (MAP-Elites, ours)",2,3.072,reeval,1,100,300,0.05,193,0,0,193,0.03,83,0,0,83
+ours,"CoEvolve (MAP-Elites, ours)",3,4.096,train_label,1,4096,16384,2.011,1069,0,0,1069,0.8224,1069,0,0,1069
+ours,"CoEvolve (MAP-Elites, ours)",3,4.096,reeval,1,100,400,0.09,255,0,0,255,0.04,93,0,0,93
+ours,"CoEvolve (MAP-Elites, ours)",4,5.12,train_label,1,4096,20480,8.2626,1069,0,0,1069,7.2349,1069,0,0,1069
+ours,"CoEvolve (MAP-Elites, ours)",4,5.12,reeval,1,100,500,3.73,311,0,0,311,3.65,82,0,0,82
+ours,"CoEvolve (MAP-Elites, ours)",5,6.144,train_label,1,4096,24576,141.6276,1070,0,0,1070,141.3261,1070,0,0,1070
+ours,"CoEvolve (MAP-Elites, ours)",5,6.144,reeval,1,100,600,22.96,347,0,0,347,19.95,65,0,0,65
+ours,"CoEvolve (MAP-Elites, ours)",6,7.168,train_label,1,4096,28672,457.551,1070,0,0,1070,456.4835,1070,0,0,1070
+ours,"CoEvolve (MAP-Elites, ours)",6,7.168,reeval,1,100,700,62.18,377,0,0,377,43.94,53,0,0,53
+ours,"CoEvolve (MAP-Elites, ours)",7,8.192,train_label,1,4096,32768,735.0129,1071,69,0,1071,728.4292,1071,69,0,1071
+ours,"CoEvolve (MAP-Elites, ours)",7,8.192,reeval,1,100,800,95.53,393,47,0,393,53.9,51,47,0,51
+ours,"CoEvolve (MAP-Elites, ours)",8,9.216,train_label,1,4096,36864,974.9184,1071,491,0,1071,972.2376,1071,491,0,1071
+ours,"CoEvolve (MAP-Elites, ours)",8,9.216,reeval,1,100,900,130.83,402,65,0,402,74.24,49,49,0,49
+ours,"CoEvolve (MAP-Elites, ours)",9,10.24,train_label,1,4096,40960,1285.2473,1071,772,0,1071,1282.1398,1071,772,0,1071
+ours,"CoEvolve (MAP-Elites, ours)",9,10.24,reeval,1,100,1000,204.24,405,69,0,405,129.22,40,40,0,40
+ours,"CoEvolve (MAP-Elites, ours)",10,11.264,train_label,1,4096,45056,1815.4438,1071,898,0,1071,1797.8133,1071,874,0,1071
+ours,"CoEvolve (MAP-Elites, ours)",10,11.264,reeval,1,100,1100,529.22,417,84,18,417,414.43,43,43,18,43
+ours,"CoEvolve (MAP-Elites, ours)",11,12.288,train_label,1,4096,49152,3871.2247,1071,955,99,1071,3843.6923,1071,923,99,1071
+ours,"CoEvolve (MAP-Elites, ours)",11,12.288,reeval,1,100,1200,1169.61,426,95,59,426,1012.8,58,58,58,58
+ours,"CoEvolve (MAP-Elites, ours)",12,13.312,train_label,1,4096,53248,4801.5077,1071,993,146,1071,4562.4889,1071,953,143,1071
+ours,"CoEvolve (MAP-Elites, ours)",12,13.312,reeval,1,100,1300,1633.8,432,105,77,432,1163.7,56,56,56,56
+ours,"CoEvolve (MAP-Elites, ours)",13,14.336,train_label,1,4096,57344,6083.3045,1071,1014,211,1071,5747.0516,1071,997,192,1071
+ours,"CoEvolve (MAP-Elites, ours)",13,14.336,reeval,1,100,1400,2129.21,437,112,90,437,1412.34,57,57,57,57
+ours,"CoEvolve (MAP-Elites, ours)",14,15.36,train_label,1,4096,61440,9164.9555,1071,1026,349,1071,8914.1213,1071,948,342,1071
+ours,"CoEvolve (MAP-Elites, ours)",14,15.36,reeval,1,100,1500,2718.6,442,117,97,442,1832.57,59,59,59,59
+ours,"CoEvolve (MAP-Elites, ours)",15,16.384,train_label,1,4096,65536,13861.5392,1071,1040,490,1071,13625.1793,1071,1025,478,1071
+ours,"CoEvolve (MAP-Elites, ours)",15,16.384,reeval,1,100,1600,3663.51,447,124,106,447,2582.11,67,67,67,67
+ours,"CoEvolve (MAP-Elites, ours)",16,17.408,train_label,1,4096,69632,15228.7886,1071,1051,518,1071,13160.0978,1071,990,448,1071
+ours,"CoEvolve (MAP-Elites, ours)",16,17.408,reeval,1,100,1700,4404.23,456,134,120,456,2600.98,69,69,69,69
+ours,"CoEvolve (MAP-Elites, ours)",17,18.432,train_label,1,4096,73728,18233.555,1071,1055,592,1071,16941.1446,1071,1013,546,1071
+ours,"CoEvolve (MAP-Elites, ours)",17,18.432,reeval,1,100,1800,5470.77,471,154,143,471,2872.59,71,71,71,71
+ours,"CoEvolve (MAP-Elites, ours)",18,19.456,train_label,1,4096,77824,20494.3612,1071,1058,666,1071,18576.5515,1071,1002,612,1071
+ours,"CoEvolve (MAP-Elites, ours)",18,19.456,reeval,1,100,1900,6340.91,482,172,161,482,2959.17,73,73,73,73
+ours,"CoEvolve (MAP-Elites, ours)",19,20.48,train_label,1,4096,81920,21499.6022,1071,1061,711,1071,15975.7282,1071,1024,554,1071
+ours,"CoEvolve (MAP-Elites, ours)",19,20.48,reeval,1,100,2000,7243.55,494,191,182,494,2769.44,71,71,71,71
+ours,"CoEvolve (MAP-Elites, ours)",20,21.504,train_label,1,4096,86016,22413.0135,1071,1064,736,1071,15331.5267,1071,1019,516,1071
+ours,"CoEvolve (MAP-Elites, ours)",20,21.504,reeval,0,,,,,,,,,,,,
+ours,"CoEvolve (MAP-Elites, ours)",21,22.528,train_label,1,4096,90112,22929.4574,1071,1064,745,1071,14935.9455,1071,963,511,1071
+ours,"CoEvolve (MAP-Elites, ours)",21,22.528,reeval,0,,,,,,,,,,,,
+ours,"CoEvolve (MAP-Elites, ours)",22,23.552,train_label,1,4096,94208,25621.5912,1071,1064,788,1071,22556.8957,1071,1031,677,1071
+ours,"CoEvolve (MAP-Elites, ours)",22,23.552,reeval,0,,,,,,,,,,,,
+ours,"CoEvolve (MAP-Elites, ours)",23,24.576,train_label,1,4096,98304,26298.1605,1071,1066,800,1071,19344.6615,1071,1040,613,1071
+ours,"CoEvolve (MAP-Elites, ours)",23,24.576,reeval,0,,,,,,,,,,,,
+ours,"CoEvolve (MAP-Elites, ours)",24,25.6,train_label,1,4096,102400,28811.1119,1071,1067,826,1071,26258.1251,1071,1055,741,1071
+ours,"CoEvolve (MAP-Elites, ours)",24,25.6,reeval,0,,,,,,,,,,,,
+ours,"CoEvolve (MAP-Elites, ours)",25,26.624,train_label,1,4096,106496,29870.7598,1071,1067,833,1071,23708.8377,1071,1009,683,1071
+ours,"CoEvolve (MAP-Elites, ours)",25,26.624,reeval,0,,,,,,,,,,,,
+greedy,CoEvolve (greedy),0,1.024,train_label,1,4096,4096,0.2799,969,0,0,969,0.2799,969,0,0,969
+greedy,CoEvolve (greedy),0,1.024,reeval,1,100,100,0.0,52,0,0,52,0.0,52,0,0,52
+greedy,CoEvolve (greedy),1,2.048,train_label,1,4096,8192,0.8375,969,0,0,969,0.5886,425,0,0,425
+greedy,CoEvolve (greedy),1,2.048,reeval,0,,,,,,,,,,,,
+greedy,CoEvolve (greedy),2,3.072,train_label,1,4096,12288,2.8844,969,0,0,969,2.2561,428,0,0,428
+greedy,CoEvolve (greedy),2,3.072,reeval,0,,,,,,,,,,,,
+greedy,CoEvolve (greedy),3,4.096,train_label,1,4096,16384,9.3326,969,0,0,969,7.5292,427,0,0,427
+greedy,CoEvolve (greedy),3,4.096,reeval,0,,,,,,,,,,,,
+greedy,CoEvolve (greedy),4,5.12,train_label,1,4096,20480,34.6629,977,0,0,977,26.1014,45,0,0,45
+greedy,CoEvolve (greedy),4,5.12,reeval,0,,,,,,,,,,,,
+greedy,CoEvolve (greedy),5,6.144,train_label,1,4096,24576,45.1025,979,6,0,979,21.3717,28,6,0,28
+greedy,CoEvolve (greedy),5,6.144,reeval,0,,,,,,,,,,,,
+greedy,CoEvolve (greedy),6,7.168,train_label,1,4096,28672,57.8101,979,17,0,979,30.9618,34,16,0,34
+greedy,CoEvolve (greedy),6,7.168,reeval,0,,,,,,,,,,,,
+greedy,CoEvolve (greedy),7,8.192,train_label,1,4096,32768,108.0053,985,55,0,985,72.6202,75,45,0,75
+greedy,CoEvolve (greedy),7,8.192,reeval,0,,,,,,,,,,,,
+greedy,CoEvolve (greedy),8,9.216,train_label,1,4096,36864,117.9835,985,71,0,985,42.5747,37,37,0,37
+greedy,CoEvolve (greedy),8,9.216,reeval,0,,,,,,,,,,,,
+greedy,CoEvolve (greedy),9,10.24,train_label,1,4096,40960,119.517,985,72,0,985,21.9068,20,17,0,20
+greedy,CoEvolve (greedy),9,10.24,reeval,0,,,,,,,,,,,,
+greedy,CoEvolve (greedy),10,11.264,train_label,1,4096,45056,182.4146,985,74,0,985,90.6559,25,25,0,25
+greedy,CoEvolve (greedy),10,11.264,reeval,0,,,,,,,,,,,,
+greedy,CoEvolve (greedy),11,12.288,train_label,1,4096,49152,375.4793,985,74,14,985,258.5569,16,16,14,16
+greedy,CoEvolve (greedy),11,12.288,reeval,0,,,,,,,,,,,,
+greedy,CoEvolve (greedy),12,13.312,train_label,1,4096,53248,548.9479,985,74,16,985,362.1341,13,13,11,13
+greedy,CoEvolve (greedy),12,13.312,reeval,0,,,,,,,,,,,,
+greedy,CoEvolve (greedy),13,14.336,train_label,1,4096,57344,901.9617,985,74,20,985,772.7435,20,20,18,20
+greedy,CoEvolve (greedy),13,14.336,reeval,0,,,,,,,,,,,,
+greedy,CoEvolve (greedy),14,15.36,train_label,1,4096,61440,966.136,988,75,23,988,544.3985,37,18,17,37
+greedy,CoEvolve (greedy),14,15.36,reeval,0,,,,,,,,,,,,
+greedy,CoEvolve (greedy),15,16.384,train_label,1,4096,65536,1185.9051,989,78,27,989,795.0982,18,18,18,18
+greedy,CoEvolve (greedy),15,16.384,reeval,0,,,,,,,,,,,,
+greedy,CoEvolve (greedy),16,17.408,train_label,1,4096,69632,1283.0444,990,80,29,990,731.2524,21,19,18,21
+greedy,CoEvolve (greedy),16,17.408,reeval,0,,,,,,,,,,,,
+greedy,CoEvolve (greedy),17,18.432,train_label,1,4096,73728,1345.3497,990,80,29,990,906.1016,20,20,20,20
+greedy,CoEvolve (greedy),17,18.432,reeval,0,,,,,,,,,,,,
+greedy,CoEvolve (greedy),18,19.456,train_label,1,4096,77824,1475.4988,990,83,32,990,722.2349,22,19,17,22
+greedy,CoEvolve (greedy),18,19.456,reeval,0,,,,,,,,,,,,
+greedy,CoEvolve (greedy),19,20.48,train_label,1,4096,81920,1480.0858,990,83,32,990,465.3166,11,11,10,11
+greedy,CoEvolve (greedy),19,20.48,reeval,0,,,,,,,,,,,,
+hod,House of Dextra,0,1.024,train_label,1,4096,4096,0.2799,969,0,0,969,0.2799,969,0,0,969
+hod,House of Dextra,0,1.024,reeval,1,110,110,0.01,23,0,0,23,0.01,23,0,0,23
+hod,House of Dextra,1,2.048,train_label,1,4096,8192,0.7773,969,0,0,969,0.505,969,0,0,969
+hod,House of Dextra,1,2.048,reeval,1,110,220,0.02,46,0,0,46,0.01,23,0,0,23
+hod,House of Dextra,2,3.072,train_label,1,4096,12288,1.4209,969,0,0,969,0.7751,969,0,0,969
+hod,House of Dextra,2,3.072,reeval,1,110,330,0.04,86,0,0,86,0.02,44,0,0,44
+hod,House of Dextra,3,4.096,train_label,1,4096,16384,2.8364,969,0,0,969,1.7247,969,0,0,969
+hod,House of Dextra,3,4.096,reeval,1,110,440,0.12,108,0,0,108,0.08,24,0,0,24
+hod,House of Dextra,4,5.12,train_label,1,4096,20480,3.6686,969,0,0,969,1.606,969,0,0,969
+hod,House of Dextra,4,5.12,reeval,1,110,550,0.29,127,0,0,127,0.17,23,0,0,23
+hod,House of Dextra,5,6.144,train_label,1,4096,24576,6.7525,969,0,0,969,5.0652,969,0,0,969
+hod,House of Dextra,5,6.144,reeval,1,110,660,0.85,171,0,0,171,0.58,51,0,0,51
+hod,House of Dextra,6,7.168,train_label,1,4096,28672,26.4859,969,0,0,969,25.0517,969,0,0,969
+hod,House of Dextra,6,7.168,reeval,1,110,770,9.37,197,0,0,197,8.72,40,0,0,40
+hod,House of Dextra,7,8.192,train_label,1,4096,32768,45.4226,969,0,0,969,42.9103,969,0,0,969
+hod,House of Dextra,7,8.192,reeval,1,110,880,17.94,212,0,0,212,13.99,40,0,0,40
+hod,House of Dextra,8,9.216,train_label,1,4096,36864,58.2842,969,0,0,969,53.0264,969,0,0,969
+hod,House of Dextra,8,9.216,reeval,1,110,990,26.29,228,0,0,228,15.99,48,0,0,48
+hod,House of Dextra,9,10.24,train_label,1,4096,40960,81.5092,969,0,0,969,77.2161,969,0,0,969
+hod,House of Dextra,9,10.24,reeval,1,110,1100,32.25,233,0,0,233,18.01,42,0,0,42
+hod,House of Dextra,10,11.264,train_label,1,4096,45056,94.7785,969,0,0,969,86.1451,969,0,0,969
+hod,House of Dextra,10,11.264,reeval,1,110,1210,37.34,237,0,0,237,19.78,43,0,0,43
+hod,House of Dextra,11,12.288,train_label,1,4096,49152,108.0158,969,0,0,969,97.6532,969,0,0,969
+hod,House of Dextra,11,12.288,reeval,1,110,1320,43.1,239,0,0,239,21.24,38,0,0,38
+hod,House of Dextra,12,13.312,train_label,1,4096,53248,121.3716,969,0,0,969,111.8006,969,0,0,969
+hod,House of Dextra,12,13.312,reeval,1,110,1430,49.49,254,0,0,254,21.33,49,0,0,49
+hod,House of Dextra,13,14.336,train_label,1,4096,57344,132.3367,969,0,0,969,119.4933,969,0,0,969
+hod,House of Dextra,13,14.336,reeval,1,110,1540,54.71,260,0,0,260,23.96,48,0,0,48
+hod,House of Dextra,14,15.36,train_label,1,4096,61440,150.5589,969,0,0,969,139.8498,969,0,0,969
+hod,House of Dextra,14,15.36,reeval,1,110,1650,59.93,261,0,0,261,26.19,38,0,0,38
+hod,House of Dextra,15,16.384,train_label,1,4096,65536,157.0645,969,0,0,969,136.8591,969,0,0,969
+hod,House of Dextra,15,16.384,reeval,1,110,1760,61.67,261,0,0,261,23.66,39,0,0,39
+hod,House of Dextra,16,17.408,train_label,1,4096,69632,168.8892,969,0,0,969,153.8037,969,0,0,969
+hod,House of Dextra,16,17.408,reeval,1,110,1870,64.84,261,0,0,261,28.4,41,0,0,41
+hod,House of Dextra,17,18.432,train_label,1,4096,73728,181.9792,969,0,0,969,167.2012,969,0,0,969
+hod,House of Dextra,17,18.432,reeval,1,110,1980,71.02,262,1,0,262,36.01,44,1,0,44
+hod,House of Dextra,18,19.456,train_label,1,4096,77824,192.7662,969,0,0,969,173.9054,969,0,0,969
+hod,House of Dextra,18,19.456,reeval,1,110,2090,79.94,265,2,0,265,40.85,49,1,0,49
+hod,House of Dextra,19,20.48,train_label,1,4096,81920,202.2745,969,0,0,969,181.1144,969,0,0,969
+hod,House of Dextra,19,20.48,reeval,1,110,2200,83.4,267,2,0,267,26.6,35,0,0,35
+evodex,EvoDexBots,0,1.0205,train_label,1,20,20,0.1673,19,0,0,19,0.1673,19,0,0,19
+evodex,EvoDexBots,0,1.0205,reeval,1,20,20,0.14,19,0,0,19,0.14,19,0,0,19
+evodex,EvoDexBots,1,2.0419,train_label,1,19,39,0.8611,30,0,0,30,0.6994,15,0,0,15
+evodex,EvoDexBots,1,2.0419,reeval,1,19,39,1.11,30,0,0,30,0.97,15,0,0,15
+evodex,EvoDexBots,2,3.0504,train_label,1,24,63,1.354,40,0,0,40,0.8096,19,0,0,19
+evodex,EvoDexBots,2,3.0504,reeval,1,24,63,1.82,40,0,0,40,1.0,19,0,0,19
+evodex,EvoDexBots,3,4.0588,train_label,1,27,90,2.2365,46,0,0,46,1.1913,17,0,0,17
+evodex,EvoDexBots,3,4.0588,reeval,1,27,90,3.01,46,0,0,46,1.59,17,0,0,17
+evodex,EvoDexBots,4,5.0733,train_label,1,22,112,2.3165,50,0,0,50,0.2925,17,0,0,17
+evodex,EvoDexBots,4,5.0733,reeval,1,22,112,3.12,50,0,0,50,0.42,17,0,0,17
+evodex,EvoDexBots,5,6.0907,train_label,1,21,133,2.6956,52,0,0,52,0.4869,14,0,0,14
+evodex,EvoDexBots,5,6.0907,reeval,1,21,133,3.71,52,0,0,52,0.76,14,0,0,14
+evodex,EvoDexBots,6,7.1022,train_label,1,23,156,2.8026,56,0,0,56,0.2509,20,0,0,20
+evodex,EvoDexBots,6,7.1022,reeval,1,23,156,4.0,56,0,0,56,0.43,20,0,0,20
+evodex,EvoDexBots,7,8.1166,train_label,1,22,178,3.6136,63,0,0,63,0.9566,16,0,0,16
+evodex,EvoDexBots,7,8.1166,reeval,1,22,178,4.8,63,0,0,63,1.01,16,0,0,16
+evodex,EvoDexBots,8,9.1251,train_label,1,24,202,5.0454,70,0,0,70,1.9462,18,0,0,18
+evodex,EvoDexBots,8,9.1251,reeval,1,24,202,6.57,70,0,0,70,2.59,18,0,0,18
+evodex,EvoDexBots,9,10.1425,train_label,1,21,223,5.3236,73,0,0,73,0.6506,14,0,0,14
+evodex,EvoDexBots,9,10.1425,reeval,1,21,223,6.93,73,0,0,73,0.86,14,0,0,14
+evodex,EvoDexBots,10,11.157,train_label,1,22,245,5.4946,77,0,0,77,0.7375,16,0,0,16
+evodex,EvoDexBots,10,11.157,reeval,1,22,245,7.21,77,0,0,77,1.15,16,0,0,16
+evodex,EvoDexBots,11,12.1654,train_label,1,25,270,6.5451,82,0,0,82,2.0789,19,0,0,19
+evodex,EvoDexBots,11,12.1654,reeval,1,25,270,8.54,82,0,0,82,2.52,19,0,0,19
+evodex,EvoDexBots,12,13.1739,train_label,1,28,298,8.0292,84,0,0,84,1.9262,18,0,0,18
+evodex,EvoDexBots,12,13.1739,reeval,1,28,298,10.22,84,0,0,84,2.39,18,0,0,18
+evodex,EvoDexBots,13,14.1884,train_label,1,22,320,8.5313,86,0,0,86,1.7732,15,0,0,15
+evodex,EvoDexBots,13,14.1884,reeval,1,22,320,10.73,86,0,0,86,2.12,15,0,0,15
+evodex,EvoDexBots,14,15.1968,train_label,1,28,348,9.3139,89,0,0,89,1.9346,19,0,0,19
+evodex,EvoDexBots,14,15.1968,reeval,1,28,348,11.95,89,0,0,89,2.47,19,0,0,19
+evodex,EvoDexBots,15,16.2083,train_label,1,23,371,9.597,93,0,0,93,1.1009,14,0,0,14
+evodex,EvoDexBots,15,16.2083,reeval,1,23,371,12.41,93,0,0,93,1.59,14,0,0,14
+evodex,EvoDexBots,16,17.2167,train_label,1,26,397,10.5744,95,0,0,95,2.2635,19,0,0,19
+evodex,EvoDexBots,16,17.2167,reeval,1,26,397,13.5,95,0,0,95,2.83,19,0,0,19
+evodex,EvoDexBots,17,18.2252,train_label,1,27,424,11.1834,96,0,0,96,2.1256,17,0,0,17
+evodex,EvoDexBots,17,18.2252,reeval,1,27,424,14.4,96,0,0,96,2.64,17,0,0,17
+evodex,EvoDexBots,18,19.2336,train_label,1,26,450,11.8183,96,0,0,96,2.0823,17,0,0,17
+evodex,EvoDexBots,18,19.2336,reeval,1,26,450,15.19,96,0,0,96,2.57,17,0,0,17
+evodex,EvoDexBots,19,20.2501,train_label,1,30,480,12.2242,98,0,0,98,1.4072,19,0,0,19
+evodex,EvoDexBots,19,20.2501,reeval,1,30,480,15.81,98,0,0,98,1.85,19,0,0,19
+evodex,EvoDexBots,20,21.2585,train_label,1,27,507,12.7785,98,0,0,98,1.5744,16,0,0,16
+evodex,EvoDexBots,20,21.2585,reeval,0,,,,,,,,,,,,
+evodex,EvoDexBots,21,22.267,train_label,1,28,535,13.3709,98,0,0,98,2.4521,13,0,0,13
+evodex,EvoDexBots,21,22.267,reeval,0,,,,,,,,,,,,
+evodex,EvoDexBots,22,23.2754,train_label,1,26,561,14.1546,99,0,0,99,3.1704,15,0,0,15
+evodex,EvoDexBots,22,23.2754,reeval,0,,,,,,,,,,,,
+evodex,EvoDexBots,23,24.2919,train_label,1,30,591,15.7824,100,0,0,100,4.5549,19,0,0,19
+evodex,EvoDexBots,23,24.2919,reeval,0,,,,,,,,,,,,
+evodex,EvoDexBots,24,25.3003,train_label,1,26,617,16.0923,101,0,0,101,2.7726,14,0,0,14
+evodex,EvoDexBots,24,25.3003,reeval,0,,,,,,,,,,,,
+evodex,EvoDexBots,25,26.3088,train_label,1,26,643,16.1449,101,0,0,101,2.3315,15,0,0,15
+evodex,EvoDexBots,25,26.3088,reeval,0,,,,,,,,,,,,
+evodex,EvoDexBots,26,27.3172,train_label,1,28,671,16.8951,101,0,0,101,2.8407,16,0,0,16
+evodex,EvoDexBots,26,27.3172,reeval,0,,,,,,,,,,,,
+evodex,EvoDexBots,27,28.3257,train_label,1,25,696,17.4774,101,0,0,101,3.3829,15,0,0,15
+evodex,EvoDexBots,27,28.3257,reeval,0,,,,,,,,,,,,
+evodex,EvoDexBots,28,29.3381,train_label,1,29,725,17.7244,101,0,0,101,2.8401,15,0,0,15
+evodex,EvoDexBots,28,29.3381,reeval,0,,,,,,,,,,,,
+evodex,EvoDexBots,29,30.3506,train_label,1,29,754,18.9129,102,0,0,102,3.6624,18,0,0,18
+evodex,EvoDexBots,29,30.3506,reeval,0,,,,,,,,,,,,
+evodex,EvoDexBots,30,31.359,train_label,1,25,779,19.3391,102,0,0,102,2.3048,19,0,0,19
+evodex,EvoDexBots,30,31.359,reeval,0,,,,,,,,,,,,
+evodex,EvoDexBots,31,32.3715,train_label,1,29,808,19.8245,102,0,0,102,3.4423,16,0,0,16
+evodex,EvoDexBots,31,32.3715,reeval,0,,,,,,,,,,,,
+evodex,EvoDexBots,32,33.3799,train_label,1,28,836,19.956,102,0,0,102,4.165,15,0,0,15
+evodex,EvoDexBots,32,33.3799,reeval,0,,,,,,,,,,,,
+evodex,EvoDexBots,33,34.3884,train_label,1,27,863,20.4331,102,0,0,102,3.4705,19,0,0,19
+evodex,EvoDexBots,33,34.3884,reeval,0,,,,,,,,,,,,
+evodex,EvoDexBots,34,35.3969,train_label,1,26,889,21.0285,102,0,0,102,4.1456,13,0,0,13
+evodex,EvoDexBots,34,35.3969,reeval,0,,,,,,,,,,,,
+evodex,EvoDexBots,35,36.4053,train_label,1,26,915,21.3647,103,0,0,103,3.3855,11,0,0,11
+evodex,EvoDexBots,35,36.4053,reeval,0,,,,,,,,,,,,
+evodex,EvoDexBots,36,37.4138,train_label,1,28,943,21.6688,103,0,0,103,5.2726,11,0,0,11
+evodex,EvoDexBots,36,37.4138,reeval,0,,,,,,,,,,,,

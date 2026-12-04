@@ -1,0 +1,56 @@
+{
+ "palm_E3M5_left": {
+  "rgba": "0 0 0 1",
+  "source": "mtl palm_E3M5_left.obj",
+  "link": "palm",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/shadow/vendor_left/meshes/palm_E3M5_left.obj"
+ },
+ "f_knuckle_E3M5": {
+  "rgba": "0.5 0.5 0.5 1",
+  "source": "mtl f_knuckle_E3M5.obj",
+  "link": "lfknuckle",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/shadow/vendor_left/meshes/f_knuckle_E3M5.obj"
+ },
+ "f_proximal_E3M5": {
+  "rgba": "0 0 0 1",
+  "source": "mtl f_proximal_E3M5.obj",
+  "link": "lfproximal",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/shadow/vendor_left/meshes/f_proximal_E3M5.obj"
+ },
+ "f_middle_E3M5": {
+  "rgba": "0 0 0 1",
+  "source": "mtl f_middle_E3M5.obj",
+  "link": "lfmiddle",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/shadow/vendor_left/meshes/f_middle_E3M5.obj"
+ },
+ "f_distal_pst": {
+  "rgba": "0 0 0 1",
+  "source": "mtl f_distal_pst.obj",
+  "link": "lfdistal",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/shadow/vendor_left/meshes/f_distal_pst.obj"
+ },
+ "lf_metacarpal_E3M5_left": {
+  "rgba": "0 0 0 1",
+  "source": "mtl lf_metacarpal_E3M5_left.obj",
+  "link": "lfmetacarpal",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/shadow/vendor_left/meshes/lf_metacarpal_E3M5_left.obj"
+ },
+ "th_proximal_E3M5": {
+  "rgba": "0 0 0 1",
+  "source": "mtl th_proximal_E3M5.obj",
+  "link": "thproximal",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/shadow/vendor_left/meshes/th_proximal_E3M5.obj"
+ },
+ "th_middle_E3M5": {
+  "rgba": "0 0 0 1",
+  "source": "mtl th_middle_E3M5.obj",
+  "link": "thmiddle",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/shadow/vendor_left/meshes/th_middle_E3M5.obj"
+ },
+ "th_distal_pst": {
+  "rgba": "0 0 0 1",
+  "source": "mtl th_distal_pst.obj",
+  "link": "thdistal",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/shadow/vendor_left/meshes/th_distal_pst.obj"
+ }
+}

@@ -1,0 +1,6 @@
+id,motors,fingers,goals_per_episode,episodes,niche,selection,urdf,render
+g0024r05_015706,8,2,4.8444,180,f2_uniform_s120_steer_mid_knAF,best 2-finger,urdfs/g0024r05_015706/g0024r05_015706.urdf,renders/g0024r05_015706.png
+g0025r05_053266,12,3,38.1739,69,f3_modular_s60_balanced_mid_kn1dof,best 3-finger,urdfs/g0025r05_053266/g0025r05_053266.urdf,renders/g0025r05_053266.png
+g0025r05_042580,16,4,45.3385,65,f4_modular_s360_steer_mid_knFA,best 4-finger,urdfs/g0025r05_042580/g0025r05_042580.urdf,renders/g0025r05_042580.png
+g0025r05_042584,20,5,45.75,64,f5_modular_s360_steer_mid_knFA,best 5-finger,urdfs/g0025r05_042584/g0025r05_042584.urdf,renders/g0025r05_042584.png
+g0021r05_096886,23,6,46.8082,73,f6_modular_s360_balanced_mid_knFA,best 6-finger,urdfs/g0021r05_096886/g0021r05_096886.urdf,renders/g0021r05_096886.png

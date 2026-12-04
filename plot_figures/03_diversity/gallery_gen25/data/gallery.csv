@@ -1,0 +1,25 @@
+id,motors,fingers,goals_per_episode,episodes,niche,selection,urdf,render
+g0024r05_015706,8,2,4.8444,180,f2_uniform_s120_steer_mid_knAF,diverse 2-finger,urdfs/g0024r05_015706/g0024r05_015706.urdf,renders/g0024r05_015706.png
+g0024r05_044207,8,2,1.9599,349,f2_mosaic_s240_balanced_large_knFA,diverse 2-finger,urdfs/g0024r05_044207/g0024r05_044207.urdf,renders/g0024r05_044207.png
+g0025r05_041723,8,2,1.2,250,f2_mosaic_s120_curl_tiny_kn1dof,diverse 2-finger,urdfs/g0025r05_041723/g0025r05_041723.urdf,renders/g0025r05_041723.png
+g0025r05_053266,12,3,38.1739,69,f3_modular_s60_balanced_mid_kn1dof,diverse 3-finger,urdfs/g0025r05_053266/g0025r05_053266.urdf,renders/g0025r05_053266.png
+g0025r05_033307,12,3,37.8621,58,f3_uniform_s120_steer_large_knAF,diverse 3-finger,urdfs/g0025r05_033307/g0025r05_033307.urdf,renders/g0025r05_033307.png
+g0025r05_048551,11,3,17.0722,97,f3_mosaic_s240_curl_large_kn1dof,diverse 3-finger,urdfs/g0025r05_048551/g0025r05_048551.urdf,renders/g0025r05_048551.png
+g0023r05_051954,12,3,33.5769,78,f3_mosaic_s240_steer_mid_knFA,diverse 3-finger,urdfs/g0023r05_051954/g0023r05_051954.urdf,renders/g0023r05_051954.png
+g0024r05_015547,12,3,34.2469,81,f3_modular_s240_balanced_large_knFA,diverse 3-finger,urdfs/g0024r05_015547/g0024r05_015547.urdf,renders/g0024r05_015547.png
+g0025r05_042580,16,4,45.3385,65,f4_modular_s360_steer_mid_knFA,diverse 4-finger,urdfs/g0025r05_042580/g0025r05_042580.urdf,renders/g0025r05_042580.png
+g0025r05_035775,15,4,29.3433,67,f4_mosaic_s240_balanced_large_knAF,diverse 4-finger,urdfs/g0025r05_035775/g0025r05_035775.urdf,renders/g0025r05_035775.png
+g0025r05_049921,16,4,34.6,70,f4_uniform_s120_steer_large_kn1dof,diverse 4-finger,urdfs/g0025r05_049921/g0025r05_049921.urdf,renders/g0025r05_049921.png
+g0025r05_097953,16,4,29.7419,62,f4_modular_s240_curl_tiny_kn1dof,diverse 4-finger,urdfs/g0025r05_097953/g0025r05_097953.urdf,renders/g0025r05_097953.png
+g0019r05_011604,14,4,30.0909,77,f4_modular_s120_balanced_mid_kn1dof,diverse 4-finger,urdfs/g0019r05_011604/g0019r05_011604.urdf,renders/g0019r05_011604.png
+g0025r05_042584,20,5,45.75,64,f5_modular_s360_steer_mid_knFA,diverse 5-finger,urdfs/g0025r05_042584/g0025r05_042584.urdf,renders/g0025r05_042584.png
+g0025r05_049795,18,5,41.3016,63,f5_mosaic_s240_curl_large_kn1dof,diverse 5-finger,urdfs/g0025r05_049795/g0025r05_049795.urdf,renders/g0025r05_049795.png
+g0024r04_087579,20,5,35.8824,51,f5_uniform_s240_balanced_tiny_knAF,diverse 5-finger,urdfs/g0024r04_087579/g0024r04_087579.urdf,renders/g0024r04_087579.png
+g0019r05_011640,17,5,35.5507,69,f5_modular_s120_balanced_mid_kn1dof,diverse 5-finger,urdfs/g0019r05_011640/g0019r05_011640.urdf,renders/g0019r05_011640.png
+g0025r04_015766,20,5,35.5493,71,f5_uniform_s60_steer_large_kn1dof,diverse 5-finger,urdfs/g0025r04_015766/g0025r04_015766.urdf,renders/g0025r04_015766.png
+g0021r05_096886,23,6,46.8082,73,f6_modular_s360_balanced_mid_knFA,diverse 6-finger,urdfs/g0021r05_096886/g0021r05_096886.urdf,renders/g0021r05_096886.png
+g0025r05_064889,24,6,45.7937,63,f6_mosaic_s240_steer_large_knAF,diverse 6-finger,urdfs/g0025r05_064889/g0025r05_064889.urdf,renders/g0025r05_064889.png
+g0022r05_048412,22,6,40.4667,45,f6_mosaic_s360_curl_tiny_kn1dof,diverse 6-finger,urdfs/g0022r05_048412/g0022r05_048412.urdf,renders/g0022r05_048412.png
+g0025r05_079176,24,6,33.0833,60,f6_uniform_s120_balanced_large_kn1dof,diverse 6-finger,urdfs/g0025r05_079176/g0025r05_079176.urdf,renders/g0025r05_079176.png
+g0025r05_088051,21,6,43.3158,57,f6_modular_s240_steer_mid_kn1dof,diverse 6-finger,urdfs/g0025r05_088051/g0025r05_088051.urdf,renders/g0025r05_088051.png
+g0020r03_048048,24,6,36.5614,57,f6_uniform_s360_steer_tiny_knFA,diverse 6-finger,urdfs/g0020r03_048048/g0020r03_048048.urdf,renders/g0020r03_048048.png

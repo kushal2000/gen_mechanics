@@ -1,0 +1,56 @@
+{
+ "palm_lower_left": {
+  "rgba": "0.02315 0.02315 0.02315 1",
+  "source": "mtl palm_lower_left.obj",
+  "link": "palm_lower_left",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/leap/vendor_left/meshes/palm_lower_left.obj"
+ },
+ "mcp_joint": {
+  "rgba": "0.02315 0.02315 0.02315 1",
+  "source": "mtl mcp_joint.obj",
+  "link": "mcp_joint_3",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/leap/vendor_left/meshes/mcp_joint.obj"
+ },
+ "pip": {
+  "rgba": "0.02315 0.02315 0.02315 1",
+  "source": "mtl pip.obj",
+  "link": "pip_3",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/leap/vendor_left/meshes/pip.obj"
+ },
+ "dip": {
+  "rgba": "0.02315 0.02315 0.02315 1",
+  "source": "mtl dip.obj",
+  "link": "dip_3",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/leap/vendor_left/meshes/dip.obj"
+ },
+ "fingertip": {
+  "rgba": "native",
+  "source": "mtl fingertip.obj",
+  "link": "fingertip_3",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/leap/vendor_left/meshes/fingertip.obj"
+ },
+ "pip_left": {
+  "rgba": "0.02315 0.02315 0.02315 1",
+  "source": "mtl pip_left.obj",
+  "link": "thumb_left_temp_base",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/leap/vendor_left/meshes/pip_left.obj"
+ },
+ "thumb_pip": {
+  "rgba": "0.02315 0.02315 0.02315 1",
+  "source": "mtl thumb_pip.obj",
+  "link": "thumb_pip",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/leap/vendor_left/meshes/thumb_pip.obj"
+ },
+ "thumb_dip": {
+  "rgba": "0.02315 0.02315 0.02315 1",
+  "source": "mtl thumb_dip.obj",
+  "link": "thumb_dip",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/leap/vendor_left/meshes/thumb_dip.obj"
+ },
+ "thumb_fingertip": {
+  "rgba": "native",
+  "source": "mtl thumb_fingertip.obj",
+  "link": "thumb_fingertip",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/leap/vendor_left/meshes/thumb_fingertip.obj"
+ }
+}

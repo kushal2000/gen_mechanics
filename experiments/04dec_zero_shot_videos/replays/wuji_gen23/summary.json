@@ -1,0 +1,1386 @@
+{
+ "hand": "debug_outputs/recentre_03dec/cal2/wuji2_gkc2.spec.json",
+ "name": "wuji",
+ "generation": 23,
+ "seed": 0,
+ "envs": 32,
+ "episodes": 128,
+ "goals_per_episode": 4.781,
+ "share_with_goal": 1.0,
+ "goal_histogram": {
+  "1": 30,
+  "2": 28,
+  "3": 13,
+  "4": 9,
+  "5": 8,
+  "6": 6,
+  "7": 5,
+  "8": 4,
+  "9": 4,
+  "10": 8,
+  "11": 2,
+  "12": 2,
+  "13": 1,
+  "14": 2,
+  "15": 1,
+  "16": 3,
+  "19": 1,
+  "23": 1
+ },
+ "chosen": [
+  {
+   "id": 121,
+   "env": 18,
+   "first": 0,
+   "last": 2261,
+   "goals": 23,
+   "ended": "dropped",
+   "seconds": 37.7,
+   "pen_lift_m": 0.1163,
+   "npz": "wuji_gen23_ep121_23goals.npz"
+  },
+  {
+   "id": 94,
+   "env": 24,
+   "first": 0,
+   "last": 1784,
+   "goals": 19,
+   "ended": "dropped",
+   "seconds": 29.75,
+   "pen_lift_m": 0.111,
+   "npz": "wuji_gen23_ep094_19goals.npz"
+  },
+  {
+   "id": 71,
+   "env": 4,
+   "first": 156,
+   "last": 1396,
+   "goals": 16,
+   "ended": "dropped",
+   "seconds": 20.68,
+   "pen_lift_m": 0.1213,
+   "npz": "wuji_gen23_ep071_16goals.npz"
+  },
+  {
+   "id": 59,
+   "env": 30,
+   "first": 0,
+   "last": 1179,
+   "goals": 16,
+   "ended": "dropped",
+   "seconds": 19.67,
+   "pen_lift_m": 0.1138,
+   "npz": "wuji_gen23_ep059_16goals.npz"
+  },
+  {
+   "id": 49,
+   "env": 14,
+   "first": 0,
+   "last": 966,
+   "goals": 16,
+   "ended": "dropped",
+   "seconds": 16.12,
+   "pen_lift_m": 0.1148,
+   "npz": "wuji_gen23_ep049_16goals.npz"
+  },
+  {
+   "id": 63,
+   "env": 8,
+   "first": 392,
+   "last": 1221,
+   "goals": 15,
+   "ended": "dropped",
+   "seconds": 13.83,
+   "pen_lift_m": 0.1082,
+   "npz": "wuji_gen23_ep063_15goals.npz"
+  }
+ ],
+ "all_episodes": [
+  {
+   "id": 0,
+   "env": 31,
+   "first": 0,
+   "last": 125,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 2.1,
+   "pen_lift_m": 0.1186
+  },
+  {
+   "id": 1,
+   "env": 21,
+   "first": 0,
+   "last": 153,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 2.57,
+   "pen_lift_m": 0.0948
+  },
+  {
+   "id": 2,
+   "env": 4,
+   "first": 0,
+   "last": 155,
+   "goals": 4,
+   "ended": "dropped",
+   "seconds": 2.6,
+   "pen_lift_m": 0.0999
+  },
+  {
+   "id": 3,
+   "env": 17,
+   "first": 0,
+   "last": 155,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 2.6,
+   "pen_lift_m": 0.1217
+  },
+  {
+   "id": 4,
+   "env": 6,
+   "first": 0,
+   "last": 187,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 3.13,
+   "pen_lift_m": 0.1187
+  },
+  {
+   "id": 5,
+   "env": 20,
+   "first": 0,
+   "last": 219,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 3.67,
+   "pen_lift_m": 0.0877
+  },
+  {
+   "id": 6,
+   "env": 28,
+   "first": 0,
+   "last": 222,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 3.72,
+   "pen_lift_m": 0.1183
+  },
+  {
+   "id": 7,
+   "env": 17,
+   "first": 156,
+   "last": 259,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 1.73,
+   "pen_lift_m": 0.0946
+  },
+  {
+   "id": 8,
+   "env": 3,
+   "first": 0,
+   "last": 320,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 5.35,
+   "pen_lift_m": 0.0728
+  },
+  {
+   "id": 9,
+   "env": 23,
+   "first": 0,
+   "last": 331,
+   "goals": 4,
+   "ended": "dropped",
+   "seconds": 5.53,
+   "pen_lift_m": 0.1203
+  },
+  {
+   "id": 10,
+   "env": 10,
+   "first": 0,
+   "last": 334,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 5.58,
+   "pen_lift_m": 0.0921
+  },
+  {
+   "id": 11,
+   "env": 0,
+   "first": 0,
+   "last": 346,
+   "goals": 5,
+   "ended": "dropped",
+   "seconds": 5.78,
+   "pen_lift_m": 0.1195
+  },
+  {
+   "id": 12,
+   "env": 31,
+   "first": 126,
+   "last": 358,
+   "goals": 3,
+   "ended": "dropped",
+   "seconds": 3.88,
+   "pen_lift_m": 0.1264
+  },
+  {
+   "id": 13,
+   "env": 22,
+   "first": 0,
+   "last": 365,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 6.1,
+   "pen_lift_m": 0.0756
+  },
+  {
+   "id": 14,
+   "env": 8,
+   "first": 0,
+   "last": 391,
+   "goals": 5,
+   "ended": "dropped",
+   "seconds": 6.53,
+   "pen_lift_m": 0.1163
+  },
+  {
+   "id": 15,
+   "env": 12,
+   "first": 0,
+   "last": 408,
+   "goals": 7,
+   "ended": "dropped",
+   "seconds": 6.82,
+   "pen_lift_m": 0.1174
+  },
+  {
+   "id": 16,
+   "env": 25,
+   "first": 0,
+   "last": 447,
+   "goals": 4,
+   "ended": "dropped",
+   "seconds": 7.47,
+   "pen_lift_m": 0.1104
+  },
+  {
+   "id": 17,
+   "env": 23,
+   "first": 332,
+   "last": 466,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 2.25,
+   "pen_lift_m": 0.0945
+  },
+  {
+   "id": 18,
+   "env": 7,
+   "first": 0,
+   "last": 492,
+   "goals": 6,
+   "ended": "dropped",
+   "seconds": 8.22,
+   "pen_lift_m": 0.0981
+  },
+  {
+   "id": 19,
+   "env": 6,
+   "first": 188,
+   "last": 502,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 5.25,
+   "pen_lift_m": 0.0736
+  },
+  {
+   "id": 20,
+   "env": 2,
+   "first": 0,
+   "last": 510,
+   "goals": 11,
+   "ended": "dropped",
+   "seconds": 8.52,
+   "pen_lift_m": 0.1153
+  },
+  {
+   "id": 21,
+   "env": 31,
+   "first": 359,
+   "last": 552,
+   "goals": 3,
+   "ended": "dropped",
+   "seconds": 3.23,
+   "pen_lift_m": 0.0813
+  },
+  {
+   "id": 22,
+   "env": 17,
+   "first": 260,
+   "last": 554,
+   "goals": 3,
+   "ended": "dropped",
+   "seconds": 4.92,
+   "pen_lift_m": 0.1209
+  },
+  {
+   "id": 23,
+   "env": 20,
+   "first": 220,
+   "last": 558,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 5.65,
+   "pen_lift_m": 0.0958
+  },
+  {
+   "id": 24,
+   "env": 29,
+   "first": 0,
+   "last": 566,
+   "goals": 5,
+   "ended": "dropped",
+   "seconds": 9.45,
+   "pen_lift_m": 0.1044
+  },
+  {
+   "id": 25,
+   "env": 22,
+   "first": 366,
+   "last": 577,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 3.53,
+   "pen_lift_m": 0.087
+  },
+  {
+   "id": 26,
+   "env": 10,
+   "first": 335,
+   "last": 582,
+   "goals": 5,
+   "ended": "dropped",
+   "seconds": 4.13,
+   "pen_lift_m": 0.1054
+  },
+  {
+   "id": 27,
+   "env": 13,
+   "first": 0,
+   "last": 600,
+   "goals": 8,
+   "ended": "dropped",
+   "seconds": 10.02,
+   "pen_lift_m": 0.1097
+  },
+  {
+   "id": 28,
+   "env": 25,
+   "first": 448,
+   "last": 606,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 2.65,
+   "pen_lift_m": 0.0968
+  },
+  {
+   "id": 29,
+   "env": 5,
+   "first": 0,
+   "last": 611,
+   "goals": 10,
+   "ended": "dropped",
+   "seconds": 10.2,
+   "pen_lift_m": 0.1156
+  },
+  {
+   "id": 30,
+   "env": 17,
+   "first": 555,
+   "last": 613,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 0.98,
+   "pen_lift_m": 0.0277
+  },
+  {
+   "id": 31,
+   "env": 23,
+   "first": 467,
+   "last": 648,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 3.03,
+   "pen_lift_m": 0.1012
+  },
+  {
+   "id": 32,
+   "env": 12,
+   "first": 409,
+   "last": 655,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 4.12,
+   "pen_lift_m": 0.0831
+  },
+  {
+   "id": 33,
+   "env": 27,
+   "first": 0,
+   "last": 664,
+   "goals": 1,
+   "ended": "timeout",
+   "seconds": 11.08,
+   "pen_lift_m": 0.0837
+  },
+  {
+   "id": 34,
+   "env": 15,
+   "first": 0,
+   "last": 678,
+   "goals": 1,
+   "ended": "timeout",
+   "seconds": 11.32,
+   "pen_lift_m": 0.1295
+  },
+  {
+   "id": 35,
+   "env": 2,
+   "first": 511,
+   "last": 705,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 3.25,
+   "pen_lift_m": 0.1185
+  },
+  {
+   "id": 36,
+   "env": 1,
+   "first": 0,
+   "last": 727,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 12.13,
+   "pen_lift_m": 0.1198
+  },
+  {
+   "id": 37,
+   "env": 5,
+   "first": 612,
+   "last": 727,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 1.93,
+   "pen_lift_m": 0.0807
+  },
+  {
+   "id": 38,
+   "env": 10,
+   "first": 583,
+   "last": 761,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 2.98,
+   "pen_lift_m": 0.0829
+  },
+  {
+   "id": 39,
+   "env": 31,
+   "first": 553,
+   "last": 806,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 4.23,
+   "pen_lift_m": 0.0975
+  },
+  {
+   "id": 40,
+   "env": 11,
+   "first": 0,
+   "last": 823,
+   "goals": 10,
+   "ended": "dropped",
+   "seconds": 13.73,
+   "pen_lift_m": 0.1236
+  },
+  {
+   "id": 41,
+   "env": 12,
+   "first": 656,
+   "last": 857,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 3.37,
+   "pen_lift_m": 0.1239
+  },
+  {
+   "id": 42,
+   "env": 26,
+   "first": 0,
+   "last": 861,
+   "goals": 9,
+   "ended": "dropped",
+   "seconds": 14.37,
+   "pen_lift_m": 0.1061
+  },
+  {
+   "id": 43,
+   "env": 7,
+   "first": 493,
+   "last": 868,
+   "goals": 5,
+   "ended": "dropped",
+   "seconds": 6.27,
+   "pen_lift_m": 0.0963
+  },
+  {
+   "id": 44,
+   "env": 28,
+   "first": 223,
+   "last": 873,
+   "goals": 6,
+   "ended": "dropped",
+   "seconds": 10.85,
+   "pen_lift_m": 0.1172
+  },
+  {
+   "id": 45,
+   "env": 19,
+   "first": 0,
+   "last": 878,
+   "goals": 5,
+   "ended": "dropped",
+   "seconds": 14.65,
+   "pen_lift_m": 0.1113
+  },
+  {
+   "id": 46,
+   "env": 23,
+   "first": 649,
+   "last": 890,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 4.03,
+   "pen_lift_m": 0.0915
+  },
+  {
+   "id": 47,
+   "env": 17,
+   "first": 614,
+   "last": 922,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 5.15,
+   "pen_lift_m": 0.1101
+  },
+  {
+   "id": 48,
+   "env": 25,
+   "first": 607,
+   "last": 957,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 5.85,
+   "pen_lift_m": 0.1125
+  },
+  {
+   "id": 49,
+   "env": 14,
+   "first": 0,
+   "last": 966,
+   "goals": 16,
+   "ended": "dropped",
+   "seconds": 16.12,
+   "pen_lift_m": 0.1148,
+   "npz": "wuji_gen23_ep049_16goals.npz"
+  },
+  {
+   "id": 50,
+   "env": 16,
+   "first": 0,
+   "last": 968,
+   "goals": 12,
+   "ended": "dropped",
+   "seconds": 16.15,
+   "pen_lift_m": 0.1235
+  },
+  {
+   "id": 51,
+   "env": 29,
+   "first": 567,
+   "last": 994,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 7.13,
+   "pen_lift_m": 0.1014
+  },
+  {
+   "id": 52,
+   "env": 2,
+   "first": 706,
+   "last": 1006,
+   "goals": 3,
+   "ended": "dropped",
+   "seconds": 5.02,
+   "pen_lift_m": 0.113
+  },
+  {
+   "id": 53,
+   "env": 28,
+   "first": 874,
+   "last": 1094,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 3.68,
+   "pen_lift_m": 0.0953
+  },
+  {
+   "id": 54,
+   "env": 10,
+   "first": 762,
+   "last": 1095,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 5.57,
+   "pen_lift_m": 0.1101
+  },
+  {
+   "id": 55,
+   "env": 7,
+   "first": 869,
+   "last": 1107,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 3.98,
+   "pen_lift_m": 0.1137
+  },
+  {
+   "id": 56,
+   "env": 23,
+   "first": 891,
+   "last": 1159,
+   "goals": 4,
+   "ended": "dropped",
+   "seconds": 4.48,
+   "pen_lift_m": 0.0951
+  },
+  {
+   "id": 57,
+   "env": 21,
+   "first": 154,
+   "last": 1170,
+   "goals": 8,
+   "ended": "dropped",
+   "seconds": 16.95,
+   "pen_lift_m": 0.1055
+  },
+  {
+   "id": 58,
+   "env": 3,
+   "first": 321,
+   "last": 1175,
+   "goals": 7,
+   "ended": "dropped",
+   "seconds": 14.25,
+   "pen_lift_m": 0.1008
+  },
+  {
+   "id": 59,
+   "env": 30,
+   "first": 0,
+   "last": 1179,
+   "goals": 16,
+   "ended": "dropped",
+   "seconds": 19.67,
+   "pen_lift_m": 0.1138,
+   "npz": "wuji_gen23_ep059_16goals.npz"
+  },
+  {
+   "id": 60,
+   "env": 12,
+   "first": 858,
+   "last": 1195,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 5.63,
+   "pen_lift_m": 0.0955
+  },
+  {
+   "id": 61,
+   "env": 27,
+   "first": 665,
+   "last": 1204,
+   "goals": 10,
+   "ended": "dropped",
+   "seconds": 9.0,
+   "pen_lift_m": 0.1028
+  },
+  {
+   "id": 62,
+   "env": 9,
+   "first": 0,
+   "last": 1215,
+   "goals": 14,
+   "ended": "dropped",
+   "seconds": 20.27,
+   "pen_lift_m": 0.1172
+  },
+  {
+   "id": 63,
+   "env": 8,
+   "first": 392,
+   "last": 1221,
+   "goals": 15,
+   "ended": "dropped",
+   "seconds": 13.83,
+   "pen_lift_m": 0.1082,
+   "npz": "wuji_gen23_ep063_15goals.npz"
+  },
+  {
+   "id": 64,
+   "env": 16,
+   "first": 969,
+   "last": 1242,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 4.57,
+   "pen_lift_m": 0.0935
+  },
+  {
+   "id": 65,
+   "env": 11,
+   "first": 824,
+   "last": 1316,
+   "goals": 3,
+   "ended": "dropped",
+   "seconds": 8.22,
+   "pen_lift_m": 0.1216
+  },
+  {
+   "id": 66,
+   "env": 29,
+   "first": 995,
+   "last": 1326,
+   "goals": 3,
+   "ended": "dropped",
+   "seconds": 5.53,
+   "pen_lift_m": 0.1001
+  },
+  {
+   "id": 67,
+   "env": 28,
+   "first": 1095,
+   "last": 1329,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 3.92,
+   "pen_lift_m": 0.114
+  },
+  {
+   "id": 68,
+   "env": 25,
+   "first": 958,
+   "last": 1368,
+   "goals": 5,
+   "ended": "dropped",
+   "seconds": 6.85,
+   "pen_lift_m": 0.0983
+  },
+  {
+   "id": 69,
+   "env": 31,
+   "first": 807,
+   "last": 1372,
+   "goals": 6,
+   "ended": "dropped",
+   "seconds": 9.43,
+   "pen_lift_m": 0.1167
+  },
+  {
+   "id": 70,
+   "env": 27,
+   "first": 1205,
+   "last": 1388,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 3.07,
+   "pen_lift_m": 0.1038
+  },
+  {
+   "id": 71,
+   "env": 4,
+   "first": 156,
+   "last": 1396,
+   "goals": 16,
+   "ended": "dropped",
+   "seconds": 20.68,
+   "pen_lift_m": 0.1213,
+   "npz": "wuji_gen23_ep071_16goals.npz"
+  },
+  {
+   "id": 72,
+   "env": 23,
+   "first": 1160,
+   "last": 1414,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 4.25,
+   "pen_lift_m": 0.0774
+  },
+  {
+   "id": 73,
+   "env": 1,
+   "first": 728,
+   "last": 1441,
+   "goals": 6,
+   "ended": "dropped",
+   "seconds": 11.9,
+   "pen_lift_m": 0.0983
+  },
+  {
+   "id": 74,
+   "env": 13,
+   "first": 601,
+   "last": 1441,
+   "goals": 10,
+   "ended": "dropped",
+   "seconds": 14.02,
+   "pen_lift_m": 0.1188
+  },
+  {
+   "id": 75,
+   "env": 11,
+   "first": 1317,
+   "last": 1456,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 2.33,
+   "pen_lift_m": 0.1157
+  },
+  {
+   "id": 76,
+   "env": 3,
+   "first": 1176,
+   "last": 1486,
+   "goals": 3,
+   "ended": "dropped",
+   "seconds": 5.18,
+   "pen_lift_m": 0.1064
+  },
+  {
+   "id": 77,
+   "env": 8,
+   "first": 1222,
+   "last": 1489,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 4.47,
+   "pen_lift_m": 0.1124
+  },
+  {
+   "id": 78,
+   "env": 21,
+   "first": 1171,
+   "last": 1501,
+   "goals": 3,
+   "ended": "dropped",
+   "seconds": 5.52,
+   "pen_lift_m": 0.1112
+  },
+  {
+   "id": 79,
+   "env": 25,
+   "first": 1369,
+   "last": 1533,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 2.75,
+   "pen_lift_m": 0.1195
+  },
+  {
+   "id": 80,
+   "env": 22,
+   "first": 578,
+   "last": 1534,
+   "goals": 10,
+   "ended": "dropped",
+   "seconds": 15.95,
+   "pen_lift_m": 0.1081
+  },
+  {
+   "id": 81,
+   "env": 4,
+   "first": 1397,
+   "last": 1537,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 2.35,
+   "pen_lift_m": 0.0882
+  },
+  {
+   "id": 82,
+   "env": 6,
+   "first": 503,
+   "last": 1582,
+   "goals": 8,
+   "ended": "dropped",
+   "seconds": 18.0,
+   "pen_lift_m": 0.11
+  },
+  {
+   "id": 83,
+   "env": 26,
+   "first": 862,
+   "last": 1610,
+   "goals": 3,
+   "ended": "dropped",
+   "seconds": 12.48,
+   "pen_lift_m": 0.1076
+  },
+  {
+   "id": 84,
+   "env": 21,
+   "first": 1502,
+   "last": 1623,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 2.03,
+   "pen_lift_m": 0.1023
+  },
+  {
+   "id": 85,
+   "env": 19,
+   "first": 879,
+   "last": 1628,
+   "goals": 4,
+   "ended": "dropped",
+   "seconds": 12.5,
+   "pen_lift_m": 0.1092
+  },
+  {
+   "id": 86,
+   "env": 5,
+   "first": 728,
+   "last": 1648,
+   "goals": 10,
+   "ended": "dropped",
+   "seconds": 15.35,
+   "pen_lift_m": 0.0998
+  },
+  {
+   "id": 87,
+   "env": 21,
+   "first": 1624,
+   "last": 1682,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 0.98,
+   "pen_lift_m": 0.0321
+  },
+  {
+   "id": 88,
+   "env": 25,
+   "first": 1534,
+   "last": 1684,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 2.52,
+   "pen_lift_m": 0.1065
+  },
+  {
+   "id": 89,
+   "env": 10,
+   "first": 1096,
+   "last": 1704,
+   "goals": 9,
+   "ended": "dropped",
+   "seconds": 10.15,
+   "pen_lift_m": 0.127
+  },
+  {
+   "id": 90,
+   "env": 0,
+   "first": 347,
+   "last": 1723,
+   "goals": 6,
+   "ended": "dropped",
+   "seconds": 22.95,
+   "pen_lift_m": 0.1014
+  },
+  {
+   "id": 91,
+   "env": 1,
+   "first": 1442,
+   "last": 1725,
+   "goals": 4,
+   "ended": "dropped",
+   "seconds": 4.73,
+   "pen_lift_m": 0.1214
+  },
+  {
+   "id": 92,
+   "env": 17,
+   "first": 923,
+   "last": 1772,
+   "goals": 3,
+   "ended": "timeout",
+   "seconds": 14.17,
+   "pen_lift_m": 0.0905
+  },
+  {
+   "id": 93,
+   "env": 20,
+   "first": 559,
+   "last": 1772,
+   "goals": 14,
+   "ended": "dropped",
+   "seconds": 20.23,
+   "pen_lift_m": 0.1249
+  },
+  {
+   "id": 94,
+   "env": 24,
+   "first": 0,
+   "last": 1784,
+   "goals": 19,
+   "ended": "dropped",
+   "seconds": 29.75,
+   "pen_lift_m": 0.111,
+   "npz": "wuji_gen23_ep094_19goals.npz"
+  },
+  {
+   "id": 95,
+   "env": 23,
+   "first": 1415,
+   "last": 1800,
+   "goals": 4,
+   "ended": "dropped",
+   "seconds": 6.43,
+   "pen_lift_m": 0.0935
+  },
+  {
+   "id": 96,
+   "env": 30,
+   "first": 1180,
+   "last": 1849,
+   "goals": 9,
+   "ended": "dropped",
+   "seconds": 11.17,
+   "pen_lift_m": 0.1101
+  },
+  {
+   "id": 97,
+   "env": 5,
+   "first": 1649,
+   "last": 1853,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 3.42,
+   "pen_lift_m": 0.1079
+  },
+  {
+   "id": 98,
+   "env": 9,
+   "first": 1216,
+   "last": 1858,
+   "goals": 11,
+   "ended": "dropped",
+   "seconds": 10.72,
+   "pen_lift_m": 0.1184
+  },
+  {
+   "id": 99,
+   "env": 29,
+   "first": 1327,
+   "last": 1861,
+   "goals": 7,
+   "ended": "dropped",
+   "seconds": 8.92,
+   "pen_lift_m": 0.1021
+  },
+  {
+   "id": 100,
+   "env": 4,
+   "first": 1538,
+   "last": 1901,
+   "goals": 4,
+   "ended": "dropped",
+   "seconds": 6.07,
+   "pen_lift_m": 0.124
+  },
+  {
+   "id": 101,
+   "env": 16,
+   "first": 1243,
+   "last": 1942,
+   "goals": 5,
+   "ended": "dropped",
+   "seconds": 11.67,
+   "pen_lift_m": 0.1229
+  },
+  {
+   "id": 102,
+   "env": 1,
+   "first": 1726,
+   "last": 1949,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 3.73,
+   "pen_lift_m": 0.1044
+  },
+  {
+   "id": 103,
+   "env": 26,
+   "first": 1611,
+   "last": 1954,
+   "goals": 3,
+   "ended": "dropped",
+   "seconds": 5.73,
+   "pen_lift_m": 0.115
+  },
+  {
+   "id": 104,
+   "env": 8,
+   "first": 1490,
+   "last": 1960,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 7.85,
+   "pen_lift_m": 0.1251
+  },
+  {
+   "id": 105,
+   "env": 24,
+   "first": 1785,
+   "last": 1971,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 3.12,
+   "pen_lift_m": 0.0816
+  },
+  {
+   "id": 106,
+   "env": 27,
+   "first": 1389,
+   "last": 2002,
+   "goals": 9,
+   "ended": "dropped",
+   "seconds": 10.23,
+   "pen_lift_m": 0.1167
+  },
+  {
+   "id": 107,
+   "env": 16,
+   "first": 1943,
+   "last": 2003,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 1.02,
+   "pen_lift_m": 0.0353
+  },
+  {
+   "id": 108,
+   "env": 14,
+   "first": 967,
+   "last": 2032,
+   "goals": 10,
+   "ended": "dropped",
+   "seconds": 17.77,
+   "pen_lift_m": 0.1083
+  },
+  {
+   "id": 109,
+   "env": 0,
+   "first": 1724,
+   "last": 2042,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 5.32,
+   "pen_lift_m": 0.1068
+  },
+  {
+   "id": 110,
+   "env": 13,
+   "first": 1442,
+   "last": 2044,
+   "goals": 7,
+   "ended": "dropped",
+   "seconds": 10.05,
+   "pen_lift_m": 0.1225
+  },
+  {
+   "id": 111,
+   "env": 9,
+   "first": 1859,
+   "last": 2057,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 3.32,
+   "pen_lift_m": 0.1113
+  },
+  {
+   "id": 112,
+   "env": 5,
+   "first": 1854,
+   "last": 2088,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 3.92,
+   "pen_lift_m": 0.0888
+  },
+  {
+   "id": 113,
+   "env": 7,
+   "first": 1108,
+   "last": 2100,
+   "goals": 8,
+   "ended": "dropped",
+   "seconds": 16.55,
+   "pen_lift_m": 0.1072
+  },
+  {
+   "id": 114,
+   "env": 30,
+   "first": 1850,
+   "last": 2110,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 4.35,
+   "pen_lift_m": 0.0964
+  },
+  {
+   "id": 115,
+   "env": 27,
+   "first": 2003,
+   "last": 2184,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 3.03,
+   "pen_lift_m": 0.1193
+  },
+  {
+   "id": 116,
+   "env": 2,
+   "first": 1007,
+   "last": 2200,
+   "goals": 12,
+   "ended": "dropped",
+   "seconds": 19.9,
+   "pen_lift_m": 0.105
+  },
+  {
+   "id": 117,
+   "env": 19,
+   "first": 1629,
+   "last": 2201,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 9.55,
+   "pen_lift_m": 0.0846
+  },
+  {
+   "id": 118,
+   "env": 8,
+   "first": 1961,
+   "last": 2210,
+   "goals": 4,
+   "ended": "dropped",
+   "seconds": 4.17,
+   "pen_lift_m": 0.1199
+  },
+  {
+   "id": 119,
+   "env": 20,
+   "first": 1773,
+   "last": 2211,
+   "goals": 6,
+   "ended": "dropped",
+   "seconds": 7.32,
+   "pen_lift_m": 0.1
+  },
+  {
+   "id": 120,
+   "env": 31,
+   "first": 1373,
+   "last": 2247,
+   "goals": 7,
+   "ended": "dropped",
+   "seconds": 14.58,
+   "pen_lift_m": 0.122
+  },
+  {
+   "id": 121,
+   "env": 18,
+   "first": 0,
+   "last": 2261,
+   "goals": 23,
+   "ended": "dropped",
+   "seconds": 37.7,
+   "pen_lift_m": 0.1163,
+   "npz": "wuji_gen23_ep121_23goals.npz"
+  },
+  {
+   "id": 122,
+   "env": 9,
+   "first": 2058,
+   "last": 2271,
+   "goals": 2,
+   "ended": "dropped",
+   "seconds": 3.57,
+   "pen_lift_m": 0.1
+  },
+  {
+   "id": 123,
+   "env": 11,
+   "first": 1457,
+   "last": 2273,
+   "goals": 13,
+   "ended": "dropped",
+   "seconds": 13.62,
+   "pen_lift_m": 0.1166
+  },
+  {
+   "id": 124,
+   "env": 7,
+   "first": 2101,
+   "last": 2281,
+   "goals": 3,
+   "ended": "dropped",
+   "seconds": 3.02,
+   "pen_lift_m": 0.1099
+  },
+  {
+   "id": 125,
+   "env": 0,
+   "first": 2043,
+   "last": 2288,
+   "goals": 3,
+   "ended": "dropped",
+   "seconds": 4.1,
+   "pen_lift_m": 0.1208
+  },
+  {
+   "id": 126,
+   "env": 22,
+   "first": 1535,
+   "last": 2317,
+   "goals": 10,
+   "ended": "dropped",
+   "seconds": 13.05,
+   "pen_lift_m": 0.1205
+  },
+  {
+   "id": 127,
+   "env": 30,
+   "first": 2111,
+   "last": 2323,
+   "goals": 1,
+   "ended": "dropped",
+   "seconds": 3.55,
+   "pen_lift_m": 0.1073
+  }
+ ]
+}

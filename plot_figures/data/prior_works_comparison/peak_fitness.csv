@@ -1,0 +1,104 @@
+method,method_label,generation,env_steps_B,peak_reeval,peak_reeval_sem,peak_reeval_id,peak_reeval_cell,peak_reeval_fingers,peak_reeval_kind,peak_reeval_cummax,n_reevaluated,reeval_source,hod_peak_reeval_searched,hod_peak_reeval_trained,peak_label,peak_label_id,peak_label_cell,peak_label_fingers,peak_label_cummax,population
+ours,"CoEvolve (MAP-Elites, ours)",0,1.024,0.0,0.0,f4_uniform_s60_steer_large_kn1dof_00,f4_uniform_s60_steer_large_kn1dof,4,trained,0.0,100,debug_outputs/coevolve/v15/exp1_ours/top100_eval_g0.json,,,0.0081,f4_uniform_s60_steer_large_kn1dof_00,f4_uniform_s60_steer_large_kn1dof,4,0.0081,4096
+ours,"CoEvolve (MAP-Elites, ours)",1,2.048,0.01,0.01,f2_mosaic_s60_steer_tiny_knAF_00,f2_mosaic_s60_steer_tiny_knAF,2,trained,0.01,100,debug_outputs/coevolve/v15/exp1_ours/top100_eval_g1.json,,,0.0155,f4_mosaic_s120_steer_tiny_kn1dof_04,f4_mosaic_s120_steer_tiny_kn1dof,4,0.0155,4096
+ours,"CoEvolve (MAP-Elites, ours)",2,3.072,0.01,0.01,f2_uniform_s120_balanced_tiny_knAF_08,f2_uniform_s120_balanced_tiny_knAF,2,trained,0.01,100,debug_outputs/coevolve/v15/exp1_ours/top100_eval_g2.json,,,0.0155,f2_mosaic_s240_steer_large_knAF_09,f2_mosaic_s240_steer_large_knAF,2,0.0155,4096
+ours,"CoEvolve (MAP-Elites, ours)",3,4.096,0.01,0.01,f2_mosaic_s120_steer_mid_knAF_03,f2_mosaic_s120_steer_mid_knAF,2,trained,0.01,100,debug_outputs/coevolve/v15/exp1_ours/top100_eval_g3.json,,,0.0154,f2_uniform_s120_steer_tiny_kn1dof_03,f2_uniform_s120_steer_tiny_kn1dof,2,0.0155,4096
+ours,"CoEvolve (MAP-Elites, ours)",4,5.12,0.14,0.0349,f6_uniform_s360_steer_tiny_knFA_08,f6_uniform_s360_steer_tiny_knFA,6,trained,0.14,100,debug_outputs/coevolve/v15/exp1_ours/top100_eval_g4.json,,,0.084,f3_uniform_s120_steer_tiny_knFA_07,f3_uniform_s120_steer_tiny_knFA,3,0.084,4096
+ours,"CoEvolve (MAP-Elites, ours)",5,6.144,0.47,0.0502,g0005r05_080238,f3_uniform_s120_balanced_mid_knAF,3,trained,0.47,100,debug_outputs/coevolve/v15/exp1_ours/top100_eval_g5.json,,,0.4177,g0005r05_094683,f2_uniform_s120_balanced_mid_knAF,2,0.4177,4096
+ours,"CoEvolve (MAP-Elites, ours)",6,7.168,0.97,0.0388,g0006r05_087410,f5_uniform_s240_balanced_mid_knFA,5,trained,0.97,100,debug_outputs/coevolve/v15/exp1_ours/top100_eval_g6.json,,,0.9697,g0006r05_033274,f4_uniform_s240_balanced_mid_knFA,4,0.9697,4096
+ours,"CoEvolve (MAP-Elites, ours)",7,8.192,1.16,0.0368,g0007r05_062097,f5_uniform_s360_steer_mid_knFA,5,trained,1.16,100,debug_outputs/coevolve/v15/exp1_ours/top100_eval_g7.json,,,1.0812,g0007r05_027165,f5_modular_s360_balanced_mid_knFA,5,1.0812,4096
+ours,"CoEvolve (MAP-Elites, ours)",8,9.216,1.78,0.1252,g0008r05_069155,f6_modular_s360_balanced_large_knFA,6,trained,1.78,100,debug_outputs/coevolve/v15/exp1_ours/top100_eval_g8.json,,,1.5709,g0008r05_027318,f5_modular_s360_balanced_large_kn1dof,5,1.5709,4096
+ours,"CoEvolve (MAP-Elites, ours)",9,10.24,4.8,0.4557,g0008r05_069155,f6_modular_s360_balanced_large_knFA,6,trained,4.8,100,debug_outputs/coevolve/v15/exp1_ours/top100_eval_g9.json,,,3.8807,g0009r05_026611,f6_modular_s360_balanced_large_knFA,6,3.8807,4096
+ours,"CoEvolve (MAP-Elites, ours)",10,11.264,14.69,1.1793,g0010r05_022416,f6_uniform_s360_balanced_mid_knFA,6,trained,14.69,100,debug_outputs/coevolve/v15/exp1_ours/top100_eval_g10.json,,,8.2013,g0010r05_022416,f6_uniform_s360_balanced_mid_knFA,6,8.2013,4096
+ours,"CoEvolve (MAP-Elites, ours)",11,12.288,29.3,1.8124,g0011r04_023286,f6_uniform_s360_balanced_mid_kn1dof,6,trained,29.3,100,debug_outputs/coevolve/v15/exp1_ours/top100_eval_g11.json,,,24.013,g0010r04_022531,f6_uniform_s360_balanced_mid_knFA,6,24.013,4096
+ours,"CoEvolve (MAP-Elites, ours)",12,13.312,27.56,1.7343,g0012r05_068531,f6_uniform_s360_balanced_mid_knFA,6,trained,29.3,100,debug_outputs/coevolve/v15/exp1_ours/top100_eval_g12.json,,,22.8554,g0012r05_047040,f6_mosaic_s360_balanced_large_kn1dof,6,24.013,4096
+ours,"CoEvolve (MAP-Elites, ours)",13,14.336,30.75,1.9218,g0012r05_075473,f6_mosaic_s360_balanced_mid_knFA,6,trained,30.75,100,debug_outputs/coevolve/v15/exp1_ours/top100_eval_g13.json,,,25.1772,g0013r04_038524,f6_mosaic_s360_curl_mid_kn1dof,6,25.1772,4096
+ours,"CoEvolve (MAP-Elites, ours)",14,15.36,38.74,1.5845,g0009r05_026617,f6_modular_s360_balanced_large_knFA,6,trained,38.74,100,debug_outputs/coevolve/v15/exp1_ours/top100_eval_g14.json,,,36.5733,g0009r05_026617,f6_modular_s360_balanced_large_knFA,6,36.5733,4096
+ours,"CoEvolve (MAP-Elites, ours)",15,16.384,43.54,1.456,g0009r05_047192,f6_uniform_s360_balanced_large_kn1dof,6,trained,43.54,100,debug_outputs/coevolve/v15/exp1_ours/top100_eval_g15.json,,,41.4211,g0015r05_007945,f6_modular_s360_steer_mid_knFA,6,41.4211,4096
+ours,"CoEvolve (MAP-Elites, ours)",16,17.408,43.4,1.3339,g0014r05_089986,f6_modular_s360_balanced_mid_knAF,6,trained,43.54,100,debug_outputs/coevolve/v15/exp1_ours/top100_eval_g16.json,,,42.3651,g0016r04_063177,f6_uniform_s360_steer_large_knFA,6,42.3651,4096
+ours,"CoEvolve (MAP-Elites, ours)",17,18.432,46.76,1.0403,g0009r05_014018,f6_uniform_s360_balanced_large_knFA,6,trained,46.76,100,debug_outputs/coevolve/v15/exp1_ours/top100_eval_g17.json,,,46.9444,g0009r05_004061,f6_uniform_s360_balanced_mid_kn1dof,6,46.9444,4096
+ours,"CoEvolve (MAP-Elites, ours)",18,19.456,44.46,1.2719,g0013r05_015613,f5_modular_s240_steer_mid_knFA,5,trained,46.76,100,debug_outputs/coevolve/v15/exp1_ours/top100_eval_g18.json,,,46.8393,g0015r05_082936,f6_uniform_s360_balanced_mid_kn1dof,6,46.9444,4096
+ours,"CoEvolve (MAP-Elites, ours)",19,20.48,44.59,1.2294,g0019r05_065835,f6_uniform_s360_balanced_mid_kn1dof,6,trained,46.76,100,debug_outputs/coevolve/v15/exp1_ours/top100_eval_g19.json,,,45.1053,g0018r05_027289,f4_uniform_s240_balanced_large_kn1dof,4,46.9444,4096
+ours,"CoEvolve (MAP-Elites, ours)",20,21.504,,,,,,,,0,,,,46.7368,g0018r05_064081,f5_uniform_s360_balanced_large_knFA,5,46.9444,4096
+ours,"CoEvolve (MAP-Elites, ours)",21,22.528,,,,,,,,0,,,,45.8448,g0015r05_001087,f5_uniform_s360_steer_mid_knFA,5,46.9444,4096
+ours,"CoEvolve (MAP-Elites, ours)",22,23.552,,,,,,,,0,,,,47.6949,g0017r05_005609,f4_modular_s240_steer_mid_knFA,4,47.6949,4096
+ours,"CoEvolve (MAP-Elites, ours)",23,24.576,,,,,,,,0,,,,46.6667,g0022r05_028828,f5_uniform_s240_steer_mid_knFA,5,47.6949,4096
+ours,"CoEvolve (MAP-Elites, ours)",24,25.6,,,,,,,,0,,,,47.2353,g0024r05_025248,f6_mosaic_s240_balanced_mid_knFA,6,47.6949,4096
+ours,"CoEvolve (MAP-Elites, ours)",25,26.624,,,,,,,,0,,,,46.8082,g0021r05_096886,f6_modular_s360_balanced_mid_knFA,6,47.6949,4096
+greedy,CoEvolve (greedy),0,1.024,0.0,0.0,f4_uniform_s60_steer_large_kn1dof_00,f4_uniform_s60_steer_large_kn1dof,4,trained,0.0,100,debug_outputs/coevolve/v15/exp1_ours/top100_eval_g0.json,,,0.0081,f4_uniform_s60_steer_large_kn1dof_00,f4_uniform_s60_steer_large_kn1dof,4,0.0081,4096
+greedy,CoEvolve (greedy),1,2.048,,,,,,,,0,,,,0.0156,f3_mosaic_s60_balanced_mid_knAF_04,f3_mosaic_s60_balanced_mid_knAF,3,0.0156,4096
+greedy,CoEvolve (greedy),2,3.072,,,,,,,,0,,,,0.0388,f6_uniform_s240_steer_large_knAF_08,f6_uniform_s240_steer_large_knAF,6,0.0388,4096
+greedy,CoEvolve (greedy),3,4.096,,,,,,,,0,,,,0.1324,f3_uniform_s240_steer_tiny_knFA_04,f3_uniform_s240_steer_tiny_knFA,3,0.1324,4096
+greedy,CoEvolve (greedy),4,5.12,,,,,,,,0,,,,0.8841,g0004r05_004408,f3_uniform_s240_steer_tiny_knFA,3,0.8841,4096
+greedy,CoEvolve (greedy),5,6.144,,,,,,,,0,,,,1.0594,g0005r04_000816,f4_modular_s240_balanced_mid_knFA,4,1.0594,4096
+greedy,CoEvolve (greedy),6,7.168,,,,,,,,0,,,,1.1024,g0006r03_001270,f4_modular_s240_balanced_tiny_knFA,4,1.1024,4096
+greedy,CoEvolve (greedy),7,8.192,,,,,,,,0,,,,1.1287,g0007r04_000343,f5_mosaic_s360_balanced_mid_knFA,5,1.1287,4096
+greedy,CoEvolve (greedy),8,9.216,,,,,,,,0,,,,1.2654,g0008r05_011159,f6_modular_s360_balanced_mid_knAF,6,1.2654,4096
+greedy,CoEvolve (greedy),9,10.24,,,,,,,,0,,,,1.3424,g0009r04_000537,f5_mosaic_s240_steer_mid_knAF,5,1.3424,4096
+greedy,CoEvolve (greedy),10,11.264,,,,,,,,0,,,,6.2164,g0010r03_000066,f5_mosaic_s240_balanced_mid_knAF,5,6.2164,4096
+greedy,CoEvolve (greedy),11,12.288,,,,,,,,0,,,,24.4655,g0011r04_003125,f5_mosaic_s240_steer_mid_knAF,5,24.4655,4096
+greedy,CoEvolve (greedy),12,13.312,,,,,,,,0,,,,40.4894,g0012r04_000601,f5_modular_s240_balanced_mid_knAF,5,40.4894,4096
+greedy,CoEvolve (greedy),13,14.336,,,,,,,,0,,,,46.02,g0013r05_011669,f5_mosaic_s240_balanced_mid_knAF,5,46.02,4096
+greedy,CoEvolve (greedy),14,15.36,,,,,,,,0,,,,46.7442,g0014r04_000580,f5_mosaic_s240_balanced_mid_knAF,5,46.7442,4096
+greedy,CoEvolve (greedy),15,16.384,,,,,,,,0,,,,48.3208,g0015r05_009469,f5_mosaic_s240_balanced_mid_knAF,5,48.3208,4096
+greedy,CoEvolve (greedy),16,17.408,,,,,,,,0,,,,49.2745,g0016r05_005878,f6_mosaic_s240_balanced_mid_knAF,6,49.2745,4096
+greedy,CoEvolve (greedy),17,18.432,,,,,,,,0,,,,49.2903,g0017r04_000045,f6_mosaic_s240_steer_mid_knAF,6,49.2903,4096
+greedy,CoEvolve (greedy),18,19.456,,,,,,,,0,,,,49.2203,g0018r05_035596,f6_mosaic_s240_balanced_mid_knAF,6,49.2903,4096
+greedy,CoEvolve (greedy),19,20.48,,,,,,,,0,,,,49.0149,g0019r05_073059,f6_mosaic_s360_balanced_mid_knAF,6,49.2903,4096
+hod,House of Dextra,0,1.024,0.01,0.01,f4_uniform_s60_balanced_mid_knFA_03,f4_uniform_s60_balanced_mid_knFA,4,searched,0.01,110,debug_outputs/coevolve/v15/exp1_hod_search/g0/eval.json,0.01,0.0,0.0081,f4_uniform_s60_steer_large_kn1dof_00,f4_uniform_s60_steer_large_kn1dof,4,0.0081,4096
+hod,House of Dextra,1,2.048,0.01,0.01,f4_uniform_s60_steer_tiny_knAF_05,f4_uniform_s60_steer_tiny_knAF,4,searched,0.01,110,debug_outputs/coevolve/v15/exp1_hod_search/g1/eval.json,0.01,0.0,0.008,f6_uniform_s360_steer_mid_knFA_07,f6_uniform_s360_steer_mid_knFA,6,0.0081,4096
+hod,House of Dextra,2,3.072,0.01,0.01,g0003r05_014043,f3_mosaic_s60_balanced_large_kn1dof,3,searched,0.01,110,debug_outputs/coevolve/v15/exp1_hod_search/g2/eval.json,0.01,0.01,0.0157,f3_mosaic_s120_balanced_mid_knFA_02,f3_mosaic_s120_balanced_mid_knFA,3,0.0157,4096
+hod,House of Dextra,3,4.096,0.02,0.0141,g0004r01_012357,f3_mosaic_s120_steer_tiny_knAF,3,searched,0.02,110,debug_outputs/coevolve/v15/exp1_hod_search/g3/eval.json,0.02,0.02,0.031,f3_uniform_s240_balanced_tiny_knFA_09,f3_uniform_s240_balanced_tiny_knFA,3,0.031,4096
+hod,House of Dextra,4,5.12,0.04,0.0197,f4_uniform_s360_balanced_large_knAF_04,f4_uniform_s360_balanced_large_knAF,4,trained,0.04,110,debug_outputs/coevolve/v15/exp1_hod_search/g4/eval.json,0.02,0.04,0.0385,f5_uniform_s360_balanced_large_knAF_09,f5_uniform_s360_balanced_large_knAF,5,0.0385,4096
+hod,House of Dextra,5,6.144,0.06,0.0239,f6_uniform_s360_steer_large_knFA_05,f6_uniform_s360_steer_large_knFA,6,trained,0.06,110,debug_outputs/coevolve/v15/exp1_hod_search/g5/eval.json,0.05,0.06,0.0769,f4_uniform_s360_curl_tiny_kn1dof_02,f4_uniform_s360_curl_tiny_kn1dof,4,0.0769,4096
+hod,House of Dextra,6,7.168,0.36,0.0482,g0007r05_023661,f3_uniform_s240_balanced_tiny_knFA,3,searched,0.36,110,debug_outputs/coevolve/v15/exp1_hod_search/g6/eval.json,0.36,0.32,0.2345,f5_uniform_s360_steer_mid_knFA_01,f5_uniform_s360_steer_mid_knFA,5,0.2345,4096
+hod,House of Dextra,7,8.192,0.52,0.0522,g0008r05_043888,f4_uniform_s240_steer_mid_knFA,4,searched,0.52,110,debug_outputs/coevolve/v15/exp1_hod_search/g7/eval.json,0.52,0.47,0.3533,f5_uniform_s360_steer_mid_knFA_01,f5_uniform_s360_steer_mid_knFA,5,0.3533,4096
+hod,House of Dextra,8,9.216,0.58,0.0496,f5_uniform_s360_steer_mid_knFA_04,f5_uniform_s360_steer_mid_knFA,5,trained,0.58,110,debug_outputs/coevolve/v15/exp1_hod_search/g8/eval.json,0.55,0.58,0.4224,f5_uniform_s360_steer_mid_knFA_04,f5_uniform_s360_steer_mid_knFA,5,0.4224,4096
+hod,House of Dextra,9,10.24,0.62,0.0488,g0010r05_091795,f6_modular_s360_steer_mid_knFA,6,searched,0.62,110,debug_outputs/coevolve/v15/exp1_hod_search/g9/eval.json,0.62,0.59,0.5691,f3_uniform_s240_steer_mid_knFA_04,f3_uniform_s240_steer_mid_knFA,3,0.5691,4096
+hod,House of Dextra,10,11.264,0.7,0.0482,g0011r05_051214,f5_modular_s360_balanced_mid_knFA,5,searched,0.7,110,debug_outputs/coevolve/v15/exp1_hod_search/g10/eval.json,0.7,0.67,0.6278,f5_uniform_s360_balanced_mid_knFA_04,f5_uniform_s360_balanced_mid_knFA,5,0.6278,4096
+hod,House of Dextra,11,12.288,0.7,0.0461,f5_uniform_s360_steer_mid_knFA_04,f5_uniform_s360_steer_mid_knFA,5,trained,0.7,110,debug_outputs/coevolve/v15/exp1_hod_search/g11/eval.json,0.66,0.7,0.6374,f5_uniform_s360_steer_mid_knFA_01,f5_uniform_s360_steer_mid_knFA,5,0.6374,4096
+hod,House of Dextra,12,13.312,0.74,0.0441,g0013r05_051025,f6_modular_s360_balanced_large_knFA,6,searched,0.74,110,debug_outputs/coevolve/v15/exp1_hod_search/g12/eval.json,0.74,0.74,0.6923,f4_uniform_s240_balanced_tiny_knFA_04,f4_uniform_s240_balanced_tiny_knFA,4,0.6923,4096
+hod,House of Dextra,13,14.336,0.75,0.0435,f5_uniform_s240_steer_mid_knFA_04,f5_uniform_s240_steer_mid_knFA,5,trained,0.75,110,debug_outputs/coevolve/v15/exp1_hod_search/g13/eval.json,0.71,0.75,0.6703,f5_uniform_s240_steer_mid_knFA_04,f5_uniform_s240_steer_mid_knFA,5,0.6923,4096
+hod,House of Dextra,14,15.36,0.85,0.0435,g0015r05_084938,f6_uniform_s360_balanced_mid_knFA,6,searched,0.85,110,debug_outputs/coevolve/v15/exp1_hod_search/g14/eval.json,0.85,0.81,0.8373,f5_uniform_s360_steer_mid_knFA_01,f5_uniform_s360_steer_mid_knFA,5,0.8373,4096
+hod,House of Dextra,15,16.384,0.76,0.0452,f3_uniform_s120_balanced_tiny_knFA_03,f3_uniform_s120_balanced_tiny_knFA,3,trained,0.85,110,debug_outputs/coevolve/v15/exp1_hod_search/g15/eval.json,0.73,0.76,0.7463,f3_uniform_s120_balanced_tiny_knFA_03,f3_uniform_s120_balanced_tiny_knFA,3,0.8373,4096
+hod,House of Dextra,16,17.408,0.85,0.0458,g0017r04_051657,f5_mosaic_s360_balanced_mid_knFA,5,searched,0.85,110,debug_outputs/coevolve/v15/exp1_hod_search/g16/eval.json,0.85,0.84,0.8704,f5_uniform_s360_steer_mid_knFA_01,f5_uniform_s360_steer_mid_knFA,5,0.8704,4096
+hod,House of Dextra,17,18.432,1.0,0.0449,g0018r04_052631,f5_modular_s360_steer_mid_knFA,5,searched,1.0,110,debug_outputs/coevolve/v15/exp1_hod_search/g17/eval.json,1.0,0.89,0.8924,f5_uniform_s360_steer_mid_knFA_01,f5_uniform_s360_steer_mid_knFA,5,0.8924,4096
+hod,House of Dextra,18,19.456,1.0,0.0318,g0019r05_086156,f6_uniform_s360_steer_mid_knFA,6,searched,1.0,110,debug_outputs/coevolve/v15/exp1_hod_search/g18/eval.json,1.0,0.91,0.8664,f5_uniform_s360_steer_mid_knFA_01,f5_uniform_s360_steer_mid_knFA,5,0.8924,4096
+hod,House of Dextra,19,20.48,0.9,0.0302,f5_uniform_s360_steer_mid_knFA_01,f5_uniform_s360_steer_mid_knFA,5,trained,1.0,110,debug_outputs/coevolve/v15/exp1_hod_search/g19/eval.json,0.86,0.9,0.9196,f3_uniform_s240_steer_tiny_knFA_05,f3_uniform_s240_steer_tiny_knFA,3,0.9196,4096
+evodex,EvoDexBots,0,1.0205,0.12,0.0327,e000_07,f2_mosaic_s240_balanced_large_knFA,2,trained,0.12,20,debug_outputs/coevolve/v15/exp1_evodex/all_eval_g0.json,,,0.1435,e000_07,f2_mosaic_s240_balanced_large_knFA,2,0.1435,20
+evodex,EvoDexBots,1,2.0419,0.24,0.0429,e001_01,f2_uniform_s60_balanced_tiny_knFA,2,trained,0.24,19,debug_outputs/coevolve/v15/exp1_evodex/all_eval_g1.json,,,0.1604,e001_03,f2_mosaic_s60_balanced_large_knFA,2,0.1604,19
+evodex,EvoDexBots,2,3.0504,0.3,0.0461,e002_03,f2_mosaic_s240_balanced_mid_kn1dof,2,trained,0.3,24,debug_outputs/coevolve/v15/exp1_evodex/all_eval_g2.json,,,0.1852,e002_03,f2_mosaic_s240_balanced_mid_kn1dof,2,0.1852,24
+evodex,EvoDexBots,3,4.0588,0.55,0.05,e003_18,f2_uniform_s120_balanced_mid_knFA,2,trained,0.55,27,debug_outputs/coevolve/v15/exp1_evodex/all_eval_g3.json,,,0.4132,e003_18,f2_uniform_s120_balanced_mid_knFA,2,0.4132,27
+evodex,EvoDexBots,4,5.0733,0.13,0.0338,e004_15,f2_mosaic_s240_balanced_mid_knFA,2,trained,0.55,22,debug_outputs/coevolve/v15/exp1_evodex/all_eval_g4.json,,,0.0909,e004_15,f2_mosaic_s240_balanced_mid_knFA,2,0.4132,22
+evodex,EvoDexBots,5,6.0907,0.28,0.0451,e005_20,f2_mosaic_s120_balanced_mid_kn1dof,2,trained,0.55,21,debug_outputs/coevolve/v15/exp1_evodex/all_eval_g5.json,,,0.2045,e005_20,f2_mosaic_s120_balanced_mid_kn1dof,2,0.4132,21
+evodex,EvoDexBots,6,7.1022,0.16,0.0368,e006_17,f2_mosaic_s120_balanced_tiny_knFA,2,trained,0.55,23,debug_outputs/coevolve/v15/exp1_evodex/all_eval_g6.json,,,0.081,e006_20,f2_mosaic_s60_balanced_tiny_knFA,2,0.4132,23
+evodex,EvoDexBots,7,8.1166,0.59,0.0494,e007_05,f2_mosaic_s240_balanced_mid_knFA,2,trained,0.59,22,debug_outputs/coevolve/v15/exp1_evodex/all_eval_g7.json,,,0.5677,e007_05,f2_mosaic_s240_balanced_mid_knFA,2,0.5677,22
+evodex,EvoDexBots,8,9.1251,0.55,0.05,e008_07,f2_mosaic_s240_balanced_tiny_knFA,2,trained,0.59,24,debug_outputs/coevolve/v15/exp1_evodex/all_eval_g8.json,,,0.4465,e008_07,f2_mosaic_s240_balanced_tiny_knFA,2,0.5677,24
+evodex,EvoDexBots,9,10.1425,0.35,0.05,e009_04,f2_uniform_s240_steer_mid_knAF,2,trained,0.59,21,debug_outputs/coevolve/v15/exp1_evodex/all_eval_g9.json,,,0.2635,e009_04,f2_uniform_s240_steer_mid_knAF,2,0.5677,21
+evodex,EvoDexBots,10,11.157,0.3,0.0461,e010_02,f2_mosaic_s240_balanced_mid_knFA,2,trained,0.59,22,debug_outputs/coevolve/v15/exp1_evodex/all_eval_g10.json,,,0.1912,e010_02,f2_mosaic_s240_balanced_mid_knFA,2,0.5677,22
+evodex,EvoDexBots,11,12.1654,0.73,0.0446,e011_14,f2_mosaic_s120_balanced_mid_knFA,2,trained,0.73,25,debug_outputs/coevolve/v15/exp1_evodex/all_eval_g11.json,,,0.6058,e011_14,f2_mosaic_s120_balanced_mid_knFA,2,0.6058,25
+evodex,EvoDexBots,12,13.1739,0.95,0.0261,e012_06,f2_uniform_s120_steer_large_knFA,2,trained,0.95,28,debug_outputs/coevolve/v15/exp1_evodex/all_eval_g12.json,,,0.8359,e012_06,f2_uniform_s120_steer_large_knFA,2,0.8359,28
+evodex,EvoDexBots,13,14.1884,0.64,0.0482,e013_18,f2_uniform_s120_steer_large_knFA,2,trained,0.95,22,debug_outputs/coevolve/v15/exp1_evodex/all_eval_g13.json,,,0.5163,e013_18,f2_uniform_s120_steer_large_knFA,2,0.8359,22
+evodex,EvoDexBots,14,15.1968,0.74,0.0463,e014_07,f2_mosaic_s120_steer_large_knFA,2,trained,0.95,28,debug_outputs/coevolve/v15/exp1_evodex/all_eval_g14.json,,,0.5335,e014_07,f2_mosaic_s120_steer_large_knFA,2,0.8359,28
+evodex,EvoDexBots,15,16.2083,0.41,0.0494,e015_18,f2_mosaic_s120_balanced_mid_knFA,2,trained,0.95,23,debug_outputs/coevolve/v15/exp1_evodex/all_eval_g15.json,,,0.3144,e015_18,f2_mosaic_s120_balanced_mid_knFA,2,0.8359,23
+evodex,EvoDexBots,16,17.2167,0.46,0.0501,e016_09,f2_mosaic_s120_steer_mid_kn1dof,2,trained,0.95,26,debug_outputs/coevolve/v15/exp1_evodex/all_eval_g16.json,,,0.4097,e016_09,f2_mosaic_s120_steer_mid_kn1dof,2,0.8359,26
+evodex,EvoDexBots,17,18.2252,0.7,0.0461,e017_07,f2_uniform_s120_steer_mid_knFA,2,trained,0.95,27,debug_outputs/coevolve/v15/exp1_evodex/all_eval_g17.json,,,0.5442,e017_07,f2_uniform_s120_steer_mid_knFA,2,0.8359,27
+evodex,EvoDexBots,18,19.2336,0.54,0.0501,e018_15,f2_uniform_s240_steer_large_kn1dof,2,trained,0.95,26,debug_outputs/coevolve/v15/exp1_evodex/all_eval_g18.json,,,0.4242,e018_15,f2_uniform_s240_steer_large_kn1dof,2,0.8359,26
+evodex,EvoDexBots,19,20.2501,0.3,0.0461,e019_00,f2_mosaic_s240_steer_mid_knFA,2,trained,0.95,30,debug_outputs/coevolve/v15/exp1_evodex/all_eval_g19.json,,,0.2712,e019_08,f2_mosaic_s120_balanced_mid_knFA,2,0.8359,30
+evodex,EvoDexBots,20,21.2585,,,,,,,,0,,,,0.451,e020_11,f2_mosaic_s240_steer_mid_knFA,2,0.8359,27
+evodex,EvoDexBots,21,22.267,,,,,,,,0,,,,0.5086,e021_04,f2_uniform_s120_steer_mid_knFA,2,0.8359,28
+evodex,EvoDexBots,22,23.2754,,,,,,,,0,,,,0.5894,e022_17,f2_mosaic_s120_steer_mid_knFA,2,0.8359,26
+evodex,EvoDexBots,23,24.2919,,,,,,,,0,,,,0.7723,e023_19,f2_mosaic_s240_steer_large_knFA,2,0.8359,30
+evodex,EvoDexBots,24,25.3003,,,,,,,,0,,,,0.6133,e024_12,f2_mosaic_s240_steer_large_knFA,2,0.8359,26
+evodex,EvoDexBots,25,26.3088,,,,,,,,0,,,,0.5116,e025_12,f2_uniform_s240_steer_mid_knFA,2,0.8359,26
+evodex,EvoDexBots,26,27.3172,,,,,,,,0,,,,0.7573,e026_09,f2_mosaic_s240_steer_mid_knFA,2,0.8359,28
+evodex,EvoDexBots,27,28.3257,,,,,,,,0,,,,0.843,e027_23,f2_mosaic_s240_steer_mid_knFA,2,0.843,25
+evodex,EvoDexBots,28,29.3381,,,,,,,,0,,,,0.7239,e028_01,f2_mosaic_s120_steer_mid_knFA,2,0.843,29
+evodex,EvoDexBots,29,30.3506,,,,,,,,0,,,,0.7412,e029_26,f2_mosaic_s240_steer_mid_knFA,2,0.843,29
+evodex,EvoDexBots,30,31.359,,,,,,,,0,,,,0.4491,e030_03,f2_uniform_s120_steer_large_kn1dof,2,0.843,25
+evodex,EvoDexBots,31,32.3715,,,,,,,,0,,,,0.6773,e031_25,f2_mosaic_s120_steer_mid_knFA,2,0.843,29
+evodex,EvoDexBots,32,33.3799,,,,,,,,0,,,,0.5773,e032_27,f2_uniform_s240_steer_large_knFA,2,0.843,28
+evodex,EvoDexBots,33,34.3884,,,,,,,,0,,,,0.6214,e033_05,f2_uniform_s120_steer_large_knFA,2,0.843,27
+evodex,EvoDexBots,34,35.3969,,,,,,,,0,,,,0.9078,e034_21,f2_uniform_s240_steer_mid_knFA,2,0.9078,26
+evodex,EvoDexBots,35,36.4053,,,,,,,,0,,,,0.6581,e035_20,f2_uniform_s120_steer_mid_knFA,2,0.9078,26
+evodex,EvoDexBots,36,37.4138,,,,,,,,0,,,,0.7625,e036_10,f2_mosaic_s120_steer_mid_knFA,2,0.9078,28

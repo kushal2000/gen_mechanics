@@ -1,0 +1,80 @@
+{
+ "left_hand_C_MC_visual": {
+  "rgba": "0.79216 0.81961 0.93333 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_hand_C_MC",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/kuka_sharpa_description/left_sharpa_meshes/left_hand_C_MC_visual.STL"
+ },
+ "left_DP_visual": {
+  "rgba": "0.79216 0.81961 0.93333 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_ring_DP",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/kuka_sharpa_description/left_sharpa_meshes/left_DP_visual.STL"
+ },
+ "left_MCP_VL_visual": {
+  "rgba": "0.79216 0.81961 0.93333 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_ring_MCP_VL",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/kuka_sharpa_description/left_sharpa_meshes/left_MCP_VL_visual.STL"
+ },
+ "left_MP_visual": {
+  "rgba": "0.79216 0.81961 0.93333 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_ring_MP",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/kuka_sharpa_description/left_sharpa_meshes/left_MP_visual.STL"
+ },
+ "left_PP_visual": {
+  "rgba": "0.79216 0.81961 0.93333 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_ring_PP",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/kuka_sharpa_description/left_sharpa_meshes/left_PP_visual.STL"
+ },
+ "elastomer_surface": {
+  "rgba": "0.2 1 0.2 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_ring_elastomer",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/kuka_sharpa_description/left_sharpa_meshes/elastomer_surface.STL"
+ },
+ "left_pinky_MC_visual": {
+  "rgba": "0.79216 0.81961 0.93333 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_pinky_MC",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/kuka_sharpa_description/left_sharpa_meshes/left_pinky_MC_visual.STL"
+ },
+ "left_thumb_CMC_VL": {
+  "rgba": "0.79216 0.81961 0.93333 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_thumb_CMC_VL",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/kuka_sharpa_description/left_sharpa_meshes/left_thumb_CMC_VL.STL"
+ },
+ "left_thumb_DP_visual": {
+  "rgba": "0.79216 0.81961 0.93333 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_thumb_DP",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/kuka_sharpa_description/left_sharpa_meshes/left_thumb_DP_visual.STL"
+ },
+ "left_thumb_MC_visual": {
+  "rgba": "0.79216 0.81961 0.93333 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_thumb_MC",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/kuka_sharpa_description/left_sharpa_meshes/left_thumb_MC_visual.STL"
+ },
+ "left_thumb_MCP_VL_visual": {
+  "rgba": "0.79216 0.81961 0.93333 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_thumb_MCP_VL",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/kuka_sharpa_description/left_sharpa_meshes/left_thumb_MCP_VL_visual.STL"
+ },
+ "left_thumb_PP_visual": {
+  "rgba": "0.79216 0.81961 0.93333 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_thumb_MCP_VL",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/kuka_sharpa_description/left_sharpa_meshes/left_thumb_PP_visual.STL"
+ },
+ "thumb_elastomer_surface": {
+  "rgba": "0.2 1 0.2 1",
+  "source": "cal2 urdf rgba",
+  "link": "left_thumb_elastomer",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/kuka_sharpa_description/left_sharpa_meshes/thumb_elastomer_surface.STL"
+ }
+}

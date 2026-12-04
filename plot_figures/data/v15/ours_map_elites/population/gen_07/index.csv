@@ -1,0 +1,121 @@
+id,why,motors,fingers,goals_per_episode,episodes,niche,born_generation,parent,operator,edit,edit_desc,urdf
+g0005r05_019290,top1_4_motors,4,2,0.3836,159,f2_uniform_s120_curl_mid_kn1dof,5,g0005r04_019369,length,"[0, 1, 60]",finger 0: link 1 set to 60 mm,g0005r05_019290/g0005r05_019290.urdf
+g0005r05_024322,top2_4_motors,4,2,0.2828,145,f2_uniform_s120_curl_tiny_kn1dof,5,g0005r04_024437,length,"[0, 0, 45]",finger 0: link 0 set to 45 mm,g0005r05_024322/g0005r05_024322.urdf
+g0006r05_076101,top3_4_motors,4,2,0.226,146,f2_uniform_s240_curl_mid_kn1dof,6,g0006r04_076539,length,"[0, 0, 55]",finger 0: link 0 set to 55 mm,g0006r05_076101/g0006r05_076101.urdf
+g0007r05_018601,top4_4_motors,4,2,0.0522,134,f2_uniform_s60_curl_mid_kn1dof,7,g0007r04_018802,length,"[1, 0, 55]",finger 1: link 0 set to 55 mm,g0007r05_018601/g0007r05_018601.urdf
+g0007r05_062681,top5_4_motors,4,2,0.0305,131,f2_uniform_s60_curl_tiny_kn1dof,7,g0007r04_063312,move_finger,"[0, 5, 0]","finger 0: base moved +5 mm in y, +0 mm in z",g0007r05_062681/g0007r05_062681.urdf
+g0006r05_082075,top1_5_motors,5,2,0.1232,138,f2_mosaic_s120_curl_large_kn1dof,6,g0006r04_018580,length,"[1, 1, 50]",finger 1: link 1 set to 50 mm,g0006r05_082075/g0006r05_082075.urdf
+f2_mosaic_s60_curl_large_kn1dof_00,top2_5_motors,5,2,0.0,127,f2_mosaic_s60_curl_large_kn1dof,0,,,,,f2_mosaic_s60_curl_large_kn1dof_00/f2_mosaic_s60_curl_large_kn1dof_00.urdf
+g0006r05_051248,top1_6_motors,6,2,0.5057,176,f2_uniform_s60_steer_tiny_kn1dof,6,g0006r04_000477,length,"[1, 1, 35]",finger 1: link 1 set to 35 mm,g0006r05_051248/g0006r05_051248.urdf
+g0005r05_053834,top4_6_motors,6,2,0.443,158,f2_mosaic_s120_curl_tiny_kn1dof,5,g0005r04_054034,roll_finger,"[1, -15]",finger 1: rolled -15 deg about its own length,g0005r05_053834/g0005r05_053834.urdf
+g0005r05_047912,top1_7_motors,7,2,0.7455,220,f2_mosaic_s240_balanced_large_knFA,5,g0005r04_005435,roll_finger,"[0, -15]",finger 0: rolled -15 deg about its own length,g0005r05_047912/g0005r05_047912.urdf
+g0007r05_037320,top2_7_motors,7,2,0.7182,220,f2_mosaic_s120_balanced_large_knFA,7,g0007r04_037720,move_finger,"[1, 0, 5]","finger 1: base moved +0 mm in y, +5 mm in z",g0007r05_037320/g0007r05_037320.urdf
+g0007r05_037339,top3_7_motors,7,2,0.7162,222,f2_mosaic_s120_balanced_large_knFA,7,g0007r04_037722,move_finger,"[1, 0, 5]","finger 1: base moved +0 mm in y, +5 mm in z",g0007r05_037339/g0007r05_037339.urdf
+g0007r05_035746,top4_7_motors,7,2,0.6746,209,f2_mosaic_s120_balanced_large_knFA,7,g0007r04_036204,remove_finger,2,finger 2 removed,g0007r05_035746/g0007r05_035746.urdf
+g0005r05_053559,top5_7_motors,7,2,0.6378,196,f2_mosaic_s120_balanced_large_knFA,5,g0005r04_028435,remove_joint,"[1, 3]",finger 1: joint 3 and its link removed,g0005r05_053559/g0005r05_053559.urdf
+g0007r05_035675,best_2_finger;top1_8_motors,8,2,0.9361,266,f2_mosaic_s240_balanced_mid_knFA,7,g0007r04_036182,skew,"[0, 2, 0, 0]","finger 0: joint 2 axis set to azimuth 0, elevation 0 deg",g0007r05_035675/g0007r05_035675.urdf
+g0007r05_007998,top2_8_motors,8,2,0.9091,264,f2_uniform_s240_balanced_mid_knFA,7,g0007r04_008076,move_finger,"[1, 0, 5]","finger 1: base moved +0 mm in y, +5 mm in z",g0007r05_007998/g0007r05_007998.urdf
+g0007r05_055575,top3_8_motors,8,2,0.9029,278,f2_mosaic_s240_steer_tiny_knFA,7,g0007r04_033999,turn_finger,"[0, 15]",finger 0: facing +15 deg,g0007r05_055575/g0007r05_055575.urdf
+g0007r05_041463,top4_8_motors,8,2,0.88,250,f2_uniform_s240_steer_mid_knFA,7,g0007r04_041913,length,"[0, 1, 40]",finger 0: link 1 set to 40 mm,g0007r05_041463/g0007r05_041463.urdf
+g0007r05_041470,top5_8_motors,8,2,0.8612,245,f2_uniform_s240_steer_mid_knFA,7,g0007r04_041915,move_finger,"[0, 0, -5]","finger 0: base moved +0 mm in y, -5 mm in z",g0007r05_041470/g0007r05_041470.urdf
+g0006r05_052157,random_niche_sample,8,2,0.7399,223,f2_uniform_s120_balanced_tiny_knAF,6,g0006r04_025827,length,"[0, 1, 40]",finger 0: link 1 set to 40 mm,g0006r05_052157/g0006r05_052157.urdf
+g0007r04_033951,random_niche_sample,8,2,0.726,219,f2_uniform_s240_steer_tiny_knFA,7,g0007r03_034214,turn_finger,"[0, 15]",finger 0: facing +15 deg,g0007r04_033951/g0007r04_033951.urdf
+g0007r05_075518,random_niche_sample,8,2,0.4062,160,f2_uniform_s60_balanced_large_kn1dof,7,g0007r03_076725,move_finger,"[0, -5, 0]","finger 0: base moved -5 mm in y, +0 mm in z",g0007r05_075518/g0007r05_075518.urdf
+g0007r05_000687,random_niche_sample,8,2,0.2431,144,f2_uniform_s60_balanced_tiny_knFA,7,g0007r04_000710,length,"[0, 2, 30]",finger 0: link 2 set to 30 mm,g0007r05_000687/g0007r05_000687.urdf
+g0007r05_010360,top2_6_motors,6,3,0.472,161,f3_uniform_s120_curl_mid_kn1dof,7,g0007r03_010494,length,"[1, 1, 60]",finger 1: link 1 set to 60 mm,g0007r05_010360/g0007r05_010360.urdf
+g0007r04_010506,top3_6_motors,6,3,0.4702,168,f3_uniform_s120_curl_mid_kn1dof,7,g0007r03_010509,turn_finger,"[1, -15]",finger 1: facing -15 deg,g0007r04_010506/g0007r04_010506.urdf
+g0005r04_030150,top5_6_motors,6,3,0.4259,162,f3_uniform_s120_curl_mid_kn1dof,5,g0005r03_030185,roll_finger,"[2, -15]",finger 2: rolled -15 deg about its own length,g0005r04_030150/g0005r04_030150.urdf
+g0006r04_009693,top1_9_motors,9,3,0.4528,159,f3_modular_s240_steer_large_knAF,6,g0006r03_008822,skew,"[2, 1, 30, 0]","finger 2: joint 1 axis set to azimuth 30, elevation 0 deg",g0006r04_009693/g0006r04_009693.urdf
+g0006r05_081160,top2_9_motors,9,3,0.3913,161,f3_mosaic_s240_steer_large_kn1dof,6,g0006r04_055861,remove_finger,3,finger 3 removed,g0006r05_081160/g0006r05_081160.urdf
+g0005r05_088975,top3_9_motors,9,3,0.2603,146,f3_uniform_s60_balanced_tiny_knFA,5,g0005r04_089108,add_finger,"[1, 15, 40]","copy of finger 1 added at palm grid spot y=15, z=40 mm (before re-centring)",g0005r05_088975/g0005r05_088975.urdf
+g0007r05_093514,top4_9_motors,9,3,0.2394,142,f3_uniform_s60_curl_tiny_kn1dof,7,g0007r03_094828,roll_finger,"[0, 15]",finger 0: rolled +15 deg about its own length,g0007r05_093514/g0007r05_093514.urdf
+g0007r05_094535,top1_10_motors,10,3,0.8333,252,f3_mosaic_s120_balanced_large_knFA,7,g0007r04_036214,length,"[2, 1, 50]",finger 2: link 1 set to 50 mm,g0007r05_094535/g0007r05_094535.urdf
+g0006r05_066747,top2_10_motors,10,3,0.7869,244,f3_modular_s120_balanced_large_knFA,6,g0006r04_015719,roll_finger,"[1, 15]",finger 1: rolled +15 deg about its own length,g0006r05_066747/g0006r05_066747.urdf
+g0006r05_066739,top3_10_motors,10,3,0.7867,225,f3_modular_s120_balanced_mid_knFA,6,g0006r04_015719,move_finger,"[1, 0, 5]","finger 1: base moved +0 mm in y, +5 mm in z",g0006r05_066739/g0006r05_066739.urdf
+g0007r04_036214,top4_10_motors,10,3,0.7718,241,f3_mosaic_s120_balanced_large_knFA,7,g0007r03_036447,skew,"[2, 1, 45, 0]","finger 2: joint 1 axis set to azimuth 45, elevation 0 deg",g0007r04_036214/g0007r04_036214.urdf
+g0007r05_035811,top5_10_motors,10,3,0.7655,226,f3_modular_s120_balanced_large_knFA,7,g0007r04_036236,move_finger,"[1, 0, 5]","finger 1: base moved +0 mm in y, +5 mm in z",g0007r05_035811/g0007r05_035811.urdf
+g0007r05_072108,best_3_finger;top1_12_motors,12,3,1.0109,368,f3_uniform_s240_balanced_mid_knFA,7,g0007r03_073291,move_finger,"[1, 0, 5]","finger 1: base moved +0 mm in y, +5 mm in z",g0007r05_072108/g0007r05_072108.urdf
+g0007r05_059597,top2_12_motors,12,3,1.0092,326,f3_modular_s240_balanced_mid_knFA,7,g0007r04_072769,turn_finger,"[2, 15]",finger 2: facing +15 deg,g0007r05_059597/g0007r05_059597.urdf
+g0007r05_059596,top3_12_motors,12,3,1.0062,323,f3_modular_s240_balanced_mid_knFA,7,g0007r04_072769,move_finger,"[0, -5, 0]","finger 0: base moved -5 mm in y, +0 mm in z",g0007r05_059596/g0007r05_059596.urdf
+g0007r05_072100,top4_12_motors,12,3,1.0058,343,f3_uniform_s240_balanced_mid_knFA,7,g0007r04_072752,length,"[0, 3, 25]",finger 0: link 3 set to 25 mm,g0007r05_072100/g0007r05_072100.urdf
+g0007r04_072752,top5_12_motors,12,3,1.0027,370,f3_uniform_s240_balanced_mid_knFA,7,g0007r03_073291,length,"[0, 1, 40]",finger 0: link 1 set to 40 mm,g0007r04_072752/g0007r04_072752.urdf
+g0007r05_024265,random_niche_sample,12,3,0.9529,297,f3_uniform_s240_steer_mid_knFA,7,g0007r04_035576,remove_finger,0,finger 0 removed,g0007r05_024265/g0007r05_024265.urdf
+g0006r05_083558,random_niche_sample,12,3,0.8525,244,f3_mosaic_s120_steer_mid_knAF,6,g0006r04_013996,turn_finger,"[1, 15]",finger 1: facing +15 deg,g0006r05_083558/g0006r05_083558.urdf
+g0007r05_081415,random_niche_sample,12,3,0.7488,207,f3_uniform_s240_steer_mid_kn1dof,7,g0007r04_082134,move_finger,"[2, 0, 5]","finger 2: base moved +0 mm in y, +5 mm in z",g0007r05_081415/g0007r05_081415.urdf
+g0006r05_087741,random_niche_sample,12,3,0.3141,156,f3_mosaic_s60_curl_mid_kn1dof,6,g0006r04_088283,roll_finger,"[2, -15]",finger 2: rolled -15 deg about its own length,g0006r05_087741/g0006r05_087741.urdf
+g0006r05_074815,top5_9_motors,9,4,0.2083,144,f4_mosaic_s120_balanced_mid_kn1dof,6,g0006r04_075210,roll_finger,"[0, 15]",finger 0: rolled +15 deg about its own length,g0006r05_074815/g0006r05_074815.urdf
+g0007r05_035331,top1_11_motors,11,4,0.8186,204,f4_modular_s360_curl_tiny_kn1dof,7,g0007r03_036003,move_finger,"[3, 0, -5]","finger 3: base moved +0 mm in y, -5 mm in z",g0007r05_035331/g0007r05_035331.urdf
+g0007r05_035303,top2_11_motors,11,4,0.8146,205,f4_modular_s360_curl_tiny_kn1dof,7,g0007r04_035742,length,"[2, 1, 25]",finger 2: link 1 set to 25 mm,g0007r05_035303/g0007r05_035303.urdf
+g0006r05_062639,top3_11_motors,11,4,0.7725,211,f4_modular_s360_curl_tiny_kn1dof,6,g0006r04_062979,length,"[1, 1, 30]",finger 1: link 1 set to 30 mm,g0006r05_062639/g0006r05_062639.urdf
+g0007r04_035742,top4_11_motors,11,4,0.755,200,f4_modular_s360_curl_tiny_kn1dof,7,g0007r03_036003,length,"[1, 2, 35]",finger 1: link 2 set to 35 mm,g0007r04_035742/g0007r04_035742.urdf
+g0007r05_029461,top5_11_motors,11,4,0.7536,207,f4_mosaic_s360_curl_tiny_kn1dof,7,g0007r04_029839,roll_finger,"[2, -15]",finger 2: rolled -15 deg about its own length,g0007r05_029461/g0007r05_029461.urdf
+g0007r05_000945,top2_13_motors,13,4,0.6443,194,f4_mosaic_s360_balanced_large_knAF,7,g0007r04_000963,length,"[2, 1, 60]",finger 2: link 1 set to 60 mm,g0007r05_000945/g0007r05_000945.urdf
+g0007r05_000992,top4_13_motors,13,4,0.491,167,f4_mosaic_s360_balanced_large_knAF,7,g0007r04_000994,move_finger,"[2, 0, 5]","finger 2: base moved +0 mm in y, +5 mm in z",g0007r05_000992/g0007r05_000992.urdf
+g0007r04_050450,top1_14_motors,14,4,0.9356,295,f4_mosaic_s240_curl_mid_kn1dof,7,g0007r03_051748,remove_finger,1,finger 1 removed,g0007r04_050450/g0007r04_050450.urdf
+g0007r05_029590,top2_14_motors,14,4,0.9313,291,f4_mosaic_s240_curl_large_kn1dof,7,g0007r04_001566,turn_finger,"[1, -15]",finger 1: facing -15 deg,g0007r05_029590/g0007r05_029590.urdf
+g0007r05_029580,top3_14_motors,14,4,0.9198,262,f4_mosaic_s240_curl_large_kn1dof,7,g0007r04_001557,turn_finger,"[2, 15]",finger 2: facing +15 deg,g0007r05_029580/g0007r05_029580.urdf
+g0007r05_029581,top4_14_motors,14,4,0.9064,267,f4_mosaic_s360_curl_large_kn1dof,7,g0007r04_001557,length,"[0, 0, 20]",finger 0: link 0 set to 20 mm,g0007r05_029581/g0007r05_029581.urdf
+g0007r05_029627,top5_14_motors,14,4,0.9019,265,f4_mosaic_s360_curl_mid_kn1dof,7,g0007r04_050441,move_finger,"[3, 0, -5]","finger 3: base moved +0 mm in y, -5 mm in z",g0007r05_029627/g0007r05_029627.urdf
+g0006r05_088084,top1_15_motors,15,4,0.9459,259,f4_mosaic_s360_balanced_large_knFA,6,g0006r04_088650,remove_joint,"[3, 3]",finger 3: joint 3 and its link removed,g0006r05_088084/g0006r05_088084.urdf
+g0007r05_053023,best_4_finger;top1_16_motors,16,4,1.0658,380,f4_uniform_s240_balanced_mid_knFA,7,g0007r04_053528,length,"[3, 2, 35]",finger 3: link 2 set to 35 mm,g0007r05_053023/g0007r05_053023.urdf
+g0007r05_052818,top2_16_motors,16,4,1.0645,372,f4_uniform_s360_balanced_mid_knFA,7,g0007r04_053340,length,"[3, 2, 35]",finger 3: link 2 set to 35 mm,g0007r05_052818/g0007r05_052818.urdf
+g0006r05_069736,top3_16_motors,16,4,1.0588,391,f4_uniform_s360_balanced_mid_knFA,6,g0006r04_070101,move_finger,"[3, 0, 5]","finger 3: base moved +0 mm in y, +5 mm in z",g0006r05_069736/g0006r05_069736.urdf
+g0007r05_053021,top4_16_motors,16,4,1.0565,372,f4_uniform_s240_balanced_mid_knFA,7,g0007r04_053528,move_finger,"[1, 5, 0]","finger 1: base moved +5 mm in y, +0 mm in z",g0007r05_053021/g0007r05_053021.urdf
+g0006r05_030047,top5_16_motors,16,4,1.0529,340,f4_modular_s360_balanced_large_knFA,6,g0006r03_030428,skew,"[2, 2, 0, 0]","finger 2: joint 2 axis set to azimuth 0, elevation 0 deg",g0006r05_030047/g0006r05_030047.urdf
+g0007r05_089911,random_niche_sample,16,4,1.0149,336,f4_modular_s240_balanced_mid_knFA,7,g0007r04_001789,move_finger,"[0, 0, -5]","finger 0: base moved +0 mm in y, -5 mm in z",g0007r05_089911/g0007r05_089911.urdf
+g0007r05_018732,random_niche_sample,16,4,0.9368,285,f4_modular_s360_steer_mid_knAF,7,g0007r04_031424,length,"[2, 2, 30]",finger 2: link 2 set to 30 mm,g0007r05_018732/g0007r05_018732.urdf
+g0007r05_039074,random_niche_sample,16,4,0.7081,209,f4_uniform_s120_balanced_large_kn1dof,7,g0007r04_057404,length,"[2, 0, 35]",finger 2: link 0 set to 35 mm,g0007r05_039074/g0007r05_039074.urdf
+g0007r05_021380,random_niche_sample,16,4,0.6901,213,f4_modular_s120_steer_large_knAF,7,g0007r04_064349,roll_finger,"[1, -15]",finger 1: rolled -15 deg about its own length,g0007r05_021380/g0007r05_021380.urdf
+g0006r05_003197,top1_13_motors,13,5,0.6649,191,f5_mosaic_s240_curl_tiny_kn1dof,6,g0006r04_062999,add_finger,"[0, 30, 35]","copy of finger 0 added at palm grid spot y=30, z=35 mm (before re-centring)",g0006r05_003197/g0006r05_003197.urdf
+g0006r04_063021,top3_13_motors,13,5,0.6108,185,f5_mosaic_s360_curl_tiny_kn1dof,6,g0006r02_003842,add_finger,"[0, 35, 35]","copy of finger 0 added at palm grid spot y=35, z=35 mm (before re-centring)",g0006r04_063021/g0006r04_063021.urdf
+g0006r05_042362,top5_13_motors,13,5,0.4506,162,f5_mosaic_s360_balanced_tiny_kn1dof,6,g0006r04_063021,skew,"[4, 0, 0, 30]","finger 4: joint 0 axis set to azimuth 0, elevation 30 deg",g0006r05_042362/g0006r05_042362.urdf
+g0007r05_030300,top2_15_motors,15,5,0.9407,253,f5_uniform_s240_balanced_tiny_kn1dof,7,g0007r04_030770,roll_finger,"[1, 15]",finger 1: rolled +15 deg about its own length,g0007r05_030300/g0007r05_030300.urdf
+g0007r05_019830,top3_15_motors,15,5,0.9343,274,f5_uniform_s360_balanced_tiny_kn1dof,7,g0007r04_020100,turn_finger,"[0, 15]",finger 0: facing +15 deg,g0007r05_019830/g0007r05_019830.urdf
+g0007r05_030330,top4_15_motors,15,5,0.9312,247,f5_uniform_s240_balanced_tiny_kn1dof,7,g0007r04_030714,roll_finger,"[1, 15]",finger 1: rolled +15 deg about its own length,g0007r05_030330/g0007r05_030330.urdf
+g0007r04_020100,top5_15_motors,15,5,0.931,261,f5_uniform_s360_balanced_tiny_kn1dof,7,g0007r03_020182,roll_finger,"[1, 15]",finger 1: rolled +15 deg about its own length,g0007r04_020100/g0007r04_020100.urdf
+g0007r05_021538,top1_17_motors,17,5,0.9306,288,f5_mosaic_s240_curl_mid_kn1dof,7,g0007r04_021890,length,"[0, 1, 30]",finger 0: link 1 set to 30 mm,g0007r05_021538/g0007r05_021538.urdf
+g0007r04_021890,top2_17_motors,17,5,0.9209,278,f5_mosaic_s240_curl_mid_kn1dof,7,g0007r03_021930,add_joint,"[3, 3, ""flex"", 55]",finger 3: flex joint inserted at position 3 carrying a 55 mm link,g0007r04_021890/g0007r04_021890.urdf
+g0007r05_057343,top1_18_motors,18,5,0.953,298,f5_mosaic_s240_curl_mid_kn1dof,7,g0007r04_057850,remove_finger,1,finger 1 removed,g0007r05_057343/g0007r05_057343.urdf
+g0007r05_049939,top3_18_motors,18,5,0.95,260,f5_mosaic_s360_curl_mid_kn1dof,7,g0007r04_050399,move_finger,"[3, 0, -5]","finger 3: base moved +0 mm in y, -5 mm in z",g0007r05_049939/g0007r05_049939.urdf
+g0007r05_049940,top5_18_motors,18,5,0.944,268,f5_mosaic_s360_curl_large_kn1dof,7,g0007r04_050399,turn_finger,"[3, 15]",finger 3: facing +15 deg,g0007r05_049940/g0007r05_049940.urdf
+g0006r05_050875,top4_19_motors,19,5,0.6578,187,f5_mosaic_s240_balanced_mid_knFA,6,g0006r04_030456,length,"[1, 1, 30]",finger 1: link 1 set to 30 mm,g0006r05_050875/g0006r05_050875.urdf
+g0006r05_001830,top5_19_motors,19,5,0.5876,177,f5_modular_s360_balanced_tiny_knFA,6,g0006r04_001850,length,"[2, 1, 30]",finger 2: link 1 set to 30 mm,g0006r05_001830/g0006r05_001830.urdf
+g0007r05_027165,best_5_finger;top1_20_motors,20,5,1.0812,345,f5_modular_s360_balanced_mid_knFA,7,g0007r04_055849,skew,"[3, 2, -30, -30]","finger 3: joint 2 axis set to azimuth -30, elevation -30 deg",g0007r05_027165/g0007r05_027165.urdf
+g0007r05_068088,top2_20_motors,20,5,1.0782,371,f5_uniform_s360_balanced_mid_knFA,7,g0007r04_068795,length,"[4, 1, 40]",finger 4: link 1 set to 40 mm,g0007r05_068088/g0007r05_068088.urdf
+g0007r04_068795,top3_20_motors,20,5,1.0765,379,f5_uniform_s360_balanced_mid_knFA,7,g0007r03_069233,turn_finger,"[3, 15]",finger 3: facing +15 deg,g0007r04_068795/g0007r04_068795.urdf
+f5_uniform_s360_steer_mid_knFA_01,top4_20_motors,20,5,1.0605,314,f5_uniform_s360_steer_mid_knFA,0,,,,,f5_uniform_s360_steer_mid_knFA_01/f5_uniform_s360_steer_mid_knFA_01.urdf
+g0007r05_053083,top5_20_motors,20,5,1.0511,333,f5_uniform_s240_balanced_mid_knFA,7,g0007r04_053568,add_finger,"[0, -25, 60]","copy of finger 0 added at palm grid spot y=-25, z=60 mm (before re-centring)",g0007r05_053083/g0007r05_053083.urdf
+g0007r05_074038,random_niche_sample,20,5,0.9179,268,f5_uniform_s240_steer_mid_knAF,7,g0007r04_074665,move_finger,"[0, 0, 5]","finger 0: base moved +0 mm in y, +5 mm in z",g0007r05_074038/g0007r05_074038.urdf
+g0007r05_048420,random_niche_sample,20,5,0.9119,261,f5_mosaic_s360_balanced_large_kn1dof,7,g0007r04_003587,turn_finger,"[0, 15]",finger 0: facing +15 deg,g0007r05_048420/g0007r05_048420.urdf
+g0007r05_044631,random_niche_sample,20,5,0.7808,219,f5_mosaic_s240_balanced_tiny_knAF,7,g0007r04_045141,turn_finger,"[2, 15]",finger 2: facing +15 deg,g0007r05_044631/g0007r05_044631.urdf
+f5_uniform_s120_balanced_large_knFA_05,random_niche_sample,20,5,0.1918,146,f5_uniform_s120_balanced_large_knFA,0,,,,,f5_uniform_s120_balanced_large_knFA_05/f5_uniform_s120_balanced_large_knFA_05.urdf
+g0007r05_007624,top3_17_motors,17,6,0.8233,215,f6_modular_s240_balanced_tiny_kn1dof,7,g0007r04_045525,remove_joint,"[5, 1]",finger 5: joint 1 and its link removed,g0007r05_007624/g0007r05_007624.urdf
+g0006r05_034132,top4_17_motors,17,6,0.7734,203,f6_mosaic_s240_curl_mid_kn1dof,6,g0006r04_071406,turn_finger,"[2, 15]",finger 2: facing +15 deg,g0006r05_034132/g0006r05_034132.urdf
+g0007r05_070528,top5_17_motors,17,6,0.7734,203,f6_mosaic_s240_curl_tiny_kn1dof,7,g0007r04_058216,add_joint,"[5, 2, ""flex"", 30]",finger 5: flex joint inserted at position 2 carrying a 30 mm link,g0007r05_070528/g0007r05_070528.urdf
+g0007r05_012099,top2_18_motors,18,6,0.9512,246,f6_uniform_s240_balanced_tiny_kn1dof,7,g0007r04_012219,length,"[5, 0, 20]",finger 5: link 0 set to 20 mm,g0007r05_012099/g0007r05_012099.urdf
+g0007r05_012121,top4_18_motors,18,6,0.9469,245,f6_uniform_s240_balanced_tiny_kn1dof,7,g0007r04_012217,roll_finger,"[2, 15]",finger 2: rolled +15 deg about its own length,g0007r05_012121/g0007r05_012121.urdf
+f6_modular_s360_balanced_mid_knFA_02,top1_19_motors,19,6,0.7766,197,f6_modular_s360_balanced_mid_knFA,0,,,,,f6_modular_s360_balanced_mid_knFA_02/f6_modular_s360_balanced_mid_knFA_02.urdf
+g0006r05_097068,top2_19_motors,19,6,0.7173,191,f6_mosaic_s360_curl_large_kn1dof,6,g0006r04_072500,length,"[3, 1, 30]",finger 3: link 1 set to 30 mm,g0006r05_097068/g0006r05_097068.urdf
+g0006r04_071455,top3_19_motors,19,6,0.7037,189,f6_mosaic_s360_curl_mid_kn1dof,6,g0006r03_071771,add_finger,"[3, 50, 60]","copy of finger 3 added at palm grid spot y=50, z=60 mm (before re-centring)",g0006r04_071455/g0006r04_071455.urdf
+g0007r05_064076,top1_21_motors,21,6,0.0234,128,f6_mosaic_s60_balanced_mid_kn1dof,7,g0007r04_064658,add_joint,"[2, 3, ""flex"", 45]",finger 2: flex joint inserted at position 3 carrying a 45 mm link,g0007r05_064076/g0007r05_064076.urdf
+g0006r05_064644,top2_21_motors,21,6,0.0149,134,f6_mosaic_s60_curl_large_kn1dof,6,g0006r04_065014,roll_finger,"[3, -15]",finger 3: rolled -15 deg about its own length,g0006r05_064644/g0006r05_064644.urdf
+g0005r05_075769,top3_21_motors,21,6,0.0,130,f6_mosaic_s60_balanced_large_kn1dof,5,g0005r04_075853,move_finger,"[5, 0, 5]","finger 5: base moved +0 mm in y, +5 mm in z",g0005r05_075769/g0005r05_075769.urdf
+g0007r05_057307,top1_22_motors,22,6,0.9331,284,f6_mosaic_s360_curl_large_kn1dof,7,g0007r04_057851,move_finger,"[4, 0, 5]","finger 4: base moved +0 mm in y, +5 mm in z",g0007r05_057307/g0007r05_057307.urdf
+g0007r05_015373,top2_22_motors,22,6,0.9,260,f6_mosaic_s360_curl_mid_kn1dof,7,g0007r04_021459,kind,"[2, 1]",finger 2: joint 1 kind switched (flexion/abduction; a non-knuckle base cycles flex->abd->roll),g0007r05_015373/g0007r05_015373.urdf
+g0007r05_023411,top3_22_motors,22,6,0.896,250,f6_mosaic_s360_curl_mid_kn1dof,7,g0007r04_050466,add_finger,"[1, -40, 75]","copy of finger 1 added at palm grid spot y=-40, z=75 mm (before re-centring)",g0007r05_023411/g0007r05_023411.urdf
+g0007r05_057324,top4_22_motors,22,6,0.8956,249,f6_mosaic_s360_curl_large_kn1dof,7,g0007r03_050823,turn_finger,"[3, 15]",finger 3: facing +15 deg,g0007r05_057324/g0007r05_057324.urdf
+g0007r05_046203,top5_22_motors,22,6,0.8348,224,f6_mosaic_s240_curl_large_kn1dof,7,g0007r04_057877,turn_finger,"[5, 15]",finger 5: facing +15 deg,g0007r05_046203/g0007r05_046203.urdf
+g0007r05_047477,top1_23_motors,23,6,0.7593,216,f6_mosaic_s360_balanced_tiny_knFA,7,g0007r04_047895,remove_joint,"[4, 3]",finger 4: joint 3 and its link removed,g0007r05_047477/g0007r05_047477.urdf
+g0006r04_018727,top2_23_motors,23,6,0.7188,192,f6_mosaic_s360_balanced_mid_knFA,6,g0006r03_002948,skew,"[0, 2, 15, 0]","finger 0: joint 2 axis set to azimuth 15, elevation 0 deg",g0006r04_018727/g0006r04_018727.urdf
+g0005r05_085792,top3_23_motors,23,6,0.5617,162,f6_modular_s360_balanced_tiny_knFA,5,g0005r03_000396,add_finger,"[1, 30, 5]","copy of finger 1 added at palm grid spot y=30, z=5 mm (before re-centring)",g0005r05_085792/g0005r05_085792.urdf
+g0005r05_098433,top4_23_motors,23,6,0.4451,164,f6_mosaic_s240_balanced_mid_knFA,5,g0005r04_098580,roll_finger,"[2, -15]",finger 2: rolled -15 deg about its own length,g0005r05_098433/g0005r05_098433.urdf
+g0006r05_093409,top5_23_motors,23,6,0.3567,157,f6_mosaic_s360_balanced_large_knFA,6,g0006r04_012251,roll_finger,"[0, 15]",finger 0: rolled +15 deg about its own length,g0006r05_093409/g0006r05_093409.urdf
+g0007r05_003409,best_6_finger;top1_24_motors,24,6,1.0762,328,f6_modular_s360_balanced_mid_knFA,7,g0007r04_003448,turn_finger,"[3, 15]",finger 3: facing +15 deg,g0007r05_003409/g0007r05_003409.urdf
+g0007r05_021018,top2_24_motors,24,6,1.0762,328,f6_uniform_s360_balanced_mid_knFA,7,g0007r04_021274,length,"[1, 3, 30]",finger 1: link 3 set to 30 mm,g0007r05_021018/g0007r05_021018.urdf
+g0007r05_021007,top3_24_motors,24,6,1.0752,319,f6_uniform_s360_balanced_mid_knFA,7,g0007r04_021273,move_finger,"[0, 0, -5]","finger 0: base moved +0 mm in y, -5 mm in z",g0007r05_021007/g0007r05_021007.urdf
+g0007r05_070149,top4_24_motors,24,6,1.0621,306,f6_uniform_s240_balanced_mid_knFA,7,g0007r04_070794,move_finger,"[4, 5, 0]","finger 4: base moved +5 mm in y, +0 mm in z",g0007r05_070149/g0007r05_070149.urdf
+g0007r05_003408,top5_24_motors,24,6,1.062,355,f6_modular_s360_balanced_mid_knFA,7,g0007r04_003448,move_finger,"[2, 0, -5]","finger 2: base moved +0 mm in y, -5 mm in z",g0007r05_003408/g0007r05_003408.urdf
+g0007r05_096332,random_niche_sample,24,6,1.0033,306,f6_modular_s360_steer_mid_knFA,7,g0007r04_018301,length,"[4, 3, 30]",finger 4: link 3 set to 30 mm,g0007r05_096332/g0007r05_096332.urdf
+g0007r05_053534,random_niche_sample,24,6,0.5769,182,f6_mosaic_s360_balanced_mid_knAF,7,g0007r04_042781,length,"[5, 3, 30]",finger 5: link 3 set to 30 mm,g0007r05_053534/g0007r05_053534.urdf
+g0007r04_039347,random_niche_sample,24,6,0.3987,158,f6_uniform_s120_steer_mid_kn1dof,7,g0007r03_039623,roll_finger,"[5, -15]",finger 5: rolled -15 deg about its own length,g0007r04_039347/g0007r04_039347.urdf
+g0007r05_033710,random_niche_sample,24,6,0.35,160,f6_uniform_s60_balanced_large_knAF,7,g0007r03_034389,move_finger,"[0, 0, 5]","finger 0: base moved +0 mm in y, +5 mm in z",g0007r05_033710/g0007r05_033710.urdf

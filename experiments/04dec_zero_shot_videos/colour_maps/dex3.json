@@ -1,0 +1,50 @@
+{
+ "left_hand_palm_link": {
+  "rgba": "0.2 0.2 0.2 1",
+  "source": "vendor urdf rgba (link)",
+  "link": "left_hand_palm_link",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/dex3/vendor_left/meshes/left_hand_palm_link.STL"
+ },
+ "left_hand_thumb_0_link": {
+  "rgba": "0.2 0.2 0.2 1",
+  "source": "vendor urdf rgba (link)",
+  "link": "left_hand_thumb_0_link",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/dex3/vendor_left/meshes/left_hand_thumb_0_link.STL"
+ },
+ "left_hand_thumb_1_link": {
+  "rgba": "0.2 0.2 0.2 1",
+  "source": "vendor urdf rgba (link)",
+  "link": "left_hand_thumb_1_link",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/dex3/vendor_left/meshes/left_hand_thumb_1_link.STL"
+ },
+ "left_hand_thumb_2_link": {
+  "rgba": "0.2 0.2 0.2 1",
+  "source": "vendor urdf rgba (link)",
+  "link": "left_hand_thumb_2_link",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/dex3/vendor_left/meshes/left_hand_thumb_2_link.STL"
+ },
+ "left_hand_middle_0_link": {
+  "rgba": "0.2 0.2 0.2 1",
+  "source": "vendor urdf rgba (link)",
+  "link": "left_hand_middle_0_link",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/dex3/vendor_left/meshes/left_hand_middle_0_link.STL"
+ },
+ "left_hand_middle_1_link": {
+  "rgba": "0.2 0.2 0.2 1",
+  "source": "vendor urdf rgba (link)",
+  "link": "left_hand_middle_1_link",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/dex3/vendor_left/meshes/left_hand_middle_1_link.STL"
+ },
+ "left_hand_index_0_link": {
+  "rgba": "0.2 0.2 0.2 1",
+  "source": "vendor urdf rgba (link)",
+  "link": "left_hand_index_0_link",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/dex3/vendor_left/meshes/left_hand_index_0_link.STL"
+ },
+ "left_hand_index_1_link": {
+  "rgba": "0.2 0.2 0.2 1",
+  "source": "vendor urdf rgba (link)",
+  "link": "left_hand_index_1_link",
+  "mesh": "/share/portal/kk837/gen_mechanics/assets/urdf/unified_commercial_hands/dex3/vendor_left/meshes/left_hand_index_1_link.STL"
+ }
+}
