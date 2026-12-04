@@ -149,13 +149,33 @@ How designs are scored:
 `designs/index.csv` has one row per folder: method, category, rank, ID, generation, steps, `score`, `score_sem`,
 `score_source`, `train_label`, `kind`, cell, fingers, motors, folder, URDF and source directory.
 
-## Gaps and pending work (at build time)
+## Gaps and pending work
 
+- **No gaps as of 4 Dec, 13:00.** Every trained generation of every method has a re-evaluation (`reeval_gaps.csv` is
+  empty). Array 555720: 42 of 42 COMPLETED. Rebuild 555937 ran after it.
 - **Ours, generations 26-29:** still training. When a generation's `labels.json` and `policy.pth` exist:
   1. `python _build/make_eval_manifests.py` (it writes only the missing tasks to `_build/evals/tasks.txt`).
   2. `sbatch --array=0-<N-1>%16 --export=ALL,TASKS=tasks.txt _build/eval_array.sub`.
   3. `bash _build/rebuild.sh`.
 - **Greedy and HoD stop at generation 19** (their gen-20 folders exist but were never trained).
 - **HoD's re-evaluated peak** mixes searched and trained designs. The split is in the `hod_peak_*` columns.
-- `_build/rebuild.sh` is queued as Slurm job 555937 (`--dependency=afterany:555720`). It refreshes everything once the
-  eval array finishes.
+
+## Headline numbers (4 Dec build)
+
+Every peak is a re-evaluation over 100 episodes.
+
+| Method | Last gen (B steps) | Peak at last gen (best ever) | Mean / median / top-32 (last gen) | QD score, cumulative (train labels) | Cells with >= 1 / >= 10 goals/ep (cumulative) | Per-generation QD at last gen (cells >= 1 / >= 10) |
+|---|---|---|---|---|---|---|
+| Ours | 25 (26.6) | 47.3 (48.0, gen 24) | 17.0 / 15.7 / 44.6 | 29,871 | 1,067 / 833 | 23,709 (1,009 / 683) |
+| Greedy | 19 (20.5) | 48.2 (48.2, gen 19) | 42.5 / 43.7 / 48.3 | 1,480 | 83 / 32 | 465 (11 / 10) |
+| HoD | 19 (20.5) | 0.90 (1.00, gen 17) | 0.08 / 0.00 / 0.79 | 202 | 0 / 0 | 181 (0 / 0) |
+| EvoDex | 36 (37.4) | 0.84 (0.98, gen 34) | 0.33 / 0.35 / 0.33 (n = 28) | 22 | 0 / 0 | 5 (0 / 0) |
+
+At equal compute (gen 19, 20.5 B steps):
+- **Peak:** ours 44.6, greedy 48.2.
+- **Cumulative QD:** ours 21,500 with 1,061 / 711 cells at >= 1 / >= 10 goals/ep; greedy 1,480 with 83 / 32.
+- **EvoDex** at 20.5 B: best-so-far peak 0.95.
+
+**Greedy matches or beats ours on peak and average fitness** (re-evaluated, from gen 12 on). Its whole population
+converges on a few cells: 11 cells per generation at the end, against 1,071 for ours. **Ours wins on diversity
+(QD, coverage) by more than an order of magnitude.** HoD and EvoDex never exceed 1 goal / episode.

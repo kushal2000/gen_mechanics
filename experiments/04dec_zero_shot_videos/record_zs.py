@@ -2,7 +2,7 @@
 re-render (4 Dec 2026). No rendering here: physics only, --envs parallel episodes.
 
 Same env as every transfer eval / render_episodes.py: the generation's training env config, the hand loaded as
-multi:finger:<calibrated spec>, the all-fingers gate off, SAPG leader block (coef 0), SAMPLED actions, table-safe
+multi:finger:<calibrated spec>, the all-fingers gate off, SAPG leader block (coef 0), SAMPLED actions (--deterministic: the policy mean, used for every video since 4 Dec), table-safe
 resets, no stagger. Every finished episode goes into summary.json (goals, end reason, length, pen lift) -- the base
 rate the chosen clips must be read against. The --keep best episodes (most goals, then longest; or --rank lift: most
 goals, then the highest sustained pen lift, for Dex3) are saved one npz each:
@@ -43,6 +43,9 @@ def main() -> None:
     ap.add_argument("--keep", type=int, default=6)
     ap.add_argument("--rank", default="goals", choices=("goals", "lift"))
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--deterministic", action="store_true",
+                    help="the policy mean (zero_shot_multi.py --deterministic): the videos' setting since 4 Dec (smoother); "
+                         "the paper's numbers stay sampled")
     a = ap.parse_args()
     sys.path.insert(0, str(REPO))
     run = (REPO / a.run).resolve()
@@ -99,7 +102,7 @@ def main() -> None:
     start, eps, step, t0 = [0] * N, [], 0, time.time()
     while len(eps) < a.episodes and step < a.max_steps:
         with torch.no_grad():
-            act = player.get_normalized_action(obs["policy"], deterministic_actions=False)
+            act = player.get_normalized_action(obs["policy"], deterministic_actions=a.deterministic)
         obs, _, term, trunc, extras = env.step(act); step += 1
         rec.append(snap())
         done = (term | trunc).nonzero(as_tuple=True)[0].tolist()
@@ -129,7 +132,7 @@ def main() -> None:
         g = part(7)[sl, i, 0].astype(np.int32)
         meta = {"hand": a.hand, "name": a.name, "urdf": json.loads((REPO / a.hand).read_text())["urdf"],
                 "run": a.run, "generation": a.gen, "policy": str(run / f"gen_{a.gen:04d}/policy.pth"), "seed": a.seed,
-                "rank": rank + 1, **e, "dt": float(env.step_dt), "actions": "sampled", "sapg_expl_coef": 0.0}
+                "rank": rank + 1, **e, "dt": float(env.step_dt), "actions": "deterministic (policy mean)" if a.deterministic else "sampled", "sapg_expl_coef": 0.0}
         fn = out / f"{a.name}_gen{a.gen}_ep{e['id']:03d}_{e['goals']}goals.npz"
         np.savez_compressed(
             fn, t=np.arange(e["last"] - e["first"] + 1) * float(env.step_dt),
@@ -142,7 +145,7 @@ def main() -> None:
             pen_diameter=pen.diameter, meta=json.dumps(meta))
         e["npz"] = fn.name
         print(f"[rec] saved {fn.name} ({e['seconds']} s, ended {e['ended']})", flush=True)
-    summ = {"hand": a.hand, "name": a.name, "generation": a.gen, "seed": a.seed, "envs": N, "episodes": len(eps),
+    summ = {"hand": a.hand, "name": a.name, "generation": a.gen, "seed": a.seed, "deterministic": a.deterministic, "envs": N, "episodes": len(eps),
             "goals_per_episode": round(float(goals.mean()), 3), "share_with_goal": round(float((goals > 0).mean()), 3),
             "goal_histogram": {int(k): int((goals == k).sum()) for k in np.unique(goals)},
             "chosen": chosen, "all_episodes": eps}

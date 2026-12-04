@@ -10,7 +10,7 @@ Paper / website renders of grammar hands, plus the shared Blender look the zero-
 | `.venv_bpy/` | Python 3.11 + `bpy==4.2.*` (Blender 4.2 LTS as a module), numpy, trimesh, pycollada, pillow, scipy |
 | `assets/hdri/` | HDRIs from Poly Haven, **CC0 1.0** (public domain, no attribution needed): `studio_small_09`, `brown_photostudio_02`, `photo_studio_loft_hall` (2k .hdr) |
 | `tests/smoke.py` | grammar + Wuji + Allegro on the T-slot table; prints per-frame times |
-| `candidates/` | side-by-side comparisons of the candidate looks |
+| `candidates/candidates.png` / `.pdf` | the candidate looks side by side: A product (chosen for insets and gallery), B T-slot table, C white sweep, D look B with vendor colours. `make_candidates.sh` rebuilds it |
 
 ## Recreate the venv
 
@@ -31,7 +31,7 @@ On a Slurm GPU node: `sbatch --export=ALL,GEN=29 experiments/04dec_hand_renders/
 ## Speed (RTX 6000 Ada, shared with other jobs)
 
 - **`still` preset** (256 spp, OIDN): about 20 s for a 2000 px transparent still.
-- **`fast` preset** (24 spp, OptiX denoiser, persistent data): 0.4–1 s for a 720p frame after the first one, and about 1–2 s at 1080p.
+- **`fast` preset** (24 spp, OptiX denoiser, persistent data): 0.4–1 s for a 720p frame after the first one, and 1.0–1.2 s at 1080p (`tests/smoke.py OUT fast 1920x1080`).
 
 ## Choices
 

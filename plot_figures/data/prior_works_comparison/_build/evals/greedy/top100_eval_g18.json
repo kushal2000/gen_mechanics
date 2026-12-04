@@ -1,0 +1,802 @@
+{
+ "g0018r05_035596": {
+  "goals_per_episode": 46.25,
+  "sem": 1.0011483430862427,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 49.220338983050844
+ },
+ "g0018r05_018296": {
+  "goals_per_episode": 43.90999984741211,
+  "sem": 1.3019871711730957,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_steer_mid_knAF",
+  "label": 49.19607843137255
+ },
+ "g0018r05_029097": {
+  "goals_per_episode": 43.86000061035156,
+  "sem": 1.2870780229568481,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 49.129629629629626
+ },
+ "g0018r05_004880": {
+  "goals_per_episode": 44.720001220703125,
+  "sem": 1.2339539527893066,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_steer_mid_knAF",
+  "label": 48.59375
+ },
+ "g0018r05_001487": {
+  "goals_per_episode": 45.86000061035156,
+  "sem": 1.050254464149475,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 48.56666666666667
+ },
+ "g0018r05_016884": {
+  "goals_per_episode": 46.150001525878906,
+  "sem": 1.0352742671966553,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_balanced_mid_knAF",
+  "label": 48.377049180327866
+ },
+ "g0018r05_001212": {
+  "goals_per_episode": 44.77000045776367,
+  "sem": 1.2019222974777222,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_steer_mid_knAF",
+  "label": 48.31666666666667
+ },
+ "g0018r05_003514": {
+  "goals_per_episode": 43.599998474121094,
+  "sem": 1.409778356552124,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 48.03174603174603
+ },
+ "g0018r04_000183": {
+  "goals_per_episode": 42.849998474121094,
+  "sem": 1.4476295709609985,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_steer_mid_knAF",
+  "label": 48.03174603174603
+ },
+ "g0018r05_001266": {
+  "goals_per_episode": 41.459999084472656,
+  "sem": 1.6662070751190186,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 48.01587301587302
+ },
+ "g0018r05_007211": {
+  "goals_per_episode": 44.91999816894531,
+  "sem": 1.2485692501068115,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.828125
+ },
+ "g0018r05_003692": {
+  "goals_per_episode": 46.41999816894531,
+  "sem": 1.0678194761276245,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.80327868852459
+ },
+ "g0018r05_010668": {
+  "goals_per_episode": 43.130001068115234,
+  "sem": 1.4756375551223755,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.8
+ },
+ "g0018r05_011087": {
+  "goals_per_episode": 45.720001220703125,
+  "sem": 1.2143152952194214,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.74603174603175
+ },
+ "g0018r04_000735": {
+  "goals_per_episode": 43.81999969482422,
+  "sem": 1.318583607673645,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.693548387096776
+ },
+ "g0018r05_039147": {
+  "goals_per_episode": 42.939998626708984,
+  "sem": 1.479886770248413,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.66153846153846
+ },
+ "g0018r05_041690": {
+  "goals_per_episode": 41.720001220703125,
+  "sem": 1.5278611183166504,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.644067796610166
+ },
+ "g0018r03_000017": {
+  "goals_per_episode": 41.459999084472656,
+  "sem": 1.640363335609436,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_modular_s360_steer_mid_knAF",
+  "label": 47.62686567164179
+ },
+ "g0018r05_017827": {
+  "goals_per_episode": 46.630001068115234,
+  "sem": 1.019274353981018,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_balanced_mid_knAF",
+  "label": 47.61194029850746
+ },
+ "g0018r05_020302": {
+  "goals_per_episode": 44.47999954223633,
+  "sem": 1.250008463859558,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_steer_mid_knAF",
+  "label": 47.6
+ },
+ "g0018r05_031885": {
+  "goals_per_episode": 45.97999954223633,
+  "sem": 1.080962896347046,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.58064516129032
+ },
+ "g0018r05_002353": {
+  "goals_per_episode": 46.36000061035156,
+  "sem": 1.1483427286148071,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.55384615384615
+ },
+ "g0018r03_000572": {
+  "goals_per_episode": 44.56999969482422,
+  "sem": 1.2644522190093994,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_steer_mid_knAF",
+  "label": 47.45161290322581
+ },
+ "g0018r05_014538": {
+  "goals_per_episode": 43.65999984741211,
+  "sem": 1.4153716564178467,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.41379310344828
+ },
+ "g0018r05_001688": {
+  "goals_per_episode": 44.900001525878906,
+  "sem": 1.2432037591934204,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.40983606557377
+ },
+ "g0018r04_000075": {
+  "goals_per_episode": 44.09000015258789,
+  "sem": 1.3867405652999878,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_steer_mid_knAF",
+  "label": 47.390625
+ },
+ "g0018r05_028749": {
+  "goals_per_episode": 46.02000045776367,
+  "sem": 1.085345983505249,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.389830508474574
+ },
+ "g0018r05_011434": {
+  "goals_per_episode": 43.630001068115234,
+  "sem": 1.3547265529632568,
+  "share_with_goal": 0.9900000095367432,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_steer_mid_knAF",
+  "label": 47.375
+ },
+ "g0018r05_004753": {
+  "goals_per_episode": 44.45000076293945,
+  "sem": 1.2449798583984375,
+  "share_with_goal": 0.9900000095367432,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.34920634920635
+ },
+ "g0018r05_031740": {
+  "goals_per_episode": 45.7400016784668,
+  "sem": 1.1493185758590698,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.32258064516129
+ },
+ "g0018r05_002034": {
+  "goals_per_episode": 39.540000915527344,
+  "sem": 1.6584293842315674,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.30508474576271
+ },
+ "g0018r04_051998": {
+  "goals_per_episode": 46.540000915527344,
+  "sem": 1.0210334062576294,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.22222222222222
+ },
+ "g0018r05_014365": {
+  "goals_per_episode": 47.04999923706055,
+  "sem": 0.9604686498641968,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.21875
+ },
+ "g0018r05_011566": {
+  "goals_per_episode": 43.52000045776367,
+  "sem": 1.380782961845398,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_balanced_mid_knAF",
+  "label": 47.21311475409836
+ },
+ "g0018r05_000837": {
+  "goals_per_episode": 43.810001373291016,
+  "sem": 1.396944284439087,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_steer_mid_knAF",
+  "label": 47.21212121212121
+ },
+ "g0018r05_002930": {
+  "goals_per_episode": 45.02000045776367,
+  "sem": 1.2842464447021484,
+  "share_with_goal": 0.9800000190734863,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.171875
+ },
+ "g0018r05_004293": {
+  "goals_per_episode": 41.619998931884766,
+  "sem": 1.501768708229065,
+  "share_with_goal": 0.9900000095367432,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.14754098360656
+ },
+ "g0018r05_004158": {
+  "goals_per_episode": 46.11000061035156,
+  "sem": 1.0181082487106323,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_balanced_mid_knAF",
+  "label": 47.13333333333333
+ },
+ "g0018r05_003034": {
+  "goals_per_episode": 45.16999816894531,
+  "sem": 1.210731029510498,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.12903225806452
+ },
+ "g0018r05_039120": {
+  "goals_per_episode": 46.349998474121094,
+  "sem": 1.0193456411361694,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.125
+ },
+ "g0018r05_001414": {
+  "goals_per_episode": 40.91999816894531,
+  "sem": 1.6095472574234009,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_modular_s360_steer_mid_knAF",
+  "label": 47.11864406779661
+ },
+ "g0018r04_000021": {
+  "goals_per_episode": 42.54999923706055,
+  "sem": 1.431208848953247,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_steer_mid_knAF",
+  "label": 47.101694915254235
+ },
+ "g0018r05_004604": {
+  "goals_per_episode": 44.2400016784668,
+  "sem": 1.3033849000930786,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_balanced_mid_knAF",
+  "label": 47.08196721311475
+ },
+ "g0018r05_001743": {
+  "goals_per_episode": 43.709999084472656,
+  "sem": 1.3475226163864136,
+  "share_with_goal": 0.9900000095367432,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_steer_mid_knAF",
+  "label": 47.06666666666667
+ },
+ "g0018r05_025670": {
+  "goals_per_episode": 45.560001373291016,
+  "sem": 1.1336292028427124,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_steer_mid_knAF",
+  "label": 47.06349206349206
+ },
+ "g0018r05_002476": {
+  "goals_per_episode": 42.970001220703125,
+  "sem": 1.4575096368789673,
+  "share_with_goal": 0.9900000095367432,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 47.049180327868854
+ },
+ "g0018r05_005576": {
+  "goals_per_episode": 45.68000030517578,
+  "sem": 1.1880618333816528,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_balanced_mid_knAF",
+  "label": 47.017857142857146
+ },
+ "g0018r05_005667": {
+  "goals_per_episode": 46.27000045776367,
+  "sem": 1.0835645198822021,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_balanced_mid_knAF",
+  "label": 47.0
+ },
+ "g0018r05_024323": {
+  "goals_per_episode": 45.9900016784668,
+  "sem": 1.1143231391906738,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_large_knAF",
+  "label": 46.96825396825397
+ },
+ "g0018r05_020180": {
+  "goals_per_episode": 43.939998626708984,
+  "sem": 1.2836830615997314,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_large_knAF",
+  "label": 46.95161290322581
+ },
+ "g0018r05_010287": {
+  "goals_per_episode": 44.150001525878906,
+  "sem": 1.231191873550415,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.93333333333333
+ },
+ "g0018r05_008859": {
+  "goals_per_episode": 44.77000045776367,
+  "sem": 1.244775414466858,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.888888888888886
+ },
+ "g0018r05_004424": {
+  "goals_per_episode": 47.5,
+  "sem": 0.9868324995040894,
+  "share_with_goal": 0.9900000095367432,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_balanced_mid_knAF",
+  "label": 46.888888888888886
+ },
+ "g0018r05_011178": {
+  "goals_per_episode": 43.7599983215332,
+  "sem": 1.322999358177185,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_steer_mid_knAF",
+  "label": 46.88709677419355
+ },
+ "g0018r05_004184": {
+  "goals_per_episode": 44.380001068115234,
+  "sem": 1.334452509880066,
+  "share_with_goal": 0.9900000095367432,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.84375
+ },
+ "g0018r05_004945": {
+  "goals_per_episode": 45.369998931884766,
+  "sem": 1.1728111505508423,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.82258064516129
+ },
+ "g0018r05_002970": {
+  "goals_per_episode": 43.81999969482422,
+  "sem": 1.3853037357330322,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.806451612903224
+ },
+ "g0018r05_001178": {
+  "goals_per_episode": 44.66999816894531,
+  "sem": 1.1522533893585205,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.80357142857143
+ },
+ "g0018r04_000136": {
+  "goals_per_episode": 45.18000030517578,
+  "sem": 1.2491919994354248,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_steer_mid_knAF",
+  "label": 46.72463768115942
+ },
+ "g0018r04_038210": {
+  "goals_per_episode": 42.4900016784668,
+  "sem": 1.4897966384887695,
+  "share_with_goal": 0.9900000095367432,
+  "envs": 100,
+  "cell": "f6_modular_s360_steer_mid_knAF",
+  "label": 46.723076923076924
+ },
+ "g0018r05_027673": {
+  "goals_per_episode": 44.41999816894531,
+  "sem": 1.258440613746643,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_large_knAF",
+  "label": 46.70175438596491
+ },
+ "g0018r04_012943": {
+  "goals_per_episode": 45.93000030517578,
+  "sem": 1.0561273097991943,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_balanced_mid_knAF",
+  "label": 46.666666666666664
+ },
+ "g0018r05_003742": {
+  "goals_per_episode": 43.939998626708984,
+  "sem": 1.3937681913375854,
+  "share_with_goal": 0.9900000095367432,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.66129032258065
+ },
+ "g0018r05_001182": {
+  "goals_per_episode": 46.95000076293945,
+  "sem": 0.8313764333724976,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.6551724137931
+ },
+ "g0018r05_001894": {
+  "goals_per_episode": 45.029998779296875,
+  "sem": 1.1876004934310913,
+  "share_with_goal": 0.9900000095367432,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_steer_mid_knAF",
+  "label": 46.64179104477612
+ },
+ "g0018r04_000424": {
+  "goals_per_episode": 43.95000076293945,
+  "sem": 1.307428240776062,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.63934426229508
+ },
+ "g0018r05_012898": {
+  "goals_per_episode": 44.16999816894531,
+  "sem": 1.3612275123596191,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_balanced_mid_knAF",
+  "label": 46.61666666666667
+ },
+ "g0018r05_001231": {
+  "goals_per_episode": 41.029998779296875,
+  "sem": 1.5237152576446533,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.609375
+ },
+ "g0018r05_004688": {
+  "goals_per_episode": 44.779998779296875,
+  "sem": 1.2330121994018555,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.56923076923077
+ },
+ "g0018r04_003101": {
+  "goals_per_episode": 45.150001525878906,
+  "sem": 1.1926860809326172,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_steer_mid_knAF",
+  "label": 46.56666666666667
+ },
+ "g0018r05_025096": {
+  "goals_per_episode": 45.810001373291016,
+  "sem": 1.077191948890686,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.55555555555556
+ },
+ "g0018r05_002919": {
+  "goals_per_episode": 43.59000015258789,
+  "sem": 1.4249646663665771,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.55
+ },
+ "g0018r05_018394": {
+  "goals_per_episode": 46.33000183105469,
+  "sem": 1.037387490272522,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_balanced_mid_knAF",
+  "label": 46.540983606557376
+ },
+ "g0018r05_007412": {
+  "goals_per_episode": 46.040000915527344,
+  "sem": 1.1145429611206055,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.53333333333333
+ },
+ "g0018r05_000073": {
+  "goals_per_episode": 44.4900016784668,
+  "sem": 1.2321038246154785,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_steer_mid_knAF",
+  "label": 46.523809523809526
+ },
+ "g0018r05_000036": {
+  "goals_per_episode": 44.869998931884766,
+  "sem": 1.2640048265457153,
+  "share_with_goal": 0.9900000095367432,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_steer_mid_knAF",
+  "label": 46.49230769230769
+ },
+ "g0018r05_011816": {
+  "goals_per_episode": 45.68000030517578,
+  "sem": 1.184144377708435,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.49152542372882
+ },
+ "g0018r05_001871": {
+  "goals_per_episode": 43.369998931884766,
+  "sem": 1.3666781187057495,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_steer_mid_knAF",
+  "label": 46.476190476190474
+ },
+ "g0018r05_023134": {
+  "goals_per_episode": 46.119998931884766,
+  "sem": 1.131485104560852,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_steer_mid_knAF",
+  "label": 46.45454545454545
+ },
+ "g0018r05_005844": {
+  "goals_per_episode": 43.41999816894531,
+  "sem": 1.4183629751205444,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_balanced_mid_knAF",
+  "label": 46.45
+ },
+ "g0018r05_028302": {
+  "goals_per_episode": 45.400001525878906,
+  "sem": 1.2247449159622192,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_balanced_mid_knAF",
+  "label": 46.42424242424242
+ },
+ "g0018r05_024757": {
+  "goals_per_episode": 46.29999923706055,
+  "sem": 0.9822155833244324,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.421875
+ },
+ "g0018r05_006394": {
+  "goals_per_episode": 45.099998474121094,
+  "sem": 1.291581153869629,
+  "share_with_goal": 0.9800000190734863,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_balanced_mid_knAF",
+  "label": 46.421875
+ },
+ "g0018r05_007780": {
+  "goals_per_episode": 45.380001068115234,
+  "sem": 1.151527762413025,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_balanced_mid_knAF",
+  "label": 46.421875
+ },
+ "g0018r05_004170": {
+  "goals_per_episode": 44.38999938964844,
+  "sem": 1.3126343488693237,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.403225806451616
+ },
+ "g0018r04_025272": {
+  "goals_per_episode": 43.83000183105469,
+  "sem": 1.390302300453186,
+  "share_with_goal": 0.9900000095367432,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_steer_mid_knAF",
+  "label": 46.38805970149254
+ },
+ "g0018r05_074402": {
+  "goals_per_episode": 40.939998626708984,
+  "sem": 1.513028860092163,
+  "share_with_goal": 0.9900000095367432,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.38709677419355
+ },
+ "g0018r05_015176": {
+  "goals_per_episode": 43.91999816894531,
+  "sem": 1.4714577198028564,
+  "share_with_goal": 0.9800000190734863,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_balanced_mid_knAF",
+  "label": 46.38709677419355
+ },
+ "g0018r05_003494": {
+  "goals_per_episode": 41.630001068115234,
+  "sem": 1.6531362533569336,
+  "share_with_goal": 0.9900000095367432,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.375
+ },
+ "g0018r05_009256": {
+  "goals_per_episode": 46.0,
+  "sem": 1.0363104343414307,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_steer_mid_knAF",
+  "label": 46.36666666666667
+ },
+ "g0018r05_007643": {
+  "goals_per_episode": 44.02000045776367,
+  "sem": 1.4087016582489014,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_balanced_mid_knAF",
+  "label": 46.36065573770492
+ },
+ "g0018r05_005922": {
+  "goals_per_episode": 46.470001220703125,
+  "sem": 1.0796048641204834,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.359375
+ },
+ "g0018r05_005458": {
+  "goals_per_episode": 44.599998474121094,
+  "sem": 1.2388492822647095,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s360_balanced_mid_knAF",
+  "label": 46.353846153846156
+ },
+ "g0018r05_006576": {
+  "goals_per_episode": 46.0,
+  "sem": 1.0275989770889282,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.34375
+ },
+ "g0018r05_001194": {
+  "goals_per_episode": 45.22999954223633,
+  "sem": 1.1604470014572144,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_steer_mid_knAF",
+  "label": 46.33846153846154
+ },
+ "g0018r05_002038": {
+  "goals_per_episode": 43.93000030517578,
+  "sem": 1.2933595180511475,
+  "share_with_goal": 0.9900000095367432,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.333333333333336
+ },
+ "g0018r05_015955": {
+  "goals_per_episode": 44.720001220703125,
+  "sem": 1.2754147052764893,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.328125
+ },
+ "g0018r05_004383": {
+  "goals_per_episode": 44.470001220703125,
+  "sem": 1.2907170057296753,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.32786885245902
+ },
+ "g0018r05_003534": {
+  "goals_per_episode": 43.290000915527344,
+  "sem": 1.3619129657745361,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_steer_mid_knAF",
+  "label": 46.31666666666667
+ },
+ "g0018r05_033325": {
+  "goals_per_episode": 46.16999816894531,
+  "sem": 1.1050896644592285,
+  "share_with_goal": 1.0,
+  "envs": 100,
+  "cell": "f6_mosaic_s240_balanced_mid_knAF",
+  "label": 46.310344827586206
+ }
+}

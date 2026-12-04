@@ -1,0 +1,2691 @@
+{
+ "generation": 25,
+ "population": 77307,
+ "metric": "mean over Hungarian-paired fingers of |base-base'| + |tip-tip'| + 0.1|joints-joints'|, positions / mean fingertip distance from the palm centre; same finger count only",
+ "commercial_specs": {
+  "LEAP": "debug_outputs/recentre_03dec/cal2/leap_gkc2.spec.json",
+  "Allegro": "debug_outputs/recentre_03dec/cal2/allegro_gkc2.spec.json",
+  "Wuji": "debug_outputs/recentre_03dec/cal2/wuji2_gkc2.spec.json",
+  "SHARPA": "debug_outputs/recentre_03dec/cal2/sharpa_gkc2.spec.json",
+  "Shadow": "debug_outputs/recentre_03dec/cal2/shadow_gkc2.spec.json",
+  "Tesollo": "debug_outputs/recentre_03dec/cal2/tesollo_gkc2.spec.json",
+  "XHand": "debug_outputs/recentre_03dec/cal2/xhand_gkc2.spec.json",
+  "Dex3": "debug_outputs/recentre_03dec/cal2/dex3_gkc2.spec.json"
+ },
+ "commercial_fingers_joints": {
+  "LEAP": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "Allegro": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "Wuji": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "SHARPA": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "Shadow": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "Tesollo": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "XHand": [
+   3,
+   3,
+   2,
+   2,
+   2
+  ],
+  "Dex3": [
+   3,
+   2,
+   2
+  ]
+ },
+ "between_commercial": {
+  "LEAP": {
+   "Allegro": 0.1772
+  },
+  "Allegro": {
+   "LEAP": 0.1772
+  },
+  "Wuji": {
+   "SHARPA": 0.2132,
+   "Shadow": 0.2071,
+   "Tesollo": 0.3715,
+   "XHand": 0.5089
+  },
+  "SHARPA": {
+   "Wuji": 0.2132,
+   "Shadow": 0.1107,
+   "Tesollo": 0.3512,
+   "XHand": 0.4026
+  },
+  "Shadow": {
+   "Wuji": 0.2071,
+   "SHARPA": 0.1107,
+   "Tesollo": 0.3275,
+   "XHand": 0.4433
+  },
+  "Tesollo": {
+   "Wuji": 0.3715,
+   "SHARPA": 0.3512,
+   "Shadow": 0.3275,
+   "XHand": 0.5059
+  },
+  "XHand": {
+   "Wuji": 0.5089,
+   "SHARPA": 0.4026,
+   "Shadow": 0.4433,
+   "Tesollo": 0.5059
+  },
+  "Dex3": {}
+ },
+ "hands": {
+  "LEAP": {
+   "fingers": 4,
+   "candidates": 18194,
+   "dist_quantiles_0_1_10_50pct": [
+    0.2333,
+    0.5116,
+    0.9224,
+    1.1387
+   ],
+   "nearest": [
+    {
+     "id": "g0023r04_016073",
+     "dist": 0.2333,
+     "goals": 1.718,
+     "label_gen": 23,
+     "cell": "f4_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r04_016073/g0023r04_016073.spec.json"
+    },
+    {
+     "id": "g0023r05_067416",
+     "dist": 0.2333,
+     "goals": 1.155,
+     "label_gen": 23,
+     "cell": "f4_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r05_067416/g0023r05_067416.spec.json"
+    },
+    {
+     "id": "g0023r05_067417",
+     "dist": 0.2333,
+     "goals": 1.678,
+     "label_gen": 23,
+     "cell": "f4_modular_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r05_067417/g0023r05_067417.spec.json"
+    },
+    {
+     "id": "g0010r05_044760",
+     "dist": 0.2333,
+     "goals": 0.394,
+     "label_gen": 13,
+     "cell": "f4_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0010r05_044760/g0010r05_044760.spec.json"
+    },
+    {
+     "id": "g0007r05_015159",
+     "dist": 0.2353,
+     "goals": 0.298,
+     "label_gen": 7,
+     "cell": "f4_modular_s60_balanced_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0007r05_015159/g0007r05_015159.spec.json"
+    },
+    {
+     "id": "g0010r05_044820",
+     "dist": 0.238,
+     "goals": 0.444,
+     "label_gen": 10,
+     "cell": "f4_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0010r05_044820/g0010r05_044820.spec.json"
+    },
+    {
+     "id": "g0010r05_044758",
+     "dist": 0.2384,
+     "goals": 0.391,
+     "label_gen": 10,
+     "cell": "f4_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0010r05_044758/g0010r05_044758.spec.json"
+    },
+    {
+     "id": "g0023r05_067409",
+     "dist": 0.2442,
+     "goals": 1.639,
+     "label_gen": 23,
+     "cell": "f4_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r05_067409/g0023r05_067409.spec.json"
+    },
+    {
+     "id": "g0007r05_019289",
+     "dist": 0.2702,
+     "goals": 0.212,
+     "label_gen": 7,
+     "cell": "f4_mosaic_s60_balanced_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0007r05_019289/g0007r05_019289.spec.json"
+    },
+    {
+     "id": "g0008r05_062195",
+     "dist": 0.2807,
+     "goals": 0.15,
+     "label_gen": 8,
+     "cell": "f4_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r05_062195/g0008r05_062195.spec.json"
+    },
+    {
+     "id": "g0008r03_062937",
+     "dist": 0.285,
+     "goals": 0.238,
+     "label_gen": 12,
+     "cell": "f4_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r03_062937/g0008r03_062937.spec.json"
+    },
+    {
+     "id": "g0017r04_088148",
+     "dist": 0.285,
+     "goals": 0.286,
+     "label_gen": 17,
+     "cell": "f4_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0017r04_088148/g0017r04_088148.spec.json"
+    },
+    {
+     "id": "g0007r05_095173",
+     "dist": 0.2868,
+     "goals": 0.299,
+     "label_gen": 7,
+     "cell": "f4_modular_s60_balanced_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0007r05_095173/g0007r05_095173.spec.json"
+    },
+    {
+     "id": "g0007r05_095167",
+     "dist": 0.2877,
+     "goals": 0.301,
+     "label_gen": 7,
+     "cell": "f4_modular_s60_balanced_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0007r05_095167/g0007r05_095167.spec.json"
+    },
+    {
+     "id": "g0008r05_062197",
+     "dist": 0.2905,
+     "goals": 0.183,
+     "label_gen": 8,
+     "cell": "f4_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r05_062197/g0008r05_062197.spec.json"
+    },
+    {
+     "id": "g0008r05_062203",
+     "dist": 0.2912,
+     "goals": 0.2,
+     "label_gen": 12,
+     "cell": "f4_uniform_s60_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r05_062203/g0008r05_062203.spec.json"
+    },
+    {
+     "id": "g0019r05_036988",
+     "dist": 0.2913,
+     "goals": 0.053,
+     "label_gen": 19,
+     "cell": "f4_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0019r05_036988/g0019r05_036988.spec.json"
+    },
+    {
+     "id": "f4_uniform_s60_curl_tiny_kn1dof_05",
+     "dist": 0.2957,
+     "goals": 1.258,
+     "label_gen": 15,
+     "cell": "f4_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f4_uniform_s60_curl_tiny_kn1dof_05/f4_uniform_s60_curl_tiny_kn1dof_05.spec.json"
+    },
+    {
+     "id": "f4_uniform_s60_steer_tiny_kn1dof_04",
+     "dist": 0.2957,
+     "goals": 0.023,
+     "label_gen": 4,
+     "cell": "f4_uniform_s60_steer_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f4_uniform_s60_steer_tiny_kn1dof_04/f4_uniform_s60_steer_tiny_kn1dof_04.spec.json"
+    },
+    {
+     "id": "g0005r05_062010",
+     "dist": 0.2957,
+     "goals": 0.252,
+     "label_gen": 7,
+     "cell": "f4_modular_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_062010/g0005r05_062010.spec.json"
+    },
+    {
+     "id": "g0005r05_062015",
+     "dist": 0.2957,
+     "goals": 0.466,
+     "label_gen": 9,
+     "cell": "f4_mosaic_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_062015/g0005r05_062015.spec.json"
+    },
+    {
+     "id": "g0005r05_062025",
+     "dist": 0.2957,
+     "goals": 0.165,
+     "label_gen": 6,
+     "cell": "f4_mosaic_s60_balanced_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_062025/g0005r05_062025.spec.json"
+    },
+    {
+     "id": "g0005r05_062090",
+     "dist": 0.2957,
+     "goals": 0.092,
+     "label_gen": 5,
+     "cell": "f4_mosaic_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_062090/g0005r05_062090.spec.json"
+    },
+    {
+     "id": "g0007r04_019556",
+     "dist": 0.2957,
+     "goals": 0.206,
+     "label_gen": 7,
+     "cell": "f4_mosaic_s60_balanced_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0007r04_019556/g0007r04_019556.spec.json"
+    },
+    {
+     "id": "g0005r05_009319",
+     "dist": 0.2962,
+     "goals": 0.0,
+     "label_gen": 5,
+     "cell": "f4_uniform_s60_steer_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_009319/g0005r05_009319.spec.json"
+    },
+    {
+     "id": "g0007r05_003313",
+     "dist": 0.297,
+     "goals": 0.212,
+     "label_gen": 7,
+     "cell": "f4_modular_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0007r05_003313/g0007r05_003313.spec.json"
+    },
+    {
+     "id": "g0008r05_052022",
+     "dist": 0.3006,
+     "goals": 0.307,
+     "label_gen": 11,
+     "cell": "f4_uniform_s60_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r05_052022/g0008r05_052022.spec.json"
+    },
+    {
+     "id": "g0008r05_062229",
+     "dist": 0.3015,
+     "goals": 0.157,
+     "label_gen": 8,
+     "cell": "f4_uniform_s60_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r05_062229/g0008r05_062229.spec.json"
+    },
+    {
+     "id": "g0019r05_019286",
+     "dist": 0.3019,
+     "goals": 1.193,
+     "label_gen": 19,
+     "cell": "f4_modular_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0019r05_019286/g0019r05_019286.spec.json"
+    },
+    {
+     "id": "g0019r05_037014",
+     "dist": 0.3032,
+     "goals": 0.045,
+     "label_gen": 19,
+     "cell": "f4_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0019r05_037014/g0019r05_037014.spec.json"
+    }
+   ],
+   "nearest_competent": {
+    "id": "g0023r04_016073",
+    "dist": 0.2333,
+    "goals": 1.718,
+    "label_gen": 23,
+    "cell": "f4_uniform_s120_curl_tiny_kn1dof",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r04_016073/g0023r04_016073.spec.json"
+   },
+   "nearest_strong": {
+    "id": "g0017r05_030967",
+    "dist": 0.618,
+    "goals": 26.269,
+    "label_gen": 19,
+    "cell": "f4_uniform_s120_steer_mid_knFA",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0017r05_030967/g0017r05_030967.spec.json"
+   },
+   "nearest_in_archive": {
+    "id": "g0025r05_016951",
+    "dist": 0.3653,
+    "goals": 1.119,
+    "label_gen": 25,
+    "cell": "f4_modular_s60_balanced_tiny_knFA",
+    "in_archive": true,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0025r05_016951/g0025r05_016951.spec.json"
+   },
+   "own_cell": "f4_modular_s120_balanced_large_kn1dof",
+   "nearest_strong_in_own_cell": {
+    "id": "g0013r05_076564",
+    "dist": 0.7834,
+    "goals": 21.823,
+    "label_gen": 18,
+    "cell": "f4_modular_s120_balanced_large_kn1dof",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0013r05_076564/g0013r05_076564.spec.json"
+   },
+   "closest_commercial": [
+    0.1772,
+    "Allegro"
+   ]
+  },
+  "Allegro": {
+   "fingers": 4,
+   "candidates": 18194,
+   "dist_quantiles_0_1_10_50pct": [
+    0.2922,
+    0.5543,
+    0.9119,
+    1.1197
+   ],
+   "nearest": [
+    {
+     "id": "g0023r05_067409",
+     "dist": 0.2922,
+     "goals": 1.639,
+     "label_gen": 23,
+     "cell": "f4_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r05_067409/g0023r05_067409.spec.json"
+    },
+    {
+     "id": "g0023r04_016073",
+     "dist": 0.2946,
+     "goals": 1.718,
+     "label_gen": 23,
+     "cell": "f4_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r04_016073/g0023r04_016073.spec.json"
+    },
+    {
+     "id": "g0023r05_067416",
+     "dist": 0.2946,
+     "goals": 1.155,
+     "label_gen": 23,
+     "cell": "f4_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r05_067416/g0023r05_067416.spec.json"
+    },
+    {
+     "id": "g0023r05_067417",
+     "dist": 0.2946,
+     "goals": 1.678,
+     "label_gen": 23,
+     "cell": "f4_modular_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r05_067417/g0023r05_067417.spec.json"
+    },
+    {
+     "id": "g0010r05_044820",
+     "dist": 0.3163,
+     "goals": 0.444,
+     "label_gen": 10,
+     "cell": "f4_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0010r05_044820/g0010r05_044820.spec.json"
+    },
+    {
+     "id": "g0010r05_044758",
+     "dist": 0.319,
+     "goals": 0.391,
+     "label_gen": 10,
+     "cell": "f4_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0010r05_044758/g0010r05_044758.spec.json"
+    },
+    {
+     "id": "g0010r05_044760",
+     "dist": 0.3207,
+     "goals": 0.394,
+     "label_gen": 13,
+     "cell": "f4_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0010r05_044760/g0010r05_044760.spec.json"
+    },
+    {
+     "id": "g0007r05_015159",
+     "dist": 0.3452,
+     "goals": 0.298,
+     "label_gen": 7,
+     "cell": "f4_modular_s60_balanced_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0007r05_015159/g0007r05_015159.spec.json"
+    },
+    {
+     "id": "g0019r05_037014",
+     "dist": 0.3472,
+     "goals": 0.045,
+     "label_gen": 19,
+     "cell": "f4_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0019r05_037014/g0019r05_037014.spec.json"
+    },
+    {
+     "id": "g0019r05_036988",
+     "dist": 0.3518,
+     "goals": 0.053,
+     "label_gen": 19,
+     "cell": "f4_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0019r05_036988/g0019r05_036988.spec.json"
+    },
+    {
+     "id": "g0008r03_062937",
+     "dist": 0.3567,
+     "goals": 0.238,
+     "label_gen": 12,
+     "cell": "f4_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r03_062937/g0008r03_062937.spec.json"
+    },
+    {
+     "id": "g0017r04_088148",
+     "dist": 0.3567,
+     "goals": 0.286,
+     "label_gen": 17,
+     "cell": "f4_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0017r04_088148/g0017r04_088148.spec.json"
+    },
+    {
+     "id": "g0008r05_062195",
+     "dist": 0.3633,
+     "goals": 0.15,
+     "label_gen": 8,
+     "cell": "f4_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r05_062195/g0008r05_062195.spec.json"
+    },
+    {
+     "id": "g0008r05_062203",
+     "dist": 0.3657,
+     "goals": 0.2,
+     "label_gen": 12,
+     "cell": "f4_uniform_s60_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r05_062203/g0008r05_062203.spec.json"
+    },
+    {
+     "id": "g0007r05_019289",
+     "dist": 0.3664,
+     "goals": 0.212,
+     "label_gen": 7,
+     "cell": "f4_mosaic_s60_balanced_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0007r05_019289/g0007r05_019289.spec.json"
+    },
+    {
+     "id": "g0008r05_062197",
+     "dist": 0.3694,
+     "goals": 0.183,
+     "label_gen": 8,
+     "cell": "f4_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r05_062197/g0008r05_062197.spec.json"
+    },
+    {
+     "id": "g0005r05_009319",
+     "dist": 0.3736,
+     "goals": 0.0,
+     "label_gen": 5,
+     "cell": "f4_uniform_s60_steer_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_009319/g0005r05_009319.spec.json"
+    },
+    {
+     "id": "g0007r05_003313",
+     "dist": 0.3816,
+     "goals": 0.212,
+     "label_gen": 7,
+     "cell": "f4_modular_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0007r05_003313/g0007r05_003313.spec.json"
+    },
+    {
+     "id": "g0008r05_087914",
+     "dist": 0.3865,
+     "goals": 0.124,
+     "label_gen": 8,
+     "cell": "f4_modular_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r05_087914/g0008r05_087914.spec.json"
+    },
+    {
+     "id": "g0019r05_019286",
+     "dist": 0.39,
+     "goals": 1.193,
+     "label_gen": 19,
+     "cell": "f4_modular_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0019r05_019286/g0019r05_019286.spec.json"
+    },
+    {
+     "id": "g0019r05_004509",
+     "dist": 0.3913,
+     "goals": 4.697,
+     "label_gen": 19,
+     "cell": "f4_modular_s120_steer_mid_knAF",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0019r05_004509/g0019r05_004509.spec.json"
+    },
+    {
+     "id": "g0019r04_019436",
+     "dist": 0.3947,
+     "goals": 1.211,
+     "label_gen": 19,
+     "cell": "f4_modular_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0019r04_019436/g0019r04_019436.spec.json"
+    },
+    {
+     "id": "g0019r05_019292",
+     "dist": 0.3947,
+     "goals": 1.136,
+     "label_gen": 19,
+     "cell": "f4_mosaic_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0019r05_019292/g0019r05_019292.spec.json"
+    },
+    {
+     "id": "g0007r05_095173",
+     "dist": 0.3948,
+     "goals": 0.299,
+     "label_gen": 7,
+     "cell": "f4_modular_s60_balanced_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0007r05_095173/g0007r05_095173.spec.json"
+    },
+    {
+     "id": "g0007r05_095167",
+     "dist": 0.3951,
+     "goals": 0.301,
+     "label_gen": 7,
+     "cell": "f4_modular_s60_balanced_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0007r05_095167/g0007r05_095167.spec.json"
+    },
+    {
+     "id": "g0017r05_087928",
+     "dist": 0.3959,
+     "goals": 0.233,
+     "label_gen": 19,
+     "cell": "f4_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0017r05_087928/g0017r05_087928.spec.json"
+    },
+    {
+     "id": "g0019r05_019284",
+     "dist": 0.3959,
+     "goals": 1.155,
+     "label_gen": 19,
+     "cell": "f4_modular_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0019r05_019284/g0019r05_019284.spec.json"
+    },
+    {
+     "id": "f4_uniform_s60_curl_tiny_kn1dof_05",
+     "dist": 0.3959,
+     "goals": 1.258,
+     "label_gen": 15,
+     "cell": "f4_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f4_uniform_s60_curl_tiny_kn1dof_05/f4_uniform_s60_curl_tiny_kn1dof_05.spec.json"
+    },
+    {
+     "id": "f4_uniform_s60_steer_tiny_kn1dof_04",
+     "dist": 0.3959,
+     "goals": 0.023,
+     "label_gen": 4,
+     "cell": "f4_uniform_s60_steer_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f4_uniform_s60_steer_tiny_kn1dof_04/f4_uniform_s60_steer_tiny_kn1dof_04.spec.json"
+    },
+    {
+     "id": "g0005r05_062010",
+     "dist": 0.3959,
+     "goals": 0.252,
+     "label_gen": 7,
+     "cell": "f4_modular_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_062010/g0005r05_062010.spec.json"
+    }
+   ],
+   "nearest_competent": {
+    "id": "g0023r05_067409",
+    "dist": 0.2922,
+    "goals": 1.639,
+    "label_gen": 23,
+    "cell": "f4_uniform_s120_curl_tiny_kn1dof",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r05_067409/g0023r05_067409.spec.json"
+   },
+   "nearest_strong": {
+    "id": "g0017r05_030967",
+    "dist": 0.6201,
+    "goals": 26.269,
+    "label_gen": 19,
+    "cell": "f4_uniform_s120_steer_mid_knFA",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0017r05_030967/g0017r05_030967.spec.json"
+   },
+   "nearest_in_archive": {
+    "id": "g0025r05_016951",
+    "dist": 0.4508,
+    "goals": 1.119,
+    "label_gen": 25,
+    "cell": "f4_modular_s60_balanced_tiny_knFA",
+    "in_archive": true,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0025r05_016951/g0025r05_016951.spec.json"
+   },
+   "own_cell": "f4_modular_s120_balanced_large_kn1dof",
+   "nearest_strong_in_own_cell": {
+    "id": "g0013r05_076564",
+    "dist": 0.8057,
+    "goals": 21.823,
+    "label_gen": 18,
+    "cell": "f4_modular_s120_balanced_large_kn1dof",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0013r05_076564/g0013r05_076564.spec.json"
+   },
+   "closest_commercial": [
+    0.1772,
+    "LEAP"
+   ]
+  },
+  "Wuji": {
+   "fingers": 5,
+   "candidates": 18196,
+   "dist_quantiles_0_1_10_50pct": [
+    0.2219,
+    0.511,
+    0.9766,
+    1.2741
+   ],
+   "nearest": [
+    {
+     "id": "f5_uniform_s120_curl_large_kn1dof_09",
+     "dist": 0.2219,
+     "goals": 0.008,
+     "label_gen": 3,
+     "cell": "f5_uniform_s120_curl_large_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f5_uniform_s120_curl_large_kn1dof_09/f5_uniform_s120_curl_large_kn1dof_09.spec.json"
+    },
+    {
+     "id": "g0017r05_046333",
+     "dist": 0.3072,
+     "goals": 1.542,
+     "label_gen": 17,
+     "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0017r05_046333/g0017r05_046333.spec.json"
+    },
+    {
+     "id": "g0017r05_046295",
+     "dist": 0.3075,
+     "goals": 1.585,
+     "label_gen": 17,
+     "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0017r05_046295/g0017r05_046295.spec.json"
+    },
+    {
+     "id": "g0001r04_067578",
+     "dist": 0.332,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r04_067578/g0001r04_067578.spec.json"
+    },
+    {
+     "id": "g0016r05_079153",
+     "dist": 0.3328,
+     "goals": 1.45,
+     "label_gen": 16,
+     "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0016r05_079153/g0016r05_079153.spec.json"
+    },
+    {
+     "id": "g0001r02_048783",
+     "dist": 0.3378,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_modular_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_048783/g0001r02_048783.spec.json"
+    },
+    {
+     "id": "g0001r03_073357",
+     "dist": 0.3378,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r03_073357/g0001r03_073357.spec.json"
+    },
+    {
+     "id": "g0001r04_067585",
+     "dist": 0.3378,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r04_067585/g0001r04_067585.spec.json"
+    },
+    {
+     "id": "g0023r05_070475",
+     "dist": 0.3387,
+     "goals": 2.271,
+     "label_gen": 23,
+     "cell": "f5_modular_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r05_070475/g0023r05_070475.spec.json"
+    },
+    {
+     "id": "g0017r04_046257",
+     "dist": 0.3457,
+     "goals": 1.772,
+     "label_gen": 17,
+     "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0017r04_046257/g0017r04_046257.spec.json"
+    },
+    {
+     "id": "g0025r05_009879",
+     "dist": 0.35,
+     "goals": 1.169,
+     "label_gen": 25,
+     "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": true,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0025r05_009879/g0025r05_009879.spec.json"
+    },
+    {
+     "id": "g0016r05_079147",
+     "dist": 0.3502,
+     "goals": 1.883,
+     "label_gen": 23,
+     "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0016r05_079147/g0016r05_079147.spec.json"
+    },
+    {
+     "id": "g0001r01_069158",
+     "dist": 0.3575,
+     "goals": 0.015,
+     "label_gen": 5,
+     "cell": "f5_uniform_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_069158/g0001r01_069158.spec.json"
+    },
+    {
+     "id": "g0023r04_016104",
+     "dist": 0.36,
+     "goals": 1.23,
+     "label_gen": 23,
+     "cell": "f5_uniform_s120_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r04_016104/g0023r04_016104.spec.json"
+    },
+    {
+     "id": "g0023r05_015104",
+     "dist": 0.3611,
+     "goals": 1.211,
+     "label_gen": 23,
+     "cell": "f5_uniform_s120_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r05_015104/g0023r05_015104.spec.json"
+    },
+    {
+     "id": "f5_uniform_s60_steer_mid_knFA_03",
+     "dist": 0.3628,
+     "goals": 0.0,
+     "label_gen": 0,
+     "cell": "f5_uniform_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f5_uniform_s60_steer_mid_knFA_03/f5_uniform_s60_steer_mid_knFA_03.spec.json"
+    },
+    {
+     "id": "g0017r05_069405",
+     "dist": 0.3648,
+     "goals": 1.074,
+     "label_gen": 18,
+     "cell": "f5_mosaic_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0017r05_069405/g0017r05_069405.spec.json"
+    },
+    {
+     "id": "g0008r05_040631",
+     "dist": 0.3655,
+     "goals": 0.237,
+     "label_gen": 8,
+     "cell": "f5_uniform_s60_steer_tiny_knAF",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r05_040631/g0008r05_040631.spec.json"
+    },
+    {
+     "id": "g0023r05_016002",
+     "dist": 0.3656,
+     "goals": 1.019,
+     "label_gen": 23,
+     "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": true,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r05_016002/g0023r05_016002.spec.json"
+    },
+    {
+     "id": "g0008r05_021841",
+     "dist": 0.3677,
+     "goals": 0.826,
+     "label_gen": 9,
+     "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r05_021841/g0008r05_021841.spec.json"
+    },
+    {
+     "id": "g0008r05_059053",
+     "dist": 0.3677,
+     "goals": 0.624,
+     "label_gen": 8,
+     "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r05_059053/g0008r05_059053.spec.json"
+    },
+    {
+     "id": "g0001r04_064379",
+     "dist": 0.3701,
+     "goals": 0.097,
+     "label_gen": 5,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r04_064379/g0001r04_064379.spec.json"
+    },
+    {
+     "id": "g0023r05_016009",
+     "dist": 0.3705,
+     "goals": 1.093,
+     "label_gen": 23,
+     "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": true,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r05_016009/g0023r05_016009.spec.json"
+    },
+    {
+     "id": "g0023r05_070462",
+     "dist": 0.3705,
+     "goals": 1.597,
+     "label_gen": 23,
+     "cell": "f5_modular_s120_curl_tiny_kn1dof",
+     "in_archive": true,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r05_070462/g0023r05_070462.spec.json"
+    },
+    {
+     "id": "g0023r05_070472",
+     "dist": 0.3705,
+     "goals": 1.546,
+     "label_gen": 23,
+     "cell": "f5_modular_s120_curl_tiny_kn1dof",
+     "in_archive": true,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r05_070472/g0023r05_070472.spec.json"
+    },
+    {
+     "id": "g0008r04_021945",
+     "dist": 0.3725,
+     "goals": 0.644,
+     "label_gen": 8,
+     "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r04_021945/g0008r04_021945.spec.json"
+    },
+    {
+     "id": "g0016r05_057552",
+     "dist": 0.3725,
+     "goals": 1.374,
+     "label_gen": 16,
+     "cell": "f5_mosaic_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0016r05_057552/g0016r05_057552.spec.json"
+    },
+    {
+     "id": "g0023r05_015111",
+     "dist": 0.3727,
+     "goals": 1.148,
+     "label_gen": 23,
+     "cell": "f5_uniform_s120_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r05_015111/g0023r05_015111.spec.json"
+    },
+    {
+     "id": "g0023r05_015934",
+     "dist": 0.3744,
+     "goals": 1.233,
+     "label_gen": 23,
+     "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r05_015934/g0023r05_015934.spec.json"
+    },
+    {
+     "id": "g0013r05_012184",
+     "dist": 0.378,
+     "goals": 0.429,
+     "label_gen": 13,
+     "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0013r05_012184/g0013r05_012184.spec.json"
+    }
+   ],
+   "nearest_competent": {
+    "id": "g0017r05_046333",
+    "dist": 0.3072,
+    "goals": 1.542,
+    "label_gen": 17,
+    "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0017r05_046333/g0017r05_046333.spec.json"
+   },
+   "nearest_strong": {
+    "id": "g0021r05_063661",
+    "dist": 0.8006,
+    "goals": 20.306,
+    "label_gen": 21,
+    "cell": "f5_modular_s240_balanced_large_knFA",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0021r05_063661/g0021r05_063661.spec.json"
+   },
+   "nearest_in_archive": {
+    "id": "g0025r05_009879",
+    "dist": 0.35,
+    "goals": 1.169,
+    "label_gen": 25,
+    "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+    "in_archive": true,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0025r05_009879/g0025r05_009879.spec.json"
+   },
+   "own_cell": "f5_modular_s120_balanced_mid_kn1dof",
+   "nearest_strong_in_own_cell": {
+    "id": "g0024r05_053210",
+    "dist": 1.1938,
+    "goals": 40.6,
+    "label_gen": 24,
+    "cell": "f5_modular_s120_balanced_mid_kn1dof",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0024r05_053210/g0024r05_053210.spec.json"
+   },
+   "closest_commercial": [
+    0.2071,
+    "Shadow"
+   ]
+  },
+  "SHARPA": {
+   "fingers": 5,
+   "candidates": 18196,
+   "dist_quantiles_0_1_10_50pct": [
+    0.3195,
+    0.5752,
+    1.0645,
+    1.3604
+   ],
+   "nearest": [
+    {
+     "id": "g0001r04_067578",
+     "dist": 0.3195,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r04_067578/g0001r04_067578.spec.json"
+    },
+    {
+     "id": "g0001r02_048783",
+     "dist": 0.3226,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_modular_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_048783/g0001r02_048783.spec.json"
+    },
+    {
+     "id": "g0001r03_073357",
+     "dist": 0.3226,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r03_073357/g0001r03_073357.spec.json"
+    },
+    {
+     "id": "g0001r04_067585",
+     "dist": 0.3226,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r04_067585/g0001r04_067585.spec.json"
+    },
+    {
+     "id": "f5_uniform_s120_curl_large_kn1dof_09",
+     "dist": 0.3444,
+     "goals": 0.008,
+     "label_gen": 3,
+     "cell": "f5_uniform_s120_curl_large_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f5_uniform_s120_curl_large_kn1dof_09/f5_uniform_s120_curl_large_kn1dof_09.spec.json"
+    },
+    {
+     "id": "g0001r01_055245",
+     "dist": 0.3486,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_modular_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_055245/g0001r01_055245.spec.json"
+    },
+    {
+     "id": "g0001r02_048781",
+     "dist": 0.3564,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_mosaic_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_048781/g0001r02_048781.spec.json"
+    },
+    {
+     "id": "g0001r01_055246",
+     "dist": 0.3616,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f5_modular_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_055246/g0001r01_055246.spec.json"
+    },
+    {
+     "id": "f5_modular_s60_steer_mid_knFA_01",
+     "dist": 0.3686,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f5_modular_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f5_modular_s60_steer_mid_knFA_01/f5_modular_s60_steer_mid_knFA_01.spec.json"
+    },
+    {
+     "id": "g0001r01_055247",
+     "dist": 0.3686,
+     "goals": 0.0,
+     "label_gen": 1,
+     "cell": "f5_modular_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_055247/g0001r01_055247.spec.json"
+    },
+    {
+     "id": "g0001r02_048731",
+     "dist": 0.3686,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f5_mosaic_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_048731/g0001r02_048731.spec.json"
+    },
+    {
+     "id": "g0008r05_040612",
+     "dist": 0.3881,
+     "goals": 0.67,
+     "label_gen": 14,
+     "cell": "f5_uniform_s60_steer_tiny_knAF",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r05_040612/g0008r05_040612.spec.json"
+    },
+    {
+     "id": "g0001r04_064379",
+     "dist": 0.3891,
+     "goals": 0.097,
+     "label_gen": 5,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r04_064379/g0001r04_064379.spec.json"
+    },
+    {
+     "id": "g0001r01_069845",
+     "dist": 0.4002,
+     "goals": 0.008,
+     "label_gen": 4,
+     "cell": "f5_uniform_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_069845/g0001r01_069845.spec.json"
+    },
+    {
+     "id": "f5_uniform_s60_steer_tiny_knFA_00",
+     "dist": 0.4008,
+     "goals": 0.008,
+     "label_gen": 4,
+     "cell": "f5_uniform_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f5_uniform_s60_steer_tiny_knFA_00/f5_uniform_s60_steer_tiny_knFA_00.spec.json"
+    },
+    {
+     "id": "g0001r01_069850",
+     "dist": 0.4008,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_uniform_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_069850/g0001r01_069850.spec.json"
+    },
+    {
+     "id": "g0001r01_069852",
+     "dist": 0.4008,
+     "goals": 0.115,
+     "label_gen": 5,
+     "cell": "f5_modular_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_069852/g0001r01_069852.spec.json"
+    },
+    {
+     "id": "g0001r02_062386",
+     "dist": 0.4008,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f5_modular_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_062386/g0001r02_062386.spec.json"
+    },
+    {
+     "id": "g0008r05_040641",
+     "dist": 0.4029,
+     "goals": 0.194,
+     "label_gen": 11,
+     "cell": "f5_uniform_s60_steer_tiny_knAF",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r05_040641/g0008r05_040641.spec.json"
+    },
+    {
+     "id": "g0001r01_055235",
+     "dist": 0.404,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_modular_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_055235/g0001r01_055235.spec.json"
+    },
+    {
+     "id": "g0001r02_048751",
+     "dist": 0.404,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_mosaic_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_048751/g0001r02_048751.spec.json"
+    },
+    {
+     "id": "g0017r05_046333",
+     "dist": 0.4092,
+     "goals": 1.542,
+     "label_gen": 17,
+     "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0017r05_046333/g0017r05_046333.spec.json"
+    },
+    {
+     "id": "g0001r03_072752",
+     "dist": 0.4097,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r03_072752/g0001r03_072752.spec.json"
+    },
+    {
+     "id": "g0001r04_067575",
+     "dist": 0.4097,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r04_067575/g0001r04_067575.spec.json"
+    },
+    {
+     "id": "f5_modular_s60_steer_mid_knFA_00",
+     "dist": 0.4098,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_modular_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f5_modular_s60_steer_mid_knFA_00/f5_modular_s60_steer_mid_knFA_00.spec.json"
+    },
+    {
+     "id": "g0001r01_055241",
+     "dist": 0.4098,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_modular_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_055241/g0001r01_055241.spec.json"
+    },
+    {
+     "id": "g0001r01_055243",
+     "dist": 0.4098,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_mosaic_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_055243/g0001r01_055243.spec.json"
+    },
+    {
+     "id": "g0001r02_048723",
+     "dist": 0.4098,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_mosaic_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_048723/g0001r02_048723.spec.json"
+    },
+    {
+     "id": "g0001r02_048771",
+     "dist": 0.4098,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_mosaic_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_048771/g0001r02_048771.spec.json"
+    },
+    {
+     "id": "g0001r01_055236",
+     "dist": 0.4115,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_modular_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_055236/g0001r01_055236.spec.json"
+    }
+   ],
+   "nearest_competent": {
+    "id": "g0017r05_046333",
+    "dist": 0.4092,
+    "goals": 1.542,
+    "label_gen": 17,
+    "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0017r05_046333/g0017r05_046333.spec.json"
+   },
+   "nearest_strong": {
+    "id": "g0018r05_058076",
+    "dist": 0.8979,
+    "goals": 10.32,
+    "label_gen": 18,
+    "cell": "f5_modular_s240_balanced_mid_knAF",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0018r05_058076/g0018r05_058076.spec.json"
+   },
+   "nearest_in_archive": {
+    "id": "g0025r05_009879",
+    "dist": 0.4384,
+    "goals": 1.169,
+    "label_gen": 25,
+    "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+    "in_archive": true,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0025r05_009879/g0025r05_009879.spec.json"
+   },
+   "own_cell": "f5_modular_s60_balanced_mid_knFA",
+   "nearest_strong_in_own_cell": {
+    "id": "g0019r05_019197",
+    "dist": 1.4623,
+    "goals": 13.966,
+    "label_gen": 19,
+    "cell": "f5_modular_s60_balanced_mid_knFA",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0019r05_019197/g0019r05_019197.spec.json"
+   },
+   "closest_commercial": [
+    0.1107,
+    "Shadow"
+   ]
+  },
+  "Shadow": {
+   "fingers": 5,
+   "candidates": 18196,
+   "dist_quantiles_0_1_10_50pct": [
+    0.3055,
+    0.549,
+    1.0516,
+    1.3495
+   ],
+   "nearest": [
+    {
+     "id": "g0001r04_067578",
+     "dist": 0.3055,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r04_067578/g0001r04_067578.spec.json"
+    },
+    {
+     "id": "g0001r02_048783",
+     "dist": 0.3066,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_modular_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_048783/g0001r02_048783.spec.json"
+    },
+    {
+     "id": "g0001r03_073357",
+     "dist": 0.3066,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r03_073357/g0001r03_073357.spec.json"
+    },
+    {
+     "id": "g0001r04_067585",
+     "dist": 0.3066,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r04_067585/g0001r04_067585.spec.json"
+    },
+    {
+     "id": "g0001r04_064379",
+     "dist": 0.323,
+     "goals": 0.097,
+     "label_gen": 5,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r04_064379/g0001r04_064379.spec.json"
+    },
+    {
+     "id": "f5_uniform_s120_curl_large_kn1dof_09",
+     "dist": 0.3353,
+     "goals": 0.008,
+     "label_gen": 3,
+     "cell": "f5_uniform_s120_curl_large_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f5_uniform_s120_curl_large_kn1dof_09/f5_uniform_s120_curl_large_kn1dof_09.spec.json"
+    },
+    {
+     "id": "g0001r01_055245",
+     "dist": 0.3423,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_modular_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_055245/g0001r01_055245.spec.json"
+    },
+    {
+     "id": "g0001r01_055235",
+     "dist": 0.3445,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_modular_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_055235/g0001r01_055235.spec.json"
+    },
+    {
+     "id": "g0001r02_048751",
+     "dist": 0.3445,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_mosaic_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_048751/g0001r02_048751.spec.json"
+    },
+    {
+     "id": "g0001r02_048781",
+     "dist": 0.3591,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_mosaic_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_048781/g0001r02_048781.spec.json"
+    },
+    {
+     "id": "g0008r05_040612",
+     "dist": 0.363,
+     "goals": 0.67,
+     "label_gen": 14,
+     "cell": "f5_uniform_s60_steer_tiny_knAF",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r05_040612/g0008r05_040612.spec.json"
+    },
+    {
+     "id": "g0001r01_055246",
+     "dist": 0.3676,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f5_modular_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_055246/g0001r01_055246.spec.json"
+    },
+    {
+     "id": "g0017r05_046333",
+     "dist": 0.3678,
+     "goals": 1.542,
+     "label_gen": 17,
+     "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0017r05_046333/g0017r05_046333.spec.json"
+    },
+    {
+     "id": "f5_modular_s60_steer_mid_knFA_00",
+     "dist": 0.3697,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_modular_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f5_modular_s60_steer_mid_knFA_00/f5_modular_s60_steer_mid_knFA_00.spec.json"
+    },
+    {
+     "id": "g0001r01_055241",
+     "dist": 0.3697,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_modular_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_055241/g0001r01_055241.spec.json"
+    },
+    {
+     "id": "g0001r01_055243",
+     "dist": 0.3697,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_mosaic_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_055243/g0001r01_055243.spec.json"
+    },
+    {
+     "id": "g0001r02_048723",
+     "dist": 0.3697,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_mosaic_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_048723/g0001r02_048723.spec.json"
+    },
+    {
+     "id": "g0001r02_048771",
+     "dist": 0.3697,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_mosaic_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_048771/g0001r02_048771.spec.json"
+    },
+    {
+     "id": "f5_uniform_s60_steer_tiny_knFA_00",
+     "dist": 0.3702,
+     "goals": 0.008,
+     "label_gen": 4,
+     "cell": "f5_uniform_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f5_uniform_s60_steer_tiny_knFA_00/f5_uniform_s60_steer_tiny_knFA_00.spec.json"
+    },
+    {
+     "id": "g0001r01_069850",
+     "dist": 0.3702,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_uniform_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_069850/g0001r01_069850.spec.json"
+    },
+    {
+     "id": "g0001r01_069852",
+     "dist": 0.3702,
+     "goals": 0.115,
+     "label_gen": 5,
+     "cell": "f5_modular_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_069852/g0001r01_069852.spec.json"
+    },
+    {
+     "id": "g0001r02_062386",
+     "dist": 0.3702,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f5_modular_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_062386/g0001r02_062386.spec.json"
+    },
+    {
+     "id": "g0001r01_069845",
+     "dist": 0.3702,
+     "goals": 0.008,
+     "label_gen": 4,
+     "cell": "f5_uniform_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_069845/g0001r01_069845.spec.json"
+    },
+    {
+     "id": "g0001r01_055236",
+     "dist": 0.3709,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_modular_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_055236/g0001r01_055236.spec.json"
+    },
+    {
+     "id": "g0001r02_048761",
+     "dist": 0.3709,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f5_mosaic_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_048761/g0001r02_048761.spec.json"
+    },
+    {
+     "id": "g0005r05_033247",
+     "dist": 0.3732,
+     "goals": 0.008,
+     "label_gen": 5,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_033247/g0005r05_033247.spec.json"
+    },
+    {
+     "id": "g0008r05_040641",
+     "dist": 0.3735,
+     "goals": 0.194,
+     "label_gen": 11,
+     "cell": "f5_uniform_s60_steer_tiny_knAF",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r05_040641/g0008r05_040641.spec.json"
+    },
+    {
+     "id": "g0008r05_040631",
+     "dist": 0.3737,
+     "goals": 0.237,
+     "label_gen": 8,
+     "cell": "f5_uniform_s60_steer_tiny_knAF",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r05_040631/g0008r05_040631.spec.json"
+    },
+    {
+     "id": "f5_modular_s60_steer_mid_knFA_01",
+     "dist": 0.3737,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f5_modular_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f5_modular_s60_steer_mid_knFA_01/f5_modular_s60_steer_mid_knFA_01.spec.json"
+    },
+    {
+     "id": "g0001r01_055247",
+     "dist": 0.3737,
+     "goals": 0.0,
+     "label_gen": 1,
+     "cell": "f5_modular_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_055247/g0001r01_055247.spec.json"
+    }
+   ],
+   "nearest_competent": {
+    "id": "g0017r05_046333",
+    "dist": 0.3678,
+    "goals": 1.542,
+    "label_gen": 17,
+    "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0017r05_046333/g0017r05_046333.spec.json"
+   },
+   "nearest_strong": {
+    "id": "g0018r05_058076",
+    "dist": 0.8698,
+    "goals": 10.32,
+    "label_gen": 18,
+    "cell": "f5_modular_s240_balanced_mid_knAF",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0018r05_058076/g0018r05_058076.spec.json"
+   },
+   "nearest_in_archive": {
+    "id": "g0025r05_009879",
+    "dist": 0.4029,
+    "goals": 1.169,
+    "label_gen": 25,
+    "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+    "in_archive": true,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0025r05_009879/g0025r05_009879.spec.json"
+   },
+   "own_cell": "f5_modular_s60_balanced_mid_knAF",
+   "nearest_strong_in_own_cell": {
+    "id": "g0021r04_077763",
+    "dist": 1.5789,
+    "goals": 10.465,
+    "label_gen": 21,
+    "cell": "f5_modular_s60_balanced_mid_knAF",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0021r04_077763/g0021r04_077763.spec.json"
+   },
+   "closest_commercial": [
+    0.1107,
+    "SHARPA"
+   ]
+  },
+  "Tesollo": {
+   "fingers": 5,
+   "candidates": 18196,
+   "dist_quantiles_0_1_10_50pct": [
+    0.4322,
+    0.6327,
+    0.9981,
+    1.265
+   ],
+   "nearest": [
+    {
+     "id": "f5_uniform_s120_curl_large_kn1dof_09",
+     "dist": 0.4322,
+     "goals": 0.008,
+     "label_gen": 3,
+     "cell": "f5_uniform_s120_curl_large_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f5_uniform_s120_curl_large_kn1dof_09/f5_uniform_s120_curl_large_kn1dof_09.spec.json"
+    },
+    {
+     "id": "g0013r05_012184",
+     "dist": 0.4443,
+     "goals": 0.429,
+     "label_gen": 13,
+     "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0013r05_012184/g0013r05_012184.spec.json"
+    },
+    {
+     "id": "g0001r03_072752",
+     "dist": 0.4658,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r03_072752/g0001r03_072752.spec.json"
+    },
+    {
+     "id": "g0001r04_067575",
+     "dist": 0.4658,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r04_067575/g0001r04_067575.spec.json"
+    },
+    {
+     "id": "g0001r04_067570",
+     "dist": 0.467,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r04_067570/g0001r04_067570.spec.json"
+    },
+    {
+     "id": "g0001r04_064379",
+     "dist": 0.4695,
+     "goals": 0.097,
+     "label_gen": 5,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r04_064379/g0001r04_064379.spec.json"
+    },
+    {
+     "id": "g0001r04_067578",
+     "dist": 0.4753,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r04_067578/g0001r04_067578.spec.json"
+    },
+    {
+     "id": "g0023r05_015104",
+     "dist": 0.479,
+     "goals": 1.211,
+     "label_gen": 23,
+     "cell": "f5_uniform_s120_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r05_015104/g0023r05_015104.spec.json"
+    },
+    {
+     "id": "g0023r05_015934",
+     "dist": 0.4805,
+     "goals": 1.233,
+     "label_gen": 23,
+     "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r05_015934/g0023r05_015934.spec.json"
+    },
+    {
+     "id": "g0001r01_069844",
+     "dist": 0.483,
+     "goals": 0.313,
+     "label_gen": 6,
+     "cell": "f5_uniform_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_069844/g0001r01_069844.spec.json"
+    },
+    {
+     "id": "g0001r02_048783",
+     "dist": 0.4834,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_modular_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_048783/g0001r02_048783.spec.json"
+    },
+    {
+     "id": "g0001r03_073357",
+     "dist": 0.4834,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r03_073357/g0001r03_073357.spec.json"
+    },
+    {
+     "id": "g0001r04_067585",
+     "dist": 0.4834,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r04_067585/g0001r04_067585.spec.json"
+    },
+    {
+     "id": "g0017r05_046333",
+     "dist": 0.4834,
+     "goals": 1.542,
+     "label_gen": 17,
+     "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0017r05_046333/g0017r05_046333.spec.json"
+    },
+    {
+     "id": "g0017r05_069405",
+     "dist": 0.4836,
+     "goals": 1.074,
+     "label_gen": 18,
+     "cell": "f5_mosaic_s120_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0017r05_069405/g0017r05_069405.spec.json"
+    },
+    {
+     "id": "g0023r04_016104",
+     "dist": 0.4849,
+     "goals": 1.23,
+     "label_gen": 23,
+     "cell": "f5_uniform_s120_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r04_016104/g0023r04_016104.spec.json"
+    },
+    {
+     "id": "g0001r01_069845",
+     "dist": 0.4871,
+     "goals": 0.008,
+     "label_gen": 4,
+     "cell": "f5_uniform_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_069845/g0001r01_069845.spec.json"
+    },
+    {
+     "id": "g0008r05_040612",
+     "dist": 0.4876,
+     "goals": 0.67,
+     "label_gen": 14,
+     "cell": "f5_uniform_s60_steer_tiny_knAF",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r05_040612/g0008r05_040612.spec.json"
+    },
+    {
+     "id": "g0001r04_067552",
+     "dist": 0.4882,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r04_067552/g0001r04_067552.spec.json"
+    },
+    {
+     "id": "g0001r01_055235",
+     "dist": 0.4891,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_modular_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_055235/g0001r01_055235.spec.json"
+    },
+    {
+     "id": "g0001r02_048751",
+     "dist": 0.4891,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_mosaic_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_048751/g0001r02_048751.spec.json"
+    },
+    {
+     "id": "g0001r02_048781",
+     "dist": 0.4893,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_mosaic_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_048781/g0001r02_048781.spec.json"
+    },
+    {
+     "id": "f5_uniform_s60_steer_tiny_knFA_00",
+     "dist": 0.4906,
+     "goals": 0.008,
+     "label_gen": 4,
+     "cell": "f5_uniform_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f5_uniform_s60_steer_tiny_knFA_00/f5_uniform_s60_steer_tiny_knFA_00.spec.json"
+    },
+    {
+     "id": "g0001r01_069850",
+     "dist": 0.4906,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_uniform_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_069850/g0001r01_069850.spec.json"
+    },
+    {
+     "id": "g0001r01_069852",
+     "dist": 0.4906,
+     "goals": 0.115,
+     "label_gen": 5,
+     "cell": "f5_modular_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_069852/g0001r01_069852.spec.json"
+    },
+    {
+     "id": "g0001r02_062386",
+     "dist": 0.4906,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f5_modular_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_062386/g0001r02_062386.spec.json"
+    },
+    {
+     "id": "g0001r01_055246",
+     "dist": 0.4906,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f5_modular_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_055246/g0001r01_055246.spec.json"
+    },
+    {
+     "id": "f5_modular_s60_steer_mid_knFA_01",
+     "dist": 0.494,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f5_modular_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f5_modular_s60_steer_mid_knFA_01/f5_modular_s60_steer_mid_knFA_01.spec.json"
+    },
+    {
+     "id": "g0001r01_055247",
+     "dist": 0.494,
+     "goals": 0.0,
+     "label_gen": 1,
+     "cell": "f5_modular_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_055247/g0001r01_055247.spec.json"
+    },
+    {
+     "id": "g0001r02_048731",
+     "dist": 0.494,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f5_mosaic_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_048731/g0001r02_048731.spec.json"
+    }
+   ],
+   "nearest_competent": {
+    "id": "g0023r05_015104",
+    "dist": 0.479,
+    "goals": 1.211,
+    "label_gen": 23,
+    "cell": "f5_uniform_s120_curl_mid_kn1dof",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r05_015104/g0023r05_015104.spec.json"
+   },
+   "nearest_strong": {
+    "id": "g0017r05_015483",
+    "dist": 0.7699,
+    "goals": 21.3,
+    "label_gen": 17,
+    "cell": "f5_modular_s120_steer_large_kn1dof",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0017r05_015483/g0017r05_015483.spec.json"
+   },
+   "nearest_in_archive": {
+    "id": "g0023r05_016002",
+    "dist": 0.5062,
+    "goals": 1.019,
+    "label_gen": 23,
+    "cell": "f5_uniform_s120_curl_tiny_kn1dof",
+    "in_archive": true,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r05_016002/g0023r05_016002.spec.json"
+   },
+   "own_cell": "f5_modular_s120_balanced_mid_kn1dof",
+   "nearest_strong_in_own_cell": {
+    "id": "g0024r05_053210",
+    "dist": 1.1354,
+    "goals": 40.6,
+    "label_gen": 24,
+    "cell": "f5_modular_s120_balanced_mid_kn1dof",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0024r05_053210/g0024r05_053210.spec.json"
+   },
+   "closest_commercial": [
+    0.3275,
+    "Shadow"
+   ]
+  },
+  "XHand": {
+   "fingers": 5,
+   "candidates": 18196,
+   "dist_quantiles_0_1_10_50pct": [
+    0.4389,
+    0.7087,
+    1.0959,
+    1.3791
+   ],
+   "nearest": [
+    {
+     "id": "f5_uniform_s60_curl_tiny_kn1dof_04",
+     "dist": 0.4389,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f5_uniform_s60_curl_tiny_kn1dof_04/f5_uniform_s60_curl_tiny_kn1dof_04.spec.json"
+    },
+    {
+     "id": "g0018r05_038489",
+     "dist": 0.4715,
+     "goals": 0.008,
+     "label_gen": 18,
+     "cell": "f5_uniform_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0018r05_038489/g0018r05_038489.spec.json"
+    },
+    {
+     "id": "g0007r05_062900",
+     "dist": 0.491,
+     "goals": 0.0,
+     "label_gen": 7,
+     "cell": "f5_mosaic_s60_balanced_large_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0007r05_062900/g0007r05_062900.spec.json"
+    },
+    {
+     "id": "g0025r05_027820",
+     "dist": 0.5158,
+     "goals": 0.076,
+     "label_gen": 25,
+     "cell": "f5_uniform_s60_balanced_tiny_kn1dof",
+     "in_archive": true,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0025r05_027820/g0025r05_027820.spec.json"
+    },
+    {
+     "id": "g0001r01_069844",
+     "dist": 0.5174,
+     "goals": 0.313,
+     "label_gen": 6,
+     "cell": "f5_uniform_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_069844/g0001r01_069844.spec.json"
+    },
+    {
+     "id": "g0001r03_072752",
+     "dist": 0.5439,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r03_072752/g0001r03_072752.spec.json"
+    },
+    {
+     "id": "g0001r04_067575",
+     "dist": 0.5439,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r04_067575/g0001r04_067575.spec.json"
+    },
+    {
+     "id": "g0001r04_067570",
+     "dist": 0.5476,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r04_067570/g0001r04_067570.spec.json"
+    },
+    {
+     "id": "f5_uniform_s120_curl_mid_kn1dof_00",
+     "dist": 0.5484,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f5_uniform_s120_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f5_uniform_s120_curl_mid_kn1dof_00/f5_uniform_s120_curl_mid_kn1dof_00.spec.json"
+    },
+    {
+     "id": "g0025r05_044674",
+     "dist": 0.5508,
+     "goals": 0.847,
+     "label_gen": 25,
+     "cell": "f5_modular_s60_steer_tiny_knAF",
+     "in_archive": true,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0025r05_044674/g0025r05_044674.spec.json"
+    },
+    {
+     "id": "g0025r05_044683",
+     "dist": 0.5511,
+     "goals": 0.808,
+     "label_gen": 25,
+     "cell": "f5_modular_s60_steer_tiny_knAF",
+     "in_archive": true,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0025r05_044683/g0025r05_044683.spec.json"
+    },
+    {
+     "id": "g0005r05_092659",
+     "dist": 0.552,
+     "goals": 0.047,
+     "label_gen": 5,
+     "cell": "f5_modular_s60_steer_tiny_knAF",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_092659/g0005r05_092659.spec.json"
+    },
+    {
+     "id": "g0025r05_038312",
+     "dist": 0.5541,
+     "goals": 0.815,
+     "label_gen": 25,
+     "cell": "f5_modular_s60_steer_tiny_knAF",
+     "in_archive": true,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0025r05_038312/g0025r05_038312.spec.json"
+    },
+    {
+     "id": "g0001r02_048783",
+     "dist": 0.5607,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_modular_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_048783/g0001r02_048783.spec.json"
+    },
+    {
+     "id": "g0001r03_073357",
+     "dist": 0.5607,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r03_073357/g0001r03_073357.spec.json"
+    },
+    {
+     "id": "g0001r04_067585",
+     "dist": 0.5607,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r04_067585/g0001r04_067585.spec.json"
+    },
+    {
+     "id": "g0008r05_040612",
+     "dist": 0.5608,
+     "goals": 0.67,
+     "label_gen": 14,
+     "cell": "f5_uniform_s60_steer_tiny_knAF",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r05_040612/g0008r05_040612.spec.json"
+    },
+    {
+     "id": "g0001r01_069845",
+     "dist": 0.5616,
+     "goals": 0.008,
+     "label_gen": 4,
+     "cell": "f5_uniform_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_069845/g0001r01_069845.spec.json"
+    },
+    {
+     "id": "g0001r04_067578",
+     "dist": 0.562,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_mosaic_s60_steer_large_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r04_067578/g0001r04_067578.spec.json"
+    },
+    {
+     "id": "f5_uniform_s60_steer_tiny_knFA_00",
+     "dist": 0.5621,
+     "goals": 0.008,
+     "label_gen": 4,
+     "cell": "f5_uniform_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f5_uniform_s60_steer_tiny_knFA_00/f5_uniform_s60_steer_tiny_knFA_00.spec.json"
+    },
+    {
+     "id": "g0001r01_069850",
+     "dist": 0.5621,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_uniform_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_069850/g0001r01_069850.spec.json"
+    },
+    {
+     "id": "g0001r01_069852",
+     "dist": 0.5621,
+     "goals": 0.115,
+     "label_gen": 5,
+     "cell": "f5_modular_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_069852/g0001r01_069852.spec.json"
+    },
+    {
+     "id": "g0001r02_062386",
+     "dist": 0.5621,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f5_modular_s60_steer_tiny_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r02_062386/g0001r02_062386.spec.json"
+    },
+    {
+     "id": "f5_uniform_s240_curl_mid_kn1dof_00",
+     "dist": 0.5642,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f5_uniform_s240_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f5_uniform_s240_curl_mid_kn1dof_00/f5_uniform_s240_curl_mid_kn1dof_00.spec.json"
+    },
+    {
+     "id": "g0017r05_071107",
+     "dist": 0.5697,
+     "goals": 0.569,
+     "label_gen": 17,
+     "cell": "f5_uniform_s60_balanced_tiny_knAF",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0017r05_071107/g0017r05_071107.spec.json"
+    },
+    {
+     "id": "g0008r05_040641",
+     "dist": 0.5748,
+     "goals": 0.194,
+     "label_gen": 11,
+     "cell": "f5_uniform_s60_steer_tiny_knAF",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0008r05_040641/g0008r05_040641.spec.json"
+    },
+    {
+     "id": "g0010r05_043749",
+     "dist": 0.5761,
+     "goals": 0.247,
+     "label_gen": 10,
+     "cell": "f5_uniform_s60_steer_tiny_knAF",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0010r05_043749/g0010r05_043749.spec.json"
+    },
+    {
+     "id": "g0010r05_043677",
+     "dist": 0.5762,
+     "goals": 0.438,
+     "label_gen": 10,
+     "cell": "f5_uniform_s60_steer_tiny_knAF",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0010r05_043677/g0010r05_043677.spec.json"
+    },
+    {
+     "id": "g0010r05_043699",
+     "dist": 0.5791,
+     "goals": 0.478,
+     "label_gen": 10,
+     "cell": "f5_uniform_s60_steer_tiny_knAF",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0010r05_043699/g0010r05_043699.spec.json"
+    },
+    {
+     "id": "g0001r01_055245",
+     "dist": 0.5809,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f5_modular_s60_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_055245/g0001r01_055245.spec.json"
+    }
+   ],
+   "nearest_competent": {
+    "id": "g0023r04_016104",
+    "dist": 0.606,
+    "goals": 1.23,
+    "label_gen": 23,
+    "cell": "f5_uniform_s120_curl_mid_kn1dof",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0023r04_016104/g0023r04_016104.spec.json"
+   },
+   "nearest_strong": {
+    "id": "g0018r05_058047",
+    "dist": 0.9196,
+    "goals": 22.253,
+    "label_gen": 18,
+    "cell": "f5_mosaic_s240_balanced_mid_knAF",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0018r05_058047/g0018r05_058047.spec.json"
+   },
+   "nearest_in_archive": {
+    "id": "g0025r05_027820",
+    "dist": 0.5158,
+    "goals": 0.076,
+    "label_gen": 25,
+    "cell": "f5_uniform_s60_balanced_tiny_kn1dof",
+    "in_archive": true,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0025r05_027820/g0025r05_027820.spec.json"
+   },
+   "own_cell": "f5_modular_s120_curl_mid_kn1dof",
+   "nearest_strong_in_own_cell": {
+    "id": "g0014r05_071182",
+    "dist": 1.2214,
+    "goals": 12.737,
+    "label_gen": 17,
+    "cell": "f5_modular_s120_curl_mid_kn1dof",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0014r05_071182/g0014r05_071182.spec.json"
+   },
+   "closest_commercial": [
+    0.4026,
+    "SHARPA"
+   ]
+  },
+  "Dex3": {
+   "fingers": 3,
+   "candidates": 13637,
+   "dist_quantiles_0_1_10_50pct": [
+    0.5593,
+    0.8593,
+    1.0641,
+    1.4858
+   ],
+   "nearest": [
+    {
+     "id": "f3_modular_s60_curl_mid_kn1dof_04",
+     "dist": 0.5593,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f3_modular_s60_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f3_modular_s60_curl_mid_kn1dof_04/f3_modular_s60_curl_mid_kn1dof_04.spec.json"
+    },
+    {
+     "id": "f3_modular_s60_curl_tiny_kn1dof_05",
+     "dist": 0.5902,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f3_modular_s60_curl_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f3_modular_s60_curl_tiny_kn1dof_05/f3_modular_s60_curl_tiny_kn1dof_05.spec.json"
+    },
+    {
+     "id": "f3_mosaic_s60_curl_mid_kn1dof_05",
+     "dist": 0.6331,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f3_mosaic_s60_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f3_mosaic_s60_curl_mid_kn1dof_05/f3_mosaic_s60_curl_mid_kn1dof_05.spec.json"
+    },
+    {
+     "id": "g0006r05_001703",
+     "dist": 0.6417,
+     "goals": 0.008,
+     "label_gen": 6,
+     "cell": "f3_mosaic_s240_steer_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_001703/g0006r05_001703.spec.json"
+    },
+    {
+     "id": "g0006r05_043188",
+     "dist": 0.6643,
+     "goals": 0.291,
+     "label_gen": 6,
+     "cell": "f3_mosaic_s240_steer_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_043188/g0006r05_043188.spec.json"
+    },
+    {
+     "id": "g0006r05_043189",
+     "dist": 0.6665,
+     "goals": 0.18,
+     "label_gen": 7,
+     "cell": "f3_mosaic_s240_steer_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_043189/g0006r05_043189.spec.json"
+    },
+    {
+     "id": "f3_uniform_s60_steer_mid_kn1dof_00",
+     "dist": 0.6694,
+     "goals": 0.0,
+     "label_gen": 3,
+     "cell": "f3_uniform_s60_steer_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f3_uniform_s60_steer_mid_kn1dof_00/f3_uniform_s60_steer_mid_kn1dof_00.spec.json"
+    },
+    {
+     "id": "g0006r05_061159",
+     "dist": 0.6908,
+     "goals": 0.053,
+     "label_gen": 6,
+     "cell": "f3_uniform_s240_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_061159/g0006r05_061159.spec.json"
+    },
+    {
+     "id": "g0007r04_010506",
+     "dist": 0.6981,
+     "goals": 0.137,
+     "label_gen": 8,
+     "cell": "f3_uniform_s120_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0007r04_010506/g0007r04_010506.spec.json"
+    },
+    {
+     "id": "f3_mosaic_s60_balanced_tiny_kn1dof_01",
+     "dist": 0.6986,
+     "goals": 0.0,
+     "label_gen": 0,
+     "cell": "f3_mosaic_s60_balanced_tiny_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f3_mosaic_s60_balanced_tiny_kn1dof_01/f3_mosaic_s60_balanced_tiny_kn1dof_01.spec.json"
+    },
+    {
+     "id": "f3_modular_s60_steer_mid_kn1dof_01",
+     "dist": 0.7351,
+     "goals": 0.0,
+     "label_gen": 4,
+     "cell": "f3_modular_s60_steer_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f3_modular_s60_steer_mid_kn1dof_01/f3_modular_s60_steer_mid_kn1dof_01.spec.json"
+    },
+    {
+     "id": "g0005r05_016119",
+     "dist": 0.7385,
+     "goals": 0.561,
+     "label_gen": 6,
+     "cell": "f3_uniform_s240_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_016119/g0005r05_016119.spec.json"
+    },
+    {
+     "id": "g0006r05_004549",
+     "dist": 0.7482,
+     "goals": 0.023,
+     "label_gen": 6,
+     "cell": "f3_uniform_s240_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_004549/g0006r05_004549.spec.json"
+    },
+    {
+     "id": "g0006r04_061482",
+     "dist": 0.7486,
+     "goals": 0.0,
+     "label_gen": 6,
+     "cell": "f3_uniform_s240_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0006r04_061482/g0006r04_061482.spec.json"
+    },
+    {
+     "id": "g0006r05_004556",
+     "dist": 0.7486,
+     "goals": 0.068,
+     "label_gen": 6,
+     "cell": "f3_modular_s240_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_004556/g0006r05_004556.spec.json"
+    },
+    {
+     "id": "g0006r04_082627",
+     "dist": 0.7516,
+     "goals": 0.399,
+     "label_gen": 6,
+     "cell": "f3_uniform_s120_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0006r04_082627/g0006r04_082627.spec.json"
+    },
+    {
+     "id": "f3_uniform_s120_curl_mid_kn1dof_00",
+     "dist": 0.7518,
+     "goals": 0.098,
+     "label_gen": 5,
+     "cell": "f3_uniform_s120_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f3_uniform_s120_curl_mid_kn1dof_00/f3_uniform_s120_curl_mid_kn1dof_00.spec.json"
+    },
+    {
+     "id": "g0005r05_030016",
+     "dist": 0.7523,
+     "goals": 0.255,
+     "label_gen": 5,
+     "cell": "f3_uniform_s120_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_030016/g0005r05_030016.spec.json"
+    },
+    {
+     "id": "g0007r05_010360",
+     "dist": 0.7536,
+     "goals": 0.472,
+     "label_gen": 7,
+     "cell": "f3_uniform_s120_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0007r05_010360/g0007r05_010360.spec.json"
+    },
+    {
+     "id": "f3_uniform_s120_balanced_mid_knFA_01",
+     "dist": 0.7538,
+     "goals": 0.0,
+     "label_gen": 2,
+     "cell": "f3_uniform_s120_balanced_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f3_uniform_s120_balanced_mid_knFA_01/f3_uniform_s120_balanced_mid_knFA_01.spec.json"
+    },
+    {
+     "id": "g0006r04_013085",
+     "dist": 0.7542,
+     "goals": 0.352,
+     "label_gen": 6,
+     "cell": "f3_modular_s120_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0006r04_013085/g0006r04_013085.spec.json"
+    },
+    {
+     "id": "g0005r05_029997",
+     "dist": 0.7549,
+     "goals": 0.214,
+     "label_gen": 5,
+     "cell": "f3_uniform_s120_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_029997/g0005r05_029997.spec.json"
+    },
+    {
+     "id": "g0005r04_030150",
+     "dist": 0.7565,
+     "goals": 0.426,
+     "label_gen": 7,
+     "cell": "f3_uniform_s120_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0005r04_030150/g0005r04_030150.spec.json"
+    },
+    {
+     "id": "g0006r04_081634",
+     "dist": 0.7569,
+     "goals": 0.47,
+     "label_gen": 6,
+     "cell": "f3_modular_s120_steer_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0006r04_081634/g0006r04_081634.spec.json"
+    },
+    {
+     "id": "g0006r05_062789",
+     "dist": 0.7571,
+     "goals": 0.427,
+     "label_gen": 6,
+     "cell": "f3_modular_s240_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_062789/g0006r05_062789.spec.json"
+    },
+    {
+     "id": "g0006r05_013011",
+     "dist": 0.7575,
+     "goals": 0.359,
+     "label_gen": 6,
+     "cell": "f3_modular_s120_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_013011/g0006r05_013011.spec.json"
+    },
+    {
+     "id": "g0021r05_026497",
+     "dist": 0.7605,
+     "goals": 1.688,
+     "label_gen": 21,
+     "cell": "f3_mosaic_s240_balanced_mid_knFA",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0021r05_026497/g0021r05_026497.spec.json"
+    },
+    {
+     "id": "g0006r05_022449",
+     "dist": 0.7616,
+     "goals": 0.314,
+     "label_gen": 6,
+     "cell": "f3_uniform_s120_steer_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_022449/g0006r05_022449.spec.json"
+    },
+    {
+     "id": "f3_uniform_s240_balanced_mid_kn1dof_09",
+     "dist": 0.7666,
+     "goals": 0.0,
+     "label_gen": 1,
+     "cell": "f3_uniform_s240_balanced_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/seeds_evo/hands/f3_uniform_s240_balanced_mid_kn1dof_09/f3_uniform_s240_balanced_mid_kn1dof_09.spec.json"
+    },
+    {
+     "id": "g0006r05_013009",
+     "dist": 0.767,
+     "goals": 0.358,
+     "label_gen": 6,
+     "cell": "f3_modular_s120_curl_mid_kn1dof",
+     "in_archive": false,
+     "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_013009/g0006r05_013009.spec.json"
+    }
+   ],
+   "nearest_competent": {
+    "id": "g0021r05_026497",
+    "dist": 0.7605,
+    "goals": 1.688,
+    "label_gen": 21,
+    "cell": "f3_mosaic_s240_balanced_mid_knFA",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0021r05_026497/g0021r05_026497.spec.json"
+   },
+   "nearest_strong": {
+    "id": "g0017r05_094960",
+    "dist": 0.9174,
+    "goals": 10.931,
+    "label_gen": 17,
+    "cell": "f3_modular_s120_balanced_large_kn1dof",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0017r05_094960/g0017r05_094960.spec.json"
+   },
+   "nearest_in_archive": {
+    "id": "g0021r04_026498",
+    "dist": 0.7874,
+    "goals": 1.549,
+    "label_gen": 21,
+    "cell": "f3_mosaic_s240_balanced_mid_knFA",
+    "in_archive": true,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0021r04_026498/g0021r04_026498.spec.json"
+   },
+   "own_cell": "f3_modular_s240_curl_mid_kn1dof",
+   "nearest_strong_in_own_cell": {
+    "id": "g0020r05_021338",
+    "dist": 1.4023,
+    "goals": 12.636,
+    "label_gen": 20,
+    "cell": "f3_modular_s240_curl_mid_kn1dof",
+    "in_archive": false,
+    "spec": "debug_outputs/coevolve/v15/evo_xsec/hands/g0020r05_021338/g0020r05_021338.spec.json"
+   },
+   "closest_commercial": null
+  }
+ }
+}

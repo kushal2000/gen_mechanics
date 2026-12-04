@@ -1,0 +1,9 @@
+Wuji           gen 23: ep 107 33 goals in 37.52 s (dropped); gen-23 deterministic base rate 5.133 goals/ep, 95% >= 1 over 128 episodes
+Shadow         gen 23: ep 58 9 goals in 10.23 s (dropped); gen-23 deterministic base rate 2.117 goals/ep, 99% >= 1 over 128 episodes
+SHARPA         gen 23: ep 61 18 goals in 20.43 s (dropped); gen-23 deterministic base rate 2.586 goals/ep, 77% >= 1 over 128 episodes
+Allegro        gen 23: ep 48 6 goals in 11.53 s (dropped); gen-23 deterministic base rate 1.594 goals/ep, 94% >= 1 over 128 episodes
+Tesollo DG-5F  gen 25: ep 88 4 goals in 9.45 s (dropped); gen-25 deterministic base rate 0.672 goals/ep, 55% >= 1 over 128 episodes
+LEAP           gen 25: ep 78 4 goals in 13.3 s (dropped); gen-25 deterministic base rate 0.773 goals/ep, 62% >= 1 over 128 episodes
+XHand          gen 23: ep 46 2 goals in 18.1 s (dropped); gen-23 deterministic base rate 0.364 goals/ep, 33% >= 1 over 129 episodes
+Dex3-1         gen 25: ep 127 2 goals in 12.45 s (dropped); gen-25 deterministic base rate 0.117 goals/ep, 11% >= 1 over 256 episodes
+experiments/04dec_zero_shot_videos/replays/wuji_gen23/wuji_gen23_ep107_33goals.npz experiments/04dec_zero_shot_videos/replays/shadow_gen23/shadow_gen23_ep058_9goals.npz experiments/04dec_zero_shot_videos/replays/sharpa_gen23/sharpa_gen23_ep061_18goals.npz experiments/04dec_zero_shot_videos/replays/allegro_gen23/allegro_gen23_ep048_6goals.npz experiments/04dec_zero_shot_videos/replays/tesollo_gen25/tesollo_gen25_ep088_4goals.npz experiments/04dec_zero_shot_videos/replays/leap_gen25/leap_gen25_ep078_4goals.npz experiments/04dec_zero_shot_videos/replays/xhand_gen23/xhand_gen23_ep046_2goals.npz experiments/04dec_zero_shot_videos/replays/dex3_gen25/dex3_gen25_ep127_2goals.npz

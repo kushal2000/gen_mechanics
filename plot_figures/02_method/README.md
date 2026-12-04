@@ -20,3 +20,6 @@ URDF folder (URDF + `palm.obj` + spec + design JSON):
 To regenerate after more generations (the run continues to gen 29), run this from the repo root:
 
     .venv_isaacsim/bin/python plot_figures/data/_build/build_v15_method.py all
+
+**First draft of the figure from these real assets:** `fig2_draft/` (`fig2_draft.png` + `.pdf`, `plot.py`, and the
+Blender hand renders in `renders/`). See `fig2_draft/README.md`.

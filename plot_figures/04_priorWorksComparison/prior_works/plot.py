@@ -182,6 +182,35 @@ def designs(n=5):
                         weight="bold" if m == "ours" else "normal", color=STYLE[m][1])
     fig.text(0.5, 0.0, "Best five designs per method (re-evaluated, 100 episodes; * = training label, not yet re-evaluated), at rest, palm face-on, one common scale.",
              ha="center", va="bottom", fontsize=5.8, color=C["muted_ink"])
+    save(fig, "fig4_designs_matplotlib" if (HERE / "renders/framing.json").exists() else "fig4_designs")
+
+
+def designs_blender(n=5):
+    """Panel (d) from the Blender renders (renders/<method>_<rank>.png, one camera distance, lens and scale for every
+    hand; _build/render_designs_blender.py). The matplotlib grid stays as fig4_designs_matplotlib."""
+    import json
+    import matplotlib.image as mpimg
+    idx = read("designs/index.csv")
+    done = {(h["method"], h["rank"]): h["id"] for h in json.load(open(HERE / "renders/framing.json"))["hands"].values() if "id" in h}
+    stale = [r["id"] for r in idx if r["category"] == "top5_overall" and done.get((r["method"], int(r["rank"]))) != r["id"]]
+    if stale:
+        print("renders are stale (top 5 changed):", stale, "-> re-run _build/render_designs_blender.py; Blender grid skipped")
+        return
+    fig, axes = plt.subplots(len(ORDER), n, figsize=(ps.TEXT_WIDTH * 0.62, 1.2 * len(ORDER) + 0.1), gridspec_kw=dict(wspace=0.0, hspace=0.3))
+    for i, m in enumerate(ORDER):
+        rs = [r for r in idx if r["method"] == m and r["category"] == "top5_overall"][:n]
+        for j in range(n):
+            ax = axes[i, j]; ax.axis("off")
+            if j < len(rs):
+                r = rs[j]; png = HERE / f"renders/{m}_{int(r['rank']):02d}.png"
+                if png.exists():
+                    ax.imshow(mpimg.imread(png), interpolation="lanczos")
+                src = "" if r["score_source"] == "reeval_100ep" else "*"
+                ax.set_title(f"{float(r['score']):.2f}{src} goals/ep\n{r['fingers']} fingers, gen {r['generation']}", fontsize=5.8, pad=1.0, linespacing=1.1)
+        axes[i, 0].text(-0.08, 0.5, STYLE[m][0].replace(", ", ",\n"), transform=axes[i, 0].transAxes, ha="right", va="center", fontsize=6.5,
+                        weight="bold" if m == "ours" else "normal", color=STYLE[m][1])
+    fig.text(0.5, 0.0, "Best five designs per method (re-evaluated, 100 episodes). One camera and scale for every hand; "
+             "links coloured by joint kind (flexion blue, abduction red, roll green).", ha="center", va="bottom", fontsize=5.2, color=C["muted_ink"])
     save(fig, "fig4_designs")
 
 
@@ -190,4 +219,6 @@ if __name__ == "__main__":
     if "--designs-only" not in sys.argv:
         curves(); qd_detail()
     if "--curves-only" not in sys.argv:
-        designs()
+        designs()                                        # matplotlib (fallback; fig4_designs_matplotlib once renders exist)
+        if (HERE / "renders/framing.json").exists():
+            designs_blender()                            # Blender renders -> fig4_designs

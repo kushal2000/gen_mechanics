@@ -1,0 +1,9 @@
+NVIDIA RTX 6000 Ada Generation
+[blender] frame 811/1126: 1.81 s
+[blender] frame 861/1126: 0.79 s
+[blender] frame 911/1126: 0.75 s
+[blender] frame 961/1126: 0.76 s
+[blender] frame 1011/1126: 0.76 s
+[blender] frame 1061/1126: 0.76 s
+[blender] frame 1111/1126: 0.77 s
+[blender] 315 frames, 0.782 s/frame (first 1.81 s, build 18 s) -> experiments/04dec_zero_shot_videos/frames_v1/wuji_gen23_ep107_33goals

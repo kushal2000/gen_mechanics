@@ -62,7 +62,7 @@ def draw_page(cells, T, S, pages, out, poster=False):
     H = 1.32                   # cell height incl. the label
     GX, GY = 1.1, 1.5          # gaps between small multiples
     PW, PH = 12 * P, 5 * H
-    pageH = 3 * (PH + GY) + 1.2
+    pageH = 3 * (PH + GY) + 2.0
     W = 3 * PW + 2 * GX + 1.0
     Ht = pageH * len(pages)
     fig = plt.figure(figsize=(W * 0.42, Ht * 0.42))
@@ -73,7 +73,7 @@ def draw_page(cells, T, S, pages, out, poster=False):
         ax.text(-0.9, y0 - 0.15, f"Base type: {BASE[b][1]}", fontsize=11, weight="bold", va="top")
         for zi in range(3):
             for ii in range(3):
-                px = ii * (PW + GX); py = y0 - 1.2 - zi * (PH + GY)
+                px = ii * (PW + GX); py = y0 - 2.0 - zi * (PH + GY)
                 ax.text(px + PW / 2, py + 0.55, f"{IDENT[ii][1]}  |  size {SIZE[zi][1]}", ha="center", va="bottom", fontsize=7.5, weight="bold")
                 for si, (_, sl) in enumerate(SPREAD):
                     ax.text(px + (si * 3 + 1.5) * P, py + 0.33, sl.replace("-\n", "-").replace("\n", " "), ha="center", va="bottom", fontsize=5.5)
@@ -117,50 +117,61 @@ def draw_page(cells, T, S, pages, out, poster=False):
 
 
 def heatmap(cells, out):
-    """Same layout as the atlas, cells coloured by the best design's goals/ep (one-hue ramp), number printed."""
+    """Same layout as the atlas in one axes, square cells coloured by the best design's goals/ep (one-hue ramp), number
+    printed. Rows: base type x size x fingers; columns: digit identity x spread x prehension."""
     ps.configure(scale=1.0)
-    fig, axes = plt.subplots(3, 3, figsize=(ps.TEXT_WIDTH, 5.6), gridspec_kw=dict(wspace=0.12, hspace=0.42))
     cmap = plt.get_cmap("Blues"); norm = matplotlib.colors.Normalize(0, 50)
+    GXc, GYr = 1.0, 1.4                       # gaps between identity blocks / (base, size) blocks
+    fig, ax = plt.subplots(figsize=(ps.TEXT_WIDTH, 9.6))
     for b in range(3):
         for zi in range(3):
-            ax = axes[b, zi]
+            y0 = (b * 3 + zi) * (5 + GYr) + (b * 1.2)
+            ax.text(-2.6, y0 + 2.5, f"{BASE[b][0]}\n{SIZE[zi][0]}", ha="right", va="center", fontsize=6, weight="bold")
             for ii in range(3):
-                x0 = ii * 13
+                x0 = ii * (12 + GXc)
+                if b == 0 and zi == 0:
+                    ax.text(x0 + 6, -2.6, IDENT[ii][1], ha="center", va="bottom", fontsize=6.5, weight="bold")
+                    for si, (_, sl) in enumerate(SPREAD):
+                        ax.text(x0 + si * 3 + 1.5, -1.25, sl.replace("-\n", "-").replace("\n", " "), ha="center", va="bottom", fontsize=3.8)
+                        for pi, (_, pl) in enumerate(PREH):
+                            ax.text(x0 + si * 3 + pi + 0.5, -0.15, pl[0].upper(), ha="center", va="bottom", fontsize=3.5, color=ps.COLORS["muted_ink"])
                 for fi, f in enumerate(FING):
+                    if ii == 0:
+                        ax.text(-0.2, y0 + fi + 0.5, f"{f}f", ha="right", va="center", fontsize=4.2)
                     for si, (s, _) in enumerate(SPREAD):
                         for pi, (p, _) in enumerate(PREH):
-                            c = f"f{f}_{IDENT[ii][0]}_{s}_{p}_{SIZE[zi][0]}_{BASE[b][0]}"; r = cells.get(c, NONCELL); x = x0 + si * 3 + pi; y = fi
+                            c = f"f{f}_{IDENT[ii][0]}_{s}_{p}_{SIZE[zi][0]}_{BASE[b][0]}"; r = cells.get(c, NONCELL)
+                            x, y = x0 + si * 3 + pi, y0 + fi
                             if r["status"] == "infeasible":
-                                ax.add_patch(Rectangle((x, y), 1, 1, facecolor="#F2F2F2", edgecolor="white", hatch="////", lw=0.2)); continue
+                                ax.add_patch(Rectangle((x, y), 1, 1, facecolor="#F4F4F4", edgecolor="#D5D5D5", hatch="//////", lw=0.0)); continue
                             g = float(r["best_goals_per_episode"]) if r["best_id"] else 0.0
                             ax.add_patch(Rectangle((x, y), 1, 1, facecolor=cmap(norm(g)), edgecolor="white", lw=0.3))
-                            ax.text(x + 0.5, y + 0.5, f"{g:.0f}" if g >= 1 else "<1", ha="center", va="center", fontsize=2.6,
+                            ax.text(x + 0.5, y + 0.52, f"{g:.0f}" if g >= 1 else "<1", ha="center", va="center", fontsize=3.2,
                                     color="white" if g > 30 else ("#B2182B" if g < 1 else ps.COLORS["ink"]))
                             if r["commercial_hands_here"]:
-                                ax.add_patch(Rectangle((x + 0.04, y + 0.04), 0.92, 0.92, fill=False, edgecolor=ps.COLORS["foil"], lw=0.6))
-                ax.text(x0 + 6, -0.15, IDENT[ii][1], ha="center", va="bottom", fontsize=5)
-            ax.set_xlim(0, 38); ax.set_ylim(5.05, -1.0); ax.set_aspect("equal")
-            ax.set_xticks([]); ax.set_yticks(np.arange(5) + 0.5); ax.set_yticklabels([f"{f}f" for f in FING], fontsize=5)
-            ax.tick_params(length=0)
-            for sp in ax.spines.values():
-                sp.set_visible(False)
-            ax.set_title(f"{BASE[b][0]}  |  {SIZE[zi][1]}", fontsize=6, pad=2)
-    fig.text(0.5, 0.035, "Columns in each block: spread (narrow row, human-like, wide fan, wrap-around) x prehension (curl, balanced, steer). "
-             "Hatched: infeasible; orange: a commercial hand's cell.", ha="center", fontsize=5.5, color=ps.COLORS["muted_ink"])
+                                ax.add_patch(Rectangle((x + 0.06, y + 0.06), 0.88, 0.88, fill=False, edgecolor=ps.COLORS["foil"], lw=0.9))
+    H = 9 * (5 + GYr) + 2.4
+    ax.set_xlim(-6.5, 3 * 12 + 2 * GXc + 0.2); ax.set_ylim(H, -3.0); ax.set_aspect("equal"); ax.axis("off")
     sm = plt.cm.ScalarMappable(norm=norm, cmap=cmap)
-    cax = fig.add_axes([0.35, 0.065, 0.3, 0.012]); cb = fig.colorbar(sm, cax=cax, orientation="horizontal")
-    cb.set_label("best design's goals / episode", fontsize=6); cb.ax.tick_params(labelsize=5); cb.outline.set_visible(False)
+    cax = fig.add_axes([0.35, 0.082, 0.3, 0.008]); cb = fig.colorbar(sm, cax=cax, orientation="horizontal")
+    cb.set_label("best design's goals / episode (v15 MAP-Elites)", fontsize=6); cb.ax.tick_params(labelsize=5); cb.outline.set_visible(False)
+    fig.text(0.5, 0.028, "Columns: digit identity; inside each, spread (narrow row, human-like, wide fan, wrap-around) x prehension (C curl, "
+             "B balanced, S steer). Rows: base type x size x finger count.\nHatched: infeasible cell; red '<1': never competent; "
+             "orange frame: a commercial hand's cell.", ha="center", va="top", fontsize=5.5, color=ps.COLORS["muted_ink"])
     HG.save(fig, out)
     plt.close(fig)
 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--gen", type=int); ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--heatmap-only", action="store_true")
     a = ap.parse_args()
     G = a.gen if a.gen is not None else max(int(p.stem.split("gen")[1]) for p in DATA.glob("niches_gen*.csv"))
     os.nice(10)
     cells = load(G)
     heatmap(cells, HERE / f"atlas_heatmap_gen{G}")
+    if a.heatmap_only:
+        return
     from isaacsimenvs.common.robots import get_robot_spec  # noqa: F401  (import once, before forking)
     todo = [(r["best_id"], str(DATA / r["best_urdf"])[: -len(".urdf")] + ".spec.json") for r in cells.values() if r["best_id"]]
     with Pool(a.workers) as pool:

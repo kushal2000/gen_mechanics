@@ -1,0 +1,8 @@
+wuji gen 23: [rec] wuji gen 23: 5.133 goals/ep, 95% >= 1 goal, max 33 over 128 episodes (140 s) -> /share/portal/kk837/gen_mechanics/
+allegro gen 23: [rec] allegro gen 23: 1.594 goals/ep, 94% >= 1 goal, max 6 over 128 episodes (73 s) -> /share/portal/kk837/gen_mechanics
+leap gen 23: [rec] leap gen 23: 1.062 goals/ep, 73% >= 1 goal, max 4 over 128 episodes (85 s) -> /share/portal/kk837/gen_mechanics/ex
+xhand gen 23: [rec] xhand gen 23: 0.364 goals/ep, 33% >= 1 goal, max 2 over 129 episodes (91 s) -> /share/portal/kk837/gen_mechanics/e
+tesollo gen 23: [rec] tesollo gen 23: 1.055 goals/ep, 73% >= 1 goal, max 4 over 128 episodes (106 s) -> /share/portal/kk837/gen_mechanic
+dex3 gen 23: [rec] dex3 gen 23: 0.082 goals/ep, 8% >= 1 goal, max 1 over 257 episodes (174 s) -> /share/portal/kk837/gen_mechanics/ex
+shadow gen 23: [rec] shadow gen 23: 2.117 goals/ep, 99% >= 1 goal, max 9 over 128 episodes (69 s) -> /share/portal/kk837/gen_mechanics/
+sharpa gen 23: [rec] sharpa gen 23: 2.586 goals/ep, 77% >= 1 goal, max 18 over 128 episodes (104 s) -> /share/portal/kk837/gen_mechanic

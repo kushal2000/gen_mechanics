@@ -8,7 +8,7 @@ for name, urdf, col in [("grammar", R / "plot_figures/03_diversity/v15_frontier_
                         ("wuji", R / "assets/urdf/unified_dynamics_commercial_hands/wuji2/wuji2_left_canoncmount.urdf", "vendor"),
                         ("allegro", R / "assets/urdf/unified_dynamics_commercial_hands/allegro/allegro_left_canoncmount.urdf", "vendor")]:
     t0 = time.time()
-    bl.setup_scene(preset=preset, resolution=(1280, 720), table="tslot", light_target=(0, 0, 0.1))
+    bl.setup_scene(preset=preset, resolution=tuple(int(v) for v in (sys.argv[3] if len(sys.argv) > 3 else "1280x720").split("x")), table="tslot", light_target=(0, 0, 0.1))
     kin = bl.Hand(urdf); up, fw = kin.palm_frame()
     Rw = np.eye(4); Rw[:3, :3] = np.stack([np.cross(-up, fw), fw, -up]); Rw[:3, 3] = [0, 0, 0.16]   # palm down, above table
     rob = bl.add_urdf(urdf, colours=col, q=kin.pose("curl", 0.3), base_pose=Rw)

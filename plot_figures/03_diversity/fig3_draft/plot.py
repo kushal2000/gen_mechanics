@@ -88,7 +88,9 @@ def build_data(G, rows):
     for n in HG.COMMERCIAL:
         h = M["hands"][n]
         for kind, e in (("closest", h["nearest"][0]), ("closest_strong", h["nearest_strong"]), ("closest_competent", h["nearest_competent"]),
-                        ("closest_in_archive", h["nearest_in_archive"])):
+                        ("closest_in_archive", h["nearest_in_archive"]), ("closest_strong_in_own_cell", h.get("nearest_strong_in_own_cell"))):
+            if not e:
+                continue
             out.append(dict(commercial=n, kind=kind, id=e["id"], dist=e["dist"], goals_per_episode=e["goals"], label_gen=e["label_gen"],
                             cell=e["cell"], in_archive=e["in_archive"], spec=e["spec"], urdf=urdf_of_spec(e["spec"]),
                             closest_commercial=h["closest_commercial"][1] if h["closest_commercial"] else "",
@@ -157,12 +159,12 @@ def fig_a(G, picks, Rr):
 def fig_b(G, M, Rr):
     names = list(HG.COMMERCIAL)
     ps.configure(scale=1.0)
-    fig, axes = plt.subplots(3, len(names), figsize=(ps.TEXT_WIDTH, 3.4), gridspec_kw=dict(wspace=0.03, hspace=0.3, top=0.93, bottom=0.08))
+    fig, axes = plt.subplots(3, len(names), figsize=(ps.TEXT_WIDTH, 3.6), gridspec_kw=dict(wspace=0.03, hspace=0.35, top=0.92, bottom=0.08))
     for j, n in enumerate(names):
         h = M["hands"][n]
-        Rr.draw(axes[0, j], f"cm_{n}", ps.COLORS["foil"], f"{n} ({h['fingers']} fingers)", 6)
+        Rr.draw(axes[0, j], f"cm_{n}", ps.COLORS["foil"], f"{n}\n{h['fingers']} fingers", 6)
         for i, e in ((1, h["nearest"][0]), (2, h["nearest_strong"])):
-            Rr.draw(axes[i, j], e["id"], ps.COLORS["hero"], f"d = {e['dist']:.2f} · {e['goals']:.1f} goals/ep", 5.2)
+            Rr.draw(axes[i, j], e["id"], ps.COLORS["hero"], f"d = {e['dist']:.2f}\n{e['goals']:.1f} goals/ep", 5.5)
     for i, lab in enumerate(["Commercial", "Closest\nevolved", "Closest with\n≥ 10 goals/ep"]):
         axes[i, 0].text(-0.05, 0.5, lab, transform=axes[i, 0].transAxes, ha="right", va="center", fontsize=6.5, weight="bold")
     btw = M["between_commercial"]

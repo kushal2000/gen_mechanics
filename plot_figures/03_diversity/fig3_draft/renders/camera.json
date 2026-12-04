@@ -1,0 +1,11 @@
+{
+ "distance_m": 0.6598,
+ "lens_mm": 70.0,
+ "elev": 50.0,
+ "azim": -35.0,
+ "curl": 0.3,
+ "res": 800,
+ "samples": 48,
+ "largest": "g0021r05_063661",
+ "px_per_mm_at_target": 2.358
+}

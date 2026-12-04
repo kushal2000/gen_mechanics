@@ -22,6 +22,11 @@ import numpy as np
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 import hand_geom as HG  # noqa: E402
 R = HG.R; RUN = R / "debug_outputs/coevolve/v15/evo_xsec"
+# each commercial hand's own niche cell (30 Nov URDF measurement, experiments/30nov_v15_plan/analysis/niche_space_v15.json)
+OWN_CELL = {"Wuji": "f5_modular_s120_balanced_mid_kn1dof", "LEAP": "f4_modular_s120_balanced_large_kn1dof",
+            "Allegro": "f4_modular_s120_balanced_large_kn1dof", "Dex3": "f3_modular_s240_curl_mid_kn1dof",
+            "Tesollo": "f5_modular_s120_balanced_mid_kn1dof", "XHand": "f5_modular_s120_curl_mid_kn1dof",
+            "Shadow": "f5_modular_s60_balanced_mid_knAF", "SHARPA": "f5_modular_s60_balanced_mid_knFA"}
 CACHE = HERE / "data/_cache/finger_desc_v15.pkl"; OLD = R / "debug_outputs/calibration_audit/finger_desc_v15.pkl"
 
 
@@ -83,11 +88,13 @@ def main():
             "nearest": [ent(s, i) for s, i in rows[:30]],
             "nearest_competent": pick(lambda i: lab[i] >= 1), "nearest_strong": pick(lambda i: lab[i] >= 10),
             "nearest_in_archive": pick(lambda i: i in arch),
+            "own_cell": OWN_CELL[k], "nearest_strong_in_own_cell": pick(lambda i: lab[i] >= 10 and cell[i] == OWN_CELL[k]),
             "closest_commercial": min(((v, y) for y, v in res["between_commercial"][k].items()), default=None)}
         h = res["hands"][k]
         print(f"{k:8s} n={h['candidates']:6d}  nearest {h['nearest'][0]['dist']:.3f} ({h['nearest'][0]['goals']:.1f} gpe)  "
               f"competent {h['nearest_competent']['dist']:.3f} ({h['nearest_competent']['goals']:.1f})  "
-              f"strong {h['nearest_strong']['dist']:.3f} ({h['nearest_strong']['goals']:.1f})  closest vendor {h['closest_commercial']}")
+              f"strong {h['nearest_strong']['dist']:.3f} ({h['nearest_strong']['goals']:.1f})  "
+              f"strong-in-own-cell {(h['nearest_strong_in_own_cell'] or {}).get('dist')}  closest vendor {h['closest_commercial']}")
     out = HERE / f"data/match_commercial_gen{G}.json"; out.write_text(json.dumps(res, indent=1)); print("->", out)
 
 

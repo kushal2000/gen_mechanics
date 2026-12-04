@@ -15,6 +15,6 @@ set -uo pipefail
 cd /share/portal/kk837/gen_mechanics
 nvidia-smi --query-gpu=name --format=csv,noheader
 for N in ${NPZS}; do
-  experiments/04dec_hand_renders/.venv_bpy/bin/python experiments/04dec_zero_shot_videos/replay_blender.py --npz $N \
-      --out experiments/04dec_zero_shot_videos/frames/$(basename $N .npz) --skip-existing ${EXTRA:-}
+  experiments/04dec_hand_renders/.venv_bpy/bin/python experiments/04dec_zero_shot_videos/${SCRIPT:-replay_blender.py} --npz $N \
+      --out experiments/04dec_zero_shot_videos/${OUTROOT:-frames}/$(basename $N .npz) --skip-existing ${EXTRA:-}
 done

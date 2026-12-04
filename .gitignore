@@ -94,3 +94,9 @@ assets/urdf/generated/14oct_design_search/
 
 # Overleaf clone of the paper (its own git repo, synced with Overleaf)
 /CoEvolve_Overleaf/
+
+# render intermediates (4 Dec): per-frame PNGs, raw episode recordings, test renders, HDRI downloads
+experiments/04dec_zero_shot_videos/frames*/
+experiments/04dec_zero_shot_videos/replays*/
+experiments/04dec_zero_shot_videos/tests/
+experiments/04dec_hand_renders/assets/

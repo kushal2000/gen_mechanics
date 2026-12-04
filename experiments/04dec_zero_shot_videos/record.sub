@@ -1,0 +1,14 @@
+#!/bin/bash
+#SBATCH --job-name=ZSREC
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=40000
+#SBATCH --partition=portal
+#SBATCH --gres=gpu:1
+#SBATCH --time=02:00:00
+#SBATCH --output=/share/portal/kk837/gen_mechanics/experiments/04dec_zero_shot_videos/logs/%x-%j.out
+# 4 Dec: record deterministic zero-shot episodes (physics only) for every hand of one or more generations.
+#   sbatch --export=ALL,GENS="25" experiments/04dec_zero_shot_videos/record.sub
+cd /share/portal/kk837/gen_mechanics
+GENS="${GENS}" experiments/04dec_zero_shot_videos/record_all.sh

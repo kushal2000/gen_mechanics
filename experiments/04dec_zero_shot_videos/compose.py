@@ -69,10 +69,10 @@ def pill(d, xy, text, font, fg=(30, 30, 30), bg=(255, 255, 255, 215), pad=(16, 8
 def caption(img: Image.Image, display: str, goals: int, scale: float = 1.0) -> Image.Image:
     im = img.convert("RGBA"); ov = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
     W, H = im.size; m = int(28 * scale)
-    pill(d, (m, H - m), f"{display}  ·  zero-shot", ImageFont.truetype(FONT_B, int(30 * scale)), anchor="lb",
-         pad=(int(18 * scale), int(9 * scale)))
-    pill(d, (W - m, H - m), f"goals  {goals}", ImageFont.truetype(FONT, int(30 * scale)), anchor="rb",
-         pad=(int(18 * scale), int(9 * scale)))
+    pill(d, (m, H - m), f"{display}  ·  zero-shot", ImageFont.truetype(FONT_B, int(24 * scale)), anchor="lb",
+         pad=(int(15 * scale), int(7 * scale)))
+    pill(d, (W - m, H - m), f"goals  {goals}", ImageFont.truetype(FONT, int(24 * scale)), anchor="rb",
+         pad=(int(15 * scale), int(7 * scale)))
     return Image.alpha_composite(im, ov).convert("RGB")
 
 

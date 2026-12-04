@@ -200,5 +200,13 @@ static fields.
 
 ## Size
 
-About 190 MB in total: population about 68 MB, value nets about 49 MB plus about 9 MB of CSVs, traces about TRACES_MB,
-lineages about 6 MB, and under 1 MB each for the worked example and tokens.
+The assets added for the method figure total about 151 MB:
+- `population/`: 68 MB;
+- `value_functions/`: 58 MB, of which the nets are 47 MB;
+- `mutation_traces/`: 25 MB, of which the admitted CSVs are 19 MB gzipped and the lineages 6 MB;
+- `tokens/`: 0.4 MB.
+
+`designs/` (17 MB) comes from `build_v15.py`. `niches/` was not made by these builders.
+
+**Totals over searches 0 to 25.** 987,790 admitted children. Of these, 72,586 edits were logged, 915,204 were derived
+(20,769 of them ambiguous), and none were missing. Every parent was resolved.
