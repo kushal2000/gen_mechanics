@@ -10,7 +10,15 @@
   "still": "stills/wuji_gen23_still.png",
   "still_t_s": 6.83,
   "clip_frames": "experiments/04dec_zero_shot_videos/frames_clip_nogoal/wuji_gen23_ep107_33goals",
-  "s_per_frame_clip": 0.794
+  "s_per_frame_clip": 0.794,
+  "episode": 107,
+  "goals_in_episode": 33,
+  "episode_s": 37.5,
+  "ended": "dropped",
+  "full": "extended/wuji_gen23_ep107_33goals_full.mp4",
+  "npz": "experiments/04dec_zero_shot_videos/replays/wuji_gen23/wuji_gen23_ep107_33goals.npz",
+  "frames": "experiments/04dec_zero_shot_videos/frames_nogoal/wuji_gen23_ep107_33goals",
+  "s_per_frame": 0.778
  },
  {
   "hand": "shadow",
