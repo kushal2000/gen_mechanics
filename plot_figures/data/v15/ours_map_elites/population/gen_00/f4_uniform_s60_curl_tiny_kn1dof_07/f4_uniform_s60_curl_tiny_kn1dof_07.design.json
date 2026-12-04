@@ -1,0 +1,138 @@
+{
+ "grammar": "hand_grammar/2.0",
+ "fingers": [
+  {
+   "y": 16,
+   "z": -5,
+   "facing": 45,
+   "tilt": 0,
+   "joints": [
+    {
+     "type": "hinge",
+     "axis": [
+      90,
+      0
+     ],
+     "length": 20
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      90,
+      0
+     ],
+     "length": 25
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      90,
+      0
+     ],
+     "length": 35
+    }
+   ],
+   "roll": 90
+  },
+  {
+   "y": 26,
+   "z": -35,
+   "facing": 60,
+   "tilt": 0,
+   "joints": [
+    {
+     "type": "hinge",
+     "axis": [
+      90,
+      0
+     ],
+     "length": 20
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      90,
+      0
+     ],
+     "length": 25
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      90,
+      0
+     ],
+     "length": 35
+    }
+   ],
+   "roll": 90
+  },
+  {
+   "y": -34,
+   "z": 10,
+   "facing": 15,
+   "tilt": 0,
+   "joints": [
+    {
+     "type": "hinge",
+     "axis": [
+      90,
+      0
+     ],
+     "length": 20
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      90,
+      0
+     ],
+     "length": 25
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      90,
+      0
+     ],
+     "length": 35
+    }
+   ],
+   "roll": 90
+  },
+  {
+   "y": 6,
+   "z": 30,
+   "facing": 30,
+   "tilt": 0,
+   "joints": [
+    {
+     "type": "hinge",
+     "axis": [
+      90,
+      0
+     ],
+     "length": 20
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      90,
+      0
+     ],
+     "length": 25
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      90,
+      0
+     ],
+     "length": 35
+    }
+   ],
+   "roll": 90
+  }
+ ],
+ "palm_joints": []
+}

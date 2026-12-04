@@ -1,0 +1,16 @@
+#!/bin/bash
+#SBATCH --job-name=EVAL
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=40000
+#SBATCH --partition=portal
+#SBATCH --nodelist=portal-compute-01
+#SBATCH --gres=gpu:1
+#SBATCH --time=02:00:00
+#SBATCH --output=/share/portal/kk837/gen_mechanics/experiments/30nov_evals/results/logs/%x-%j.out
+# 3 Dec (the user: evals not on portal-compute-02/03/04): one zero_shot_multi.py eval on portal-compute-01.
+#   sbatch --job-name=EVAL_<tag> --export=ALL,HANDS="...",POLICIES="...",RESULTS=<json>,LOG=<log> experiments/30nov_evals/eval_c01.sub
+set -uo pipefail
+cd /share/portal/kk837/gen_mechanics; export OMNI_KIT_ACCEPT_EULA=YES
+.venv_isaacsim/bin/python experiments/30nov_evals/zero_shot_multi.py --hands $HANDS --policies $POLICIES --results "$RESULTS" ${EXTRA:-} > "$LOG" 2>&1

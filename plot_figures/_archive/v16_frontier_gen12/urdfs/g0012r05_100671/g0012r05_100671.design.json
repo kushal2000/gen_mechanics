@@ -1,0 +1,64 @@
+{
+ "grammar": "hand_grammar/2.0",
+ "fingers": [
+  {
+   "y": 23,
+   "z": -22,
+   "facing": 105,
+   "tilt": 0,
+   "joints": [
+    {
+     "type": "hinge",
+     "axis": [
+      0,
+      0
+     ],
+     "length": 25
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      0,
+      0
+     ],
+     "length": 60
+    }
+   ],
+   "roll": 0
+  },
+  {
+   "y": -22,
+   "z": 23,
+   "facing": 45,
+   "tilt": 0,
+   "joints": [
+    {
+     "type": "hinge",
+     "axis": [
+      -45,
+      90
+     ],
+     "length": 25
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      -45,
+      0
+     ],
+     "length": 45
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      -45,
+      0
+     ],
+     "length": 45
+    }
+   ],
+   "roll": -45
+  }
+ ],
+ "palm_joints": []
+}

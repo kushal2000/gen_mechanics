@@ -163,3 +163,71 @@ So the policy does drive hard into non-collision stops, above all hyper-extensio
 | `assets/` | test variants |
 
 `e4_clamp.json` has wrong per-joint labels (wrist offset); use `e5_clamp.json`.
+
+## Collision meshes vs the token chain (1 Dec evening; the user's hypothesis for Dex3 / SHARPA)
+
+**Verdict: not the blocker for Dex3 or SHARPA.** Giving them grammar-like colliders leaves both at a handful of goals per
+100 episodes. The same swap more than doubles Wuji.
+
+- **Kinematics** (`token_motion_check.py` / `.json`): finite-difference fingertip motion matches joint_axis x (tip - origin)
+  within 1% / 0.6 deg on all 8 vendor hands, at rest and at random poses (= the grammar controls); every link_vec lands
+  on the next joint or the pad. Tokens represent the kinematics exactly.
+- **Meshes vs segments** (`mesh_vs_chain.py` / `.json`): median centroid offset 0-3 mm except LEAP (9.4). Outliers:
+  Dex3 index/middle proximal links 12 mm palm-side; SHARPA pinky-CMC link 36 mm off a 10 mm segment.
+- **Causal test** (`make_capsule_variants.py`, assets in `debug_outputs/calibration_audit/assets/`): every finger link's
+  collider -> one capsule along its token segment (r 10 mm; 9.4 SHARPA, 9.6 Wuji to clear neighbours), tip bodies
+  stripped, palm / visuals / inertials / limits / pads unchanged, tokens verified identical. One scene, 100 eps per hand,
+  sampled (`results_collider_test.json`). Goals in 100 episodes (share lifted >= 2 cm):
+
+| hand | v14 gen 21 | v15 gen 9 |
+|---|---|---|
+| Dex3 original | 8 (0.57) | 5 (0.37) |
+| Dex3 capsules | 9 (0.68) | 1 (0.26) |
+| Dex3 capsule tips only | 9 (0.65) | 5 (0.24) |
+| SHARPA original | 3 (0.14) | 0 (0.06) |
+| SHARPA capsules | 3 (0.34) | 0 (0.02) |
+| SHARPA pinky CMC locked | 2 (0.14) | 0 (0.03) |
+| Wuji original | 398 (0.99) | 85 (0.99) |
+| Wuji capsules | **893** (1.00) | 108 (0.96) |
+
+- Dex3 and SHARPA: within noise of the originals (0-9 goals). SHARPA lifts the pen more often with capsules under v14
+  (0.14 -> 0.34) but still does not score. Its failure is after the lift, not the reach. The pinky-CMC lock changes nothing,
+  as on 30 Nov with gen 10.
+- Wuji: capsules 2.2x under v14 (398 -> 893 goals), small gain under v15 (85 -> 108). Shell shape matters for a hand the
+  policy already controls; it does not unlock hands it cannot.
+
+## 2 Dec: capsule fingers on every vendor hand -- how much of Wuji's lead is finger shape? (`results_capsule_all.json`)
+Same builder (make_capsule_variants.py; LEAP = the abd30 asset), one scene, 100 eps per hand, sampled actions.
+
+| hand | v14 g25 orig -> capsule | v15 g12 orig -> capsule | closest tip (v14, orig) |
+|---|---|---|---|
+| Wuji | 6.14 -> **14.46** | 1.13 -> 1.39 | 14.6 mm |
+| LEAP | 0.60 -> **1.14** | 0.32 -> 0.53 | 21.3 mm |
+| Allegro | 0.75 -> **1.07** | 0.68 -> **1.00** | 17.6 mm |
+| Tesollo | 0.13 -> 0.24 | 0.15 -> **0.53** | 28.6 mm |
+| Shadow | 0.19 -> 0.21 | 0.06 -> 0.06 | 23.0 mm |
+| XHand | 0.01 -> 0.01 | 0.14 -> 0.07 | 41.7 mm |
+
+Verdict: grammar-like shells help every hand the policy can already grasp with (LEAP, Allegro, Tesollo: about 1.5-3.5x),
+not Shadow or XHand. But Wuji's lead survives identical capsules (14.5 vs ~1 on Allegro / LEAP), so finger SHAPE is
+a multiplier, not the reason Wuji is special -- kinematics / scale / mass are. XHand's tips never get within ~40 mm of
+the pen (a reach failure, like Dex3 / SHARPA).
+
+## 2 Dec: finger mass with today's policies (`results_mass90_g25.json`)
+Fingers capped at 90 g (grammar weight; make_variants.py mass90), v14 g25 / v15 g12, 100 eps: Allegro 0.78 -> 0.70,
+LEAP 0.59 -> 0.59, Tesollo 0.15 -> 0.22, XHand 0.03 -> 0.02 (v14); v15 likewise unchanged. Mass is not Wuji's edge
+(matches E2 with the gen-10 policy). Left: kinematics / scale (Wuji's finger lengths, joint spacing, reach 133 mm).
+
+## 2 Dec: hands scaled uniformly to Wuji's reach, 133 mm (`make_scale_variants.py`, `results_scale133.json`)
+| hand (k) | v14 g25 orig -> scaled | v15 g13 orig -> scaled | closest tip v14 |
+|---|---|---|---|
+| Allegro (0.71) | 0.77 -> **1.34** | 0.66 -> **1.16** | 18.0 -> 16.3 |
+| LEAP (0.73) | 0.78 -> **1.12** | 0.34 -> **0.81** | 21.8 -> 20.3 |
+| XHand (0.82) | 0.00 -> **0.22** (lift 2% -> 53%) | 0.18 -> 0.17 | **42.8 -> 23.1** |
+| Tesollo (0.83) | 0.14 -> 0.17 | 0.30 -> 0.42 | 28.9 -> 25.8 |
+| SHARPA (0.83) | 0.02 -> 0.05 | 0.03 -> 0.08 (lift 45% -> 65%) | 18.8 -> 18.2 |
+| Shadow (0.87) | 0.30 -> 0.24 | 0.08 -> 0.13 | 22.1 -> 21.2 |
+| Dex3 (1.08, up) | 0.00 -> 0.00 | 0.05 -> 0.05 | 21.5 |
+Verdict: size is a second multiplier (~1.5-2.4x on Allegro / LEAP; it rescues v14 on XHand, whose tips otherwise stay
+43 mm from the pen) -- like shells, not the whole story: scaled Allegro / LEAP (1.1-1.3) are still far below Wuji (6).
+v15 already reaches XHand at full size (tip 25 mm), consistent with its niches covering XHand's body plan.

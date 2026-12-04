@@ -1,0 +1,9 @@
+hand,motors,fingers,ours_goals_per_episode,ours_sem,ours_share_episodes_with_goal,no_evolution_goals_per_episode,no_evolution_sem,envs,calibrated_spec,calibrated_urdf
+Wuji,20,5,6.113,0.355,0.993,0.663,0.028,300,debug_outputs/recentre_03dec/cal2/wuji2_gkc2.spec.json,debug_outputs/recentre_03dec/cal2/wuji2_gkc2.urdf
+Allegro,16,4,1.743,0.077,0.933,0.497,0.03,300,debug_outputs/recentre_03dec/cal2/allegro_gkc2.spec.json,debug_outputs/recentre_03dec/cal2/allegro_gkc2.urdf
+LEAP,16,4,1.117,0.053,0.79,0.34,0.027,300,debug_outputs/recentre_03dec/cal2/leap_gkc2.spec.json,debug_outputs/recentre_03dec/cal2/leap_gkc2.urdf
+XHand,12,5,0.52,0.033,0.483,0.113,0.018,300,debug_outputs/recentre_03dec/cal2/xhand_gkc2.spec.json,debug_outputs/recentre_03dec/cal2/xhand_gkc2.urdf
+Tesollo,20,5,1.397,0.07,0.823,0.123,0.019,300,debug_outputs/recentre_03dec/cal2/tesollo_gkc2.spec.json,debug_outputs/recentre_03dec/cal2/tesollo_gkc2.urdf
+Dex3,7,3,0.07,0.015,0.07,0.117,0.019,300,debug_outputs/recentre_03dec/cal2/dex3_gkc2.spec.json,debug_outputs/recentre_03dec/cal2/dex3_gkc2.urdf
+Shadow,22,5,2.35,0.117,0.967,0.443,0.029,300,debug_outputs/recentre_03dec/cal2/shadow_gkc2.spec.json,debug_outputs/recentre_03dec/cal2/shadow_gkc2.urdf
+SHARPA,22,5,2.343,0.17,0.683,0.073,0.015,300,debug_outputs/recentre_03dec/cal2/sharpa_mcpaa_gkc2.spec.json,debug_outputs/recentre_03dec/cal2/sharpa_mcpaa_gkc2.urdf

@@ -1,0 +1,187 @@
+{
+ "grammar": "hand_grammar/2.0",
+ "fingers": [
+  {
+   "y": -12,
+   "z": 39,
+   "facing": 345,
+   "tilt": 0,
+   "joints": [
+    {
+     "type": "hinge",
+     "axis": [
+      -75,
+      90
+     ],
+     "length": 15
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      15,
+      0
+     ],
+     "length": 25
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      15,
+      0
+     ],
+     "length": 25
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      -75,
+      0
+     ],
+     "length": 25
+    }
+   ],
+   "roll": -75
+  },
+  {
+   "y": 33,
+   "z": 19,
+   "facing": 60,
+   "tilt": 0,
+   "joints": [
+    {
+     "type": "hinge",
+     "axis": [
+      -75,
+      90
+     ],
+     "length": 15
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      15,
+      0
+     ],
+     "length": 25
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      15,
+      0
+     ],
+     "length": 25
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      -75,
+      0
+     ],
+     "length": 25
+    }
+   ],
+   "roll": -75
+  },
+  {
+   "y": 33,
+   "z": -21,
+   "facing": 120,
+   "tilt": 0,
+   "joints": [
+    {
+     "type": "hinge",
+     "axis": [
+      -15,
+      0
+     ],
+     "length": 20
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      45,
+      0
+     ],
+     "length": 40
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      -15,
+      0
+     ],
+     "length": 25
+    }
+   ],
+   "roll": -15
+  },
+  {
+   "y": -2,
+   "z": -41,
+   "facing": 180,
+   "tilt": 0,
+   "joints": [
+    {
+     "type": "hinge",
+     "axis": [
+      -75,
+      90
+     ],
+     "length": 15
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      15,
+      0
+     ],
+     "length": 25
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      15,
+      0
+     ],
+     "length": 25
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      -75,
+      0
+     ],
+     "length": 25
+    }
+   ],
+   "roll": -75
+  },
+  {
+   "y": -42,
+   "z": -1,
+   "facing": 270,
+   "tilt": 0,
+   "joints": [
+    {
+     "type": "hinge",
+     "axis": [
+      -60,
+      90
+     ],
+     "length": 40
+    },
+    {
+     "type": "hinge",
+     "axis": [
+      -60,
+      0
+     ],
+     "length": 60
+    }
+   ],
+   "roll": -60
+  }
+ ],
+ "palm_joints": []
+}

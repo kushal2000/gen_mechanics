@@ -1,0 +1,30 @@
+#!/bin/bash
+#SBATCH --job-name=LOO
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=96000
+#SBATCH --partition=portal
+#SBATCH --exclude=portal-compute-01
+#SBATCH --gres=gpu:1
+#SBATCH --output=/share/portal/kk837/gen_mechanics/debug_outputs/train_logs/vendor_loo/%x-%j.log
+# Exp 2 baseline (2 Dec 2026, the user: "Exp 2 seven-hand baseline"): ONE policy trained from scratch on 7 of the 8
+# calibrated vendor hands (envs dealt round-robin), the 8th (HOLDOUT) held out for zero-shot and fine-tune evals.
+# v14/v15's task, observations, network and learner exactly (vendor_single.sub's settings; all-fingers rule 2 cm / 1 s,
+# wrist 0.1 m/s, pen repose v2); 24,576 envs on one GPU; EPOCHS (default 12720 = ~5 B steps).
+#   sbatch --job-name=LOO_<holdout> --export=ALL,HOLDOUT=<key> experiments/30nov_wuji/vendor_loo.sub
+set -uo pipefail
+cd /share/portal/kk837/gen_mechanics
+export OMNI_KIT_ACCEPT_EULA=YES
+source <(sed -n '/^OBS=/,/^LEARN=/p' experiments/28nov_all_fingers/run_trial.sh)
+ENV="env.goal.first_goal_tolerance=0.03 env.pen_repose.random_first_goal=True env.pen_repose.goal_sampling=uniform env.action.wrist_max_speed_ang=0.0 env.action.wrist_max_speed_lin=0.1 env.action.finger_target=home env.action.use_action_delay=False env.reset.table_safe=True env.obs.obs_list=$OBS env.obs.state_list=$STATE env.log.group_stats=False env.log.design_stats=True env.obs.fixed_joint_range_deg=[-30.0,90.0] env.action.fixed_finger_range_deg=[-30.0,90.0]"
+ALL="wuji:wuji2_left_uniform_handonly_canoncmount leap:leap_left_uniform_handonly_canoncmount_abd30 allegro:allegro_left_uniform_handonly_canoncmount dex3:dex3_left_uniform_handonly_canoncmount tesollo:tesollo_left_uniform_handonly_canoncmount xhand:xhand_left_uniform_handonly_canoncmount shadow:shadow_left_uniform_handonly_canonmount sharpa:sharpa_left_uniform_handonly_canonmount"
+REFS=""; for kv in $ALL; do k=${kv%%:*}; r=${kv#*:}; [ "$k" = "$HOLDOUT" ] && continue; REFS="${REFS:+$REFS+}$r"; done
+echo "[loo] holdout $HOLDOUT; training on $REFS on $(hostname) $(date)"
+CK=(); [ -n "${CKPT:-}" ] && CK=(CHECKPOINT="$CKPT" CHECKPOINT_MODE=resume)
+env ${CK[@]+"${CK[@]}"} ALLF_ON=1 ALLF_DIST=0.02 ALLF_WINDOW=1 ALLF_GUIDE=0 TASKS=pen_repose PEN_SHAPE=box ARCH=transformer \
+    NUM_ENVS="${NUM_ENVS:-24576}" SEED=100 GAMMA=0.99 FINGER_RESET=1.0 KEYPOINT=best_so_far HAND="multi:finger:$REFS" \
+    HAND_TAG=loo_$HOLDOUT RUN_TAG="loo_$HOLDOUT" LOG_GROUP=vendor_loo EPOCHS="${EPOCHS:-12720}" EXTRA_HYDRA="$ENV $NET $LEARN" \
+    WANDB="${WANDB:-1}" WANDB_PROJECT=vendor_loo_2dec WANDB_NAME="loo_$HOLDOUT" VIEWER_INTERVAL=100000000 VIEWER_LEN=10 \
+    bash experiments/28nov_all_fingers/olympics_allfingers.sub
+echo "[loo] done $(date)"

@@ -1,0 +1,178 @@
+{
+ "sharpa_left_uniform_handonly_canonmount": {
+  "policies": {
+   "v14/k5_allf:21": {
+    "goals_per_episode": 0.019999999552965164,
+    "goals_sem": 0.009924337267875671,
+    "share_with_goal": 0.019999999552965164,
+    "max_goals": 1.0,
+    "episode_steps": 591.8900146484375,
+    "unfinished": 0.0,
+    "done_max_successes": 0.0,
+    "done_timeout": 0.9799999594688416,
+    "done_dropped": 0.019999999552965164,
+    "done_fell": 0.0,
+    "done_away": 0.0,
+    "done_off_course": 0.0,
+    "tip_to_pen_min_mm": 21.328236907720566,
+    "pen_lift_max_mm": 12.404820881783962,
+    "share_lifted_2cm": 0.10999999940395355,
+    "goal_dist_min_mm": 119.6928396821022,
+    "envs": 200,
+    "evaluator": "zero_shot_multi"
+   },
+   "v15/evo_xsec:9": {
+    "goals_per_episode": 0.0,
+    "goals_sem": 0.0,
+    "share_with_goal": 0.0,
+    "max_goals": 0.0,
+    "episode_steps": 599.0,
+    "unfinished": 0.0,
+    "done_max_successes": 0.0,
+    "done_timeout": 1.0,
+    "done_dropped": 0.0,
+    "done_fell": 0.0,
+    "done_away": 0.0,
+    "done_off_course": 0.0,
+    "tip_to_pen_min_mm": 27.49311923980713,
+    "pen_lift_max_mm": 3.831415669992566,
+    "share_lifted_2cm": 0.03999999910593033,
+    "goal_dist_min_mm": 126.67320668697357,
+    "envs": 200,
+    "evaluator": "zero_shot_multi"
+   }
+  }
+ },
+ "sharpa_left_uniform_handonly_canonmount_lockthumbcmcaa": {
+  "policies": {
+   "v14/k5_allf:21": {
+    "goals_per_episode": 0.029999999329447746,
+    "goals_sem": 0.012092607095837593,
+    "share_with_goal": 0.029999999329447746,
+    "max_goals": 1.0,
+    "episode_steps": 591.2249755859375,
+    "unfinished": 0.0,
+    "done_max_successes": 0.0,
+    "done_timeout": 0.9699999690055847,
+    "done_dropped": 0.029999999329447746,
+    "done_fell": 0.0,
+    "done_away": 0.0,
+    "done_off_course": 0.0,
+    "tip_to_pen_min_mm": 19.618017598986626,
+    "pen_lift_max_mm": 23.400068283081055,
+    "share_lifted_2cm": 0.25999999046325684,
+    "goal_dist_min_mm": 111.48913949728012,
+    "envs": 200,
+    "evaluator": "zero_shot_multi"
+   },
+   "v15/evo_xsec:9": {
+    "goals_per_episode": 0.0,
+    "goals_sem": 0.0,
+    "share_with_goal": 0.0,
+    "max_goals": 0.0,
+    "episode_steps": 599.0,
+    "unfinished": 0.0,
+    "done_max_successes": 0.0,
+    "done_timeout": 1.0,
+    "done_dropped": 0.0,
+    "done_fell": 0.0,
+    "done_away": 0.0,
+    "done_off_course": 0.0,
+    "tip_to_pen_min_mm": 23.19101244211197,
+    "pen_lift_max_mm": 5.228376481682062,
+    "share_lifted_2cm": 0.06499999761581421,
+    "goal_dist_min_mm": 126.06027722358704,
+    "envs": 200,
+    "evaluator": "zero_shot_multi"
+   }
+  }
+ },
+ "sharpa_left_uniform_handonly_canonmount_lockabd": {
+  "policies": {
+   "v14/k5_allf:21": {
+    "goals_per_episode": 0.004999999888241291,
+    "goals_sem": 0.005000000353902578,
+    "share_with_goal": 0.004999999888241291,
+    "max_goals": 1.0,
+    "episode_steps": 596.9749755859375,
+    "unfinished": 0.0,
+    "done_max_successes": 0.0,
+    "done_timeout": 0.9950000047683716,
+    "done_dropped": 0.004999999888241291,
+    "done_fell": 0.0,
+    "done_away": 0.0,
+    "done_off_course": 0.0,
+    "tip_to_pen_min_mm": 24.021867662668228,
+    "pen_lift_max_mm": 6.7978533916175365,
+    "share_lifted_2cm": 0.07000000029802322,
+    "goal_dist_min_mm": 121.59035354852676,
+    "envs": 200,
+    "evaluator": "zero_shot_multi"
+   },
+   "v15/evo_xsec:9": {
+    "goals_per_episode": 0.0,
+    "goals_sem": 0.0,
+    "share_with_goal": 0.0,
+    "max_goals": 0.0,
+    "episode_steps": 599.0,
+    "unfinished": 0.0,
+    "done_max_successes": 0.0,
+    "done_timeout": 1.0,
+    "done_dropped": 0.0,
+    "done_fell": 0.0,
+    "done_away": 0.0,
+    "done_off_course": 0.0,
+    "tip_to_pen_min_mm": 29.235944151878357,
+    "pen_lift_max_mm": 5.221069790422916,
+    "share_lifted_2cm": 0.07000000029802322,
+    "goal_dist_min_mm": 126.5333890914917,
+    "envs": 200,
+    "evaluator": "zero_shot_multi"
+   }
+  }
+ },
+ "sharpa_left_uniform_handonly_canonmount_lockabdpinky": {
+  "policies": {
+   "v14/k5_allf:21": {
+    "goals_per_episode": 0.014999999664723873,
+    "goals_sem": 0.00861662533134222,
+    "share_with_goal": 0.014999999664723873,
+    "max_goals": 1.0,
+    "episode_steps": 595.1900024414062,
+    "unfinished": 0.0,
+    "done_max_successes": 0.0,
+    "done_timeout": 0.98499995470047,
+    "done_dropped": 0.014999999664723873,
+    "done_fell": 0.0,
+    "done_away": 0.0,
+    "done_off_course": 0.0,
+    "tip_to_pen_min_mm": 27.10861712694168,
+    "pen_lift_max_mm": 9.624729864299297,
+    "share_lifted_2cm": 0.14499999582767487,
+    "goal_dist_min_mm": 118.79655718803406,
+    "envs": 200,
+    "evaluator": "zero_shot_multi"
+   },
+   "v15/evo_xsec:9": {
+    "goals_per_episode": 0.0,
+    "goals_sem": 0.0,
+    "share_with_goal": 0.0,
+    "max_goals": 0.0,
+    "episode_steps": 599.0,
+    "unfinished": 0.0,
+    "done_max_successes": 0.0,
+    "done_timeout": 1.0,
+    "done_dropped": 0.0,
+    "done_fell": 0.0,
+    "done_away": 0.0,
+    "done_off_course": 0.0,
+    "tip_to_pen_min_mm": 31.33576735854149,
+    "pen_lift_max_mm": 3.7418119609355927,
+    "share_lifted_2cm": 0.044999998062849045,
+    "goal_dist_min_mm": 125.23402273654938,
+    "envs": 200,
+    "evaluator": "zero_shot_multi"
+   }
+  }
+ }
+}

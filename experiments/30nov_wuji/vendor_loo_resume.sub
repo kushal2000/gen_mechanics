@@ -1,0 +1,23 @@
+#!/bin/bash
+#SBATCH --job-name=LOOr
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=96000
+#SBATCH --partition=portal
+#SBATCH --exclude=portal-compute-01
+#SBATCH --gres=gpu:1
+#SBATCH --time=UNLIMITED
+#SBATCH --output=/share/portal/kk837/gen_mechanics/debug_outputs/train_logs/vendor_loo/%x-%j.log
+# 2 Dec: resume a 7-hand leave-one-out run (vendor_loo.sub) that hit the 4 h default time limit (the first submissions set
+# no --time). Resolves HOLDOUT's latest checkpoint across every vendor_loo run of it AT START, then runs vendor_loo.sub with
+# CKPT (CHECKPOINT_MODE=resume: optimiser, normalisers and epoch counter carry on to EPOCHS, default 12720).
+#   sbatch --job-name=LOOr_<hand> --export=ALL,HOLDOUT=<hand> experiments/30nov_wuji/vendor_loo_resume.sub
+set -uo pipefail
+cd /share/portal/kk837/gen_mechanics
+export CKPT=$(.venv_isaacsim/bin/python -c "
+import glob, re
+c = glob.glob('debug_outputs/train_logs/vendor_loo/*_e24576_*loo_${HOLDOUT}_loo_${HOLDOUT}_*/**/nn/last_*_ep_*.pth', recursive=True)
+print(max(c, key=lambda p: int(re.search(r'_ep_(\\d+)', p).group(1))))")
+echo "[loo_resume] $HOLDOUT from $CKPT on $(hostname) $(date)"
+bash experiments/30nov_wuji/vendor_loo.sub

@@ -1,0 +1,80 @@
+run,motors,best_goals_per_episode_with_at_most_this_many_motors
+"v14 (final, gen 30)",6,0.706
+"v14 (final, gen 30)",7,1.523
+"v14 (final, gen 30)",8,2.581
+"v14 (final, gen 30)",9,2.581
+"v14 (final, gen 30)",10,8.411
+"v14 (final, gen 30)",11,21.536
+"v14 (final, gen 30)",12,40.197
+"v14 (final, gen 30)",13,40.197
+"v14 (final, gen 30)",14,40.197
+"v14 (final, gen 30)",15,44.891
+"v14 (final, gen 30)",16,46.322
+"v14 (final, gen 30)",17,46.322
+"v14 (final, gen 30)",18,47.98
+"v14 (final, gen 30)",19,47.98
+"v14 (final, gen 30)",20,47.98
+"v14 (final, gen 30)",21,47.98
+"v14 (final, gen 30)",22,47.98
+"v14 (final, gen 30)",23,47.98
+"v14 (final, gen 30)",24,47.98
+"v15 (final, gen 19)",5,0.0
+"v15 (final, gen 19)",6,0.788
+"v15 (final, gen 19)",7,1.221
+"v15 (final, gen 19)",8,2.643
+"v15 (final, gen 19)",9,2.643
+"v15 (final, gen 19)",10,3.807
+"v15 (final, gen 19)",11,15.404
+"v15 (final, gen 19)",12,18.604
+"v15 (final, gen 19)",13,18.604
+"v15 (final, gen 19)",14,27.405
+"v15 (final, gen 19)",15,34.759
+"v15 (final, gen 19)",16,45.105
+"v15 (final, gen 19)",17,45.105
+"v15 (final, gen 19)",18,45.105
+"v15 (final, gen 19)",19,45.105
+"v15 (final, gen 19)",20,45.105
+"v15 (final, gen 19)",21,45.105
+"v15 (final, gen 19)",22,45.105
+"v15 (final, gen 19)",23,45.105
+"v15 (final, gen 19)",24,45.105
+"v16 (gen 17, running)",4,0.621
+"v16 (gen 17, running)",5,0.653
+"v16 (gen 17, running)",6,1.333
+"v16 (gen 17, running)",7,1.944
+"v16 (gen 17, running)",8,2.696
+"v16 (gen 17, running)",9,4.518
+"v16 (gen 17, running)",10,11.965
+"v16 (gen 17, running)",11,18.837
+"v16 (gen 17, running)",12,26.109
+"v16 (gen 17, running)",13,26.109
+"v16 (gen 17, running)",14,28.727
+"v16 (gen 17, running)",15,34.4
+"v16 (gen 17, running)",16,38.129
+"v16 (gen 17, running)",17,38.129
+"v16 (gen 17, running)",18,38.129
+"v16 (gen 17, running)",19,40.113
+"v16 (gen 17, running)",20,43.346
+"v16 (gen 17, running)",21,43.346
+"v16 (gen 17, running)",22,43.346
+"v16 (gen 17, running)",23,43.346
+"v16 (gen 17, running)",24,43.346
+"v15 + learning progress (gen 10, running)",6,0.759
+"v15 + learning progress (gen 10, running)",7,0.906
+"v15 + learning progress (gen 10, running)",8,1.014
+"v15 + learning progress (gen 10, running)",9,1.014
+"v15 + learning progress (gen 10, running)",10,1.014
+"v15 + learning progress (gen 10, running)",11,1.014
+"v15 + learning progress (gen 10, running)",12,1.035
+"v15 + learning progress (gen 10, running)",13,1.035
+"v15 + learning progress (gen 10, running)",14,1.035
+"v15 + learning progress (gen 10, running)",15,1.035
+"v15 + learning progress (gen 10, running)",16,1.042
+"v15 + learning progress (gen 10, running)",17,1.042
+"v15 + learning progress (gen 10, running)",18,1.042
+"v15 + learning progress (gen 10, running)",19,1.042
+"v15 + learning progress (gen 10, running)",20,1.105
+"v15 + learning progress (gen 10, running)",21,1.105
+"v15 + learning progress (gen 10, running)",22,1.105
+"v15 + learning progress (gen 10, running)",23,1.105
+"v15 + learning progress (gen 10, running)",24,1.105

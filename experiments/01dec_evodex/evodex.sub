@@ -58,7 +58,7 @@ if [ "$TRAINED" = 0 ]; then
   $P $D/evodex.py trained --run "$RUN" || exit 1
 fi
 $P $D/evodex.py next --run "$RUN" || exit 1
-if (( G + 1 < ${MAX_GEN:-49} )); then
+if (( G + 1 < ${MAX_GEN:-20} )); then
   # 1 Dec (the user: "We can use more cpus if available"): request what compute-01 has free right now, counting this
   # job's own CPUs (released on exit), at least 1 and at most 12 (the user, 1 Dec: "submit with 12 CPUs"); --mem stays at 96 GB.
   NODE=$(scontrol show node portal-compute-01 2>/dev/null)
@@ -67,5 +67,5 @@ if (( G + 1 < ${MAX_GEN:-49} )); then
   echo "[evodex] next generation requests $NCPU CPU(s)"
   sbatch --job-name="EVODEX_$NAME" --cpus-per-task=$NCPU --export=ALL,RUN="$RUN" $D/evodex.sub
 else
-  echo "[evodex] $NAME: reached MAX_GEN=${MAX_GEN:-49}"
+  echo "[evodex] $NAME: reached MAX_GEN=${MAX_GEN:-20}"
 fi

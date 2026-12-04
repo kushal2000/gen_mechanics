@@ -1,0 +1,35 @@
+#!/bin/bash
+#SBATCH --job-name=SINGLE_cont
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=48000
+#SBATCH --partition=portal
+#SBATCH --nodelist=portal-compute-01
+#SBATCH --gres=gpu:1
+#SBATCH --output=/share/portal/kk837/gen_mechanics/debug_outputs/train_logs/vendor_single_cont/%x-%j.log
+# Single-hand runs CONTINUED to their asymptote (1 Dec 2026, the user: "get the asymptote for all methods ... finetune 1B more
+# steps for all runs ... with GPUs on portal compute 01"): resumes CKPT (optimiser, normalisers, epoch counter) of a
+# vendor_single / wuji_single run to EPOCHS (default 12720 = ~5.0 B steps, the user 2 Dec: "continue all till 5B steps"; was 5550 = 2.18 B; the originals
+# stopped at 3000 = 1.18 B). CKPT=auto (default) resumes the run's latest checkpoint wherever it is.
+# Settings exactly as vendor_single.sub / wuji_single.sub.
+#   sbatch --job-name=<KEY>_<MODE>_cont --export=ALL,KEY=allegro,MODE=finetune,REF=<hand ref>,CKPT=<last_..pth>,PROJECT=vendor_single_30nov \
+#       experiments/30nov_wuji/single_continue_c01.sub
+set -uo pipefail
+cd /share/portal/kk837/gen_mechanics
+export OMNI_KIT_ACCEPT_EULA=YES
+source <(sed -n '/^OBS=/,/^LEARN=/p' experiments/28nov_all_fingers/run_trial.sh)
+ENV="env.goal.first_goal_tolerance=0.03 env.pen_repose.random_first_goal=True env.pen_repose.goal_sampling=uniform env.action.wrist_max_speed_ang=0.0 env.action.wrist_max_speed_lin=0.1 env.action.finger_target=home env.action.use_action_delay=False env.reset.table_safe=True env.obs.obs_list=$OBS env.obs.state_list=$STATE env.log.group_stats=False env.log.design_stats=True env.obs.fixed_joint_range_deg=[-30.0,90.0] env.action.fixed_finger_range_deg=[-30.0,90.0]"
+if [ "${CKPT:-auto}" = auto ]; then   # 2 Dec: the run's latest checkpoint across its original run and every continuation
+  CKPT=$(.venv_isaacsim/bin/python -c "
+import glob, re
+c = [p for d in ('vendor_single', 'wuji_single', 'vendor_single_cont') for p in glob.glob('debug_outputs/train_logs/%s/*_${KEY}_cal_${KEY}_${MODE}_*/**/nn/last_*_ep_*.pth' % d, recursive=True)]
+print(max(c, key=lambda p: int(re.search(r'_ep_(\\d+)', p).group(1))))")
+fi
+echo "[single_cont] $KEY $MODE from $CKPT on $(hostname) $(date)"
+env CHECKPOINT="$CKPT" CHECKPOINT_MODE=resume ALLF_ON=1 ALLF_DIST=0.02 ALLF_WINDOW=1 ALLF_GUIDE=0 TASKS=pen_repose PEN_SHAPE=box ARCH=transformer \
+    NUM_ENVS=24576 SEED=100 GAMMA=0.99 FINGER_RESET=1.0 KEYPOINT=best_so_far HAND="multi:finger:$REF" HAND_TAG=${KEY}_cal \
+    RUN_TAG="${KEY}_${MODE}_cont" LOG_GROUP=vendor_single_cont EPOCHS="${EPOCHS:-12720}" EXTRA_HYDRA="$ENV $NET $LEARN" \
+    WANDB=1 WANDB_PROJECT="${PROJECT:-vendor_single_30nov}" WANDB_NAME="${KEY}_${MODE}_cont" VIEWER_INTERVAL=100000000 VIEWER_LEN=10 \
+    bash experiments/28nov_all_fingers/olympics_allfingers.sub
+echo "[single_cont] done $(date)"

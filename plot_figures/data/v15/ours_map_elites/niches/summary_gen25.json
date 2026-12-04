@@ -1,0 +1,22 @@
+{
+ "generation": 25,
+ "cells_total": 1512,
+ "feasible": 1071,
+ "occupied": 1071,
+ "cells_not_competent": 6,
+ "cells_infeasible": 441,
+ "cells_competent": 298,
+ "cells_strong": 767,
+ "archive_members": 10710,
+ "label_gen_of_best": {
+  "14": 1,
+  "18": 1,
+  "19": 4,
+  "20": 9,
+  "21": 15,
+  "22": 97,
+  "23": 83,
+  "24": 519,
+  "25": 342
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "sharpa_left_uniform_handonly_canonmount": {
+  "policies": {
+   "v15/evo_xsec:15": {
+    "goals_per_episode": 0.14000000059604645,
+    "goals_sem": 0.030108680948615074,
+    "share_with_goal": 0.10999999940395355,
+    "max_goals": 2.0,
+    "episode_steps": 597.9199829101562,
+    "unfinished": 0.0,
+    "done_max_successes": 0.0,
+    "done_timeout": 0.9199999570846558,
+    "done_dropped": 0.07999999821186066,
+    "done_fell": 0.0,
+    "done_away": 0.0,
+    "done_off_course": 0.0,
+    "tip_to_pen_min_mm": 21.636899560689926,
+    "pen_lift_max_mm": 38.20247948169708,
+    "share_lifted_2cm": 0.4050000011920929,
+    "goal_dist_min_mm": 101.00340843200684,
+    "envs": 200,
+    "evaluator": "zero_shot_multi"
+   },
+   "v16/evo_shell_motor:6": {
+    "goals_per_episode": 0.0,
+    "goals_sem": 0.0,
+    "share_with_goal": 0.0,
+    "max_goals": 0.0,
+    "episode_steps": 599.0,
+    "unfinished": 0.0,
+    "done_max_successes": 0.0,
+    "done_timeout": 1.0,
+    "done_dropped": 0.0,
+    "done_fell": 0.0,
+    "done_away": 0.0,
+    "done_off_course": 0.0,
+    "tip_to_pen_min_mm": 17.296919599175453,
+    "pen_lift_max_mm": 14.900178648531437,
+    "share_lifted_2cm": 0.29499998688697815,
+    "goal_dist_min_mm": 119.70629543066025,
+    "envs": 200,
+    "evaluator": "zero_shot_multi"
+   }
+  }
+ },
+ "sharpa_left_uniform_handonly_canonmount_lockthumbcmcaa": {
+  "policies": {
+   "v15/evo_xsec:15": {
+    "goals_per_episode": 0.13500000536441803,
+    "goals_sem": 0.025240052491426468,
+    "share_with_goal": 0.12999999523162842,
+    "max_goals": 2.0,
+    "episode_steps": 587.5349731445312,
+    "unfinished": 0.0,
+    "done_max_successes": 0.0,
+    "done_timeout": 0.8799999952316284,
+    "done_dropped": 0.11999999731779099,
+    "done_fell": 0.0,
+    "done_away": 0.0,
+    "done_off_course": 0.0,
+    "tip_to_pen_min_mm": 18.500223755836487,
+    "pen_lift_max_mm": 47.87449911236763,
+    "share_lifted_2cm": 0.5399999618530273,
+    "goal_dist_min_mm": 88.4259045124054,
+    "envs": 200,
+    "evaluator": "zero_shot_multi"
+   },
+   "v16/evo_shell_motor:6": {
+    "goals_per_episode": 0.019999999552965164,
+    "goals_sem": 0.009924337267875671,
+    "share_with_goal": 0.019999999552965164,
+    "max_goals": 1.0,
+    "episode_steps": 593.094970703125,
+    "unfinished": 0.0,
+    "done_max_successes": 0.0,
+    "done_timeout": 0.9799999594688416,
+    "done_dropped": 0.019999999552965164,
+    "done_fell": 0.0,
+    "done_away": 0.0,
+    "done_off_course": 0.0,
+    "tip_to_pen_min_mm": 17.49325357377529,
+    "pen_lift_max_mm": 16.317138448357582,
+    "share_lifted_2cm": 0.2199999988079071,
+    "goal_dist_min_mm": 114.23112452030182,
+    "envs": 200,
+    "evaluator": "zero_shot_multi"
+   }
+  }
+ },
+ "debug_outputs/calibration_audit/assets/sharpa_s133.spec.json": {
+  "policies": {
+   "v15/evo_xsec:15": {
+    "goals_per_episode": 0.3149999976158142,
+    "goals_sem": 0.039834775030612946,
+    "share_with_goal": 0.2800000011920929,
+    "max_goals": 4.0,
+    "episode_steps": 602.85498046875,
+    "unfinished": 0.0,
+    "done_max_successes": 0.0,
+    "done_timeout": 0.7999999523162842,
+    "done_dropped": 0.19999998807907104,
+    "done_fell": 0.0,
+    "done_away": 0.0,
+    "done_off_course": 0.0,
+    "tip_to_pen_min_mm": 17.562460154294968,
+    "pen_lift_max_mm": 87.62165158987045,
+    "share_lifted_2cm": 0.8149999976158142,
+    "goal_dist_min_mm": 65.46642631292343,
+    "envs": 200,
+    "evaluator": "zero_shot_multi"
+   },
+   "v16/evo_shell_motor:6": {
+    "goals_per_episode": 0.004999999888241291,
+    "goals_sem": 0.005000000353902578,
+    "share_with_goal": 0.004999999888241291,
+    "max_goals": 1.0,
+    "episode_steps": 600.9049682617188,
+    "unfinished": 0.0,
+    "done_max_successes": 0.0,
+    "done_timeout": 1.0,
+    "done_dropped": 0.0,
+    "done_fell": 0.0,
+    "done_away": 0.0,
+    "done_off_course": 0.0,
+    "tip_to_pen_min_mm": 16.655605286359787,
+    "pen_lift_max_mm": 24.059398099780083,
+    "share_lifted_2cm": 0.3149999976158142,
+    "goal_dist_min_mm": 114.50942605733871,
+    "envs": 200,
+    "evaluator": "zero_shot_multi"
+   }
+  }
+ },
+ "debug_outputs/calibration_audit/assets/sharpa_lockaa_s133.spec.json": {
+  "policies": {
+   "v15/evo_xsec:15": {
+    "goals_per_episode": 0.15000000596046448,
+    "goals_sem": 0.025312121957540512,
+    "share_with_goal": 0.15000000596046448,
+    "max_goals": 1.0,
+    "episode_steps": 566.75,
+    "unfinished": 0.0,
+    "done_max_successes": 0.0,
+    "done_timeout": 0.8549999594688416,
+    "done_dropped": 0.14499999582767487,
+    "done_fell": 0.0,
+    "done_away": 0.0,
+    "done_off_course": 0.0,
+    "tip_to_pen_min_mm": 17.452146857976913,
+    "pen_lift_max_mm": 59.42142382264137,
+    "share_lifted_2cm": 0.625,
+    "goal_dist_min_mm": 86.28761023283005,
+    "envs": 200,
+    "evaluator": "zero_shot_multi"
+   },
+   "v16/evo_shell_motor:6": {
+    "goals_per_episode": 0.014999999664723873,
+    "goals_sem": 0.00861662533134222,
+    "share_with_goal": 0.014999999664723873,
+    "max_goals": 1.0,
+    "episode_steps": 593.85498046875,
+    "unfinished": 0.0,
+    "done_max_successes": 0.0,
+    "done_timeout": 0.98499995470047,
+    "done_dropped": 0.014999999664723873,
+    "done_fell": 0.0,
+    "done_away": 0.0,
+    "done_off_course": 0.0,
+    "tip_to_pen_min_mm": 16.645029187202454,
+    "pen_lift_max_mm": 21.952910348773003,
+    "share_lifted_2cm": 0.2849999964237213,
+    "goal_dist_min_mm": 115.13635516166687,
+    "envs": 200,
+    "evaluator": "zero_shot_multi"
+   }
+  }
+ },
+ "debug_outputs/calibration_audit/assets/sharpa_capsule.spec.json": {
+  "policies": {
+   "v15/evo_xsec:15": {
+    "goals_per_episode": 0.1599999964237213,
+    "goals_sem": 0.03282357379794121,
+    "share_with_goal": 0.11999999731779099,
+    "max_goals": 2.0,
+    "episode_steps": 589.5750122070312,
+    "unfinished": 0.0,
+    "done_max_successes": 0.0,
+    "done_timeout": 0.8899999856948853,
+    "done_dropped": 0.10999999940395355,
+    "done_fell": 0.0,
+    "done_away": 0.0,
+    "done_off_course": 0.0,
+    "tip_to_pen_min_mm": 21.994581446051598,
+    "pen_lift_max_mm": 45.88913917541504,
+    "share_lifted_2cm": 0.5049999952316284,
+    "goal_dist_min_mm": 93.96281838417053,
+    "envs": 200,
+    "evaluator": "zero_shot_multi"
+   },
+   "v16/evo_shell_motor:6": {
+    "goals_per_episode": 0.004999999888241291,
+    "goals_sem": 0.005000000353902578,
+    "share_with_goal": 0.004999999888241291,
+    "max_goals": 1.0,
+    "episode_steps": 596.7050170898438,
+    "unfinished": 0.0,
+    "done_max_successes": 0.0,
+    "done_timeout": 0.9950000047683716,
+    "done_dropped": 0.004999999888241291,
+    "done_fell": 0.0,
+    "done_away": 0.0,
+    "done_off_course": 0.0,
+    "tip_to_pen_min_mm": 17.679918557405472,
+    "pen_lift_max_mm": 24.346066638827324,
+    "share_lifted_2cm": 0.4449999928474426,
+    "goal_dist_min_mm": 108.6980476975441,
+    "envs": 200,
+    "evaluator": "zero_shot_multi"
+   }
+  }
+ }
+}

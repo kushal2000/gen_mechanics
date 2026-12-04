@@ -1,0 +1,21 @@
+#!/bin/bash
+#SBATCH --job-name=ZSVID
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=40000
+#SBATCH --partition=portal
+#SBATCH --gres=gpu:1
+#SBATCH --time=02:00:00
+#SBATCH --output=/share/portal/kk837/gen_mechanics/experiments/04dec_zero_shot_videos/logs/%x-%j.out
+# 4 Dec: zero-shot paper/website clips -- one hand x one or more generations, render_zs.py (simulate, then replay).
+#   sbatch --job-name=ZSVID_<hand> --export=ALL,HAND=<cal2 stem>,NAME=<tag>,GENS="23 25",EXTRA="--episodes 64" \
+#       experiments/04dec_zero_shot_videos/render.sub
+set -uo pipefail
+cd /share/portal/kk837/gen_mechanics; export OMNI_KIT_ACCEPT_EULA=YES GENMECH_KEEP_VISUALS=1
+for G in ${GENS}; do
+  .venv_isaacsim/bin/python experiments/04dec_zero_shot_videos/render_zs.py --run debug_outputs/coevolve/v15/evo_xsec \
+      --gen $G --hand debug_outputs/recentre_03dec/cal2/${HAND}.spec.json --name ${NAME} ${EXTRA:-} \
+      > experiments/04dec_zero_shot_videos/logs/render_${NAME}_gen${G}.log 2>&1
+  echo "gen $G exit $?: $(grep -a '^\[zs\].*goals/ep' experiments/04dec_zero_shot_videos/logs/render_${NAME}_gen${G}.log)"
+done

@@ -4,7 +4,7 @@ archive with our operators and v15e's search settings (coevolve_v15e.search, lab
 final archive by predicted fitness (and the top 10 trained designs by label, as a reference) to top10.json + manifests.
     python experiments/01dec_exp1/hod_search.py --gen G --workers 32
 """
-import argparse, json, sys
+import argparse, json, os, sys
 from pathlib import Path
 import numpy as np
 REPO = Path(__file__).resolve().parents[2]
@@ -48,7 +48,8 @@ net = cap["net"]
 final = [i for v in json.loads((nd / "archive.json").read_text()).values() for i in v]
 reg = json.loads((out / "designs.json").read_text())
 pred = net([reg[i]["design"] for i in final])
-order = np.argsort(-pred)[:10]
+TOPK = int(os.environ.get("TOPK", "100"))       # 2 Dec (the user): evaluate the top 100, not 10
+order = np.argsort(-pred)[:TOPK]
 top = [{"id": final[j], "spec": reg[final[j]]["spec"], "cell": reg[final[j]]["niche"], "pred": float(pred[j]),
         "label": lab.get(final[j], [None])[0], "born": reg[final[j]]["born"]} for j in order]
 tr = sorted(lab, key=lambda i: -lab[i][0])[:10]

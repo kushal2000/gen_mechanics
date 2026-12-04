@@ -1,0 +1,27 @@
+#!/bin/bash
+#SBATCH --job-name=FIG4_eval
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=48000
+#SBATCH --time=1:00:00
+#SBATCH --partition=portal
+#SBATCH --gres=gpu:1
+#SBATCH --output=/share/portal/kk837/gen_mechanics/plot_figures/data/prior_works_comparison/_build/evals/logs/%x-%A_%a.log
+# Fig. 4 gap-filling evals (4 Dec 2026): one line of evals/tasks.txt per array task (make_eval_manifests.py writes it):
+#   <manifest> <train run> <policy.pth | ENSEMBLE> <out.json>
+# The Exp 1 protocol, unchanged: experiments/01dec_exp1/eval_designs.py (read-only), 100 envs per design, first episode,
+# sampled actions, the v15 training env.
+#   sbatch --array=0-<N-1>%16 plot_figures/data/prior_works_comparison/_build/eval_array.sub
+set -euo pipefail
+cd /share/portal/kk837/gen_mechanics
+export OMNI_KIT_ACCEPT_EULA=YES
+P=.venv_isaacsim/bin/python
+L=$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" plot_figures/data/prior_works_comparison/_build/evals/${TASKS:-tasks.txt})
+read -r MAN TR POL OUT <<< "$L"
+[ -f "$OUT" ] && { echo "exists: $OUT"; exit 0; }
+if [ "$POL" = ENSEMBLE ]; then
+  $P experiments/01dec_exp1/eval_designs.py --manifest $MAN --train-run $TR --ensemble --out $OUT
+else
+  $P experiments/01dec_exp1/eval_designs.py --manifest $MAN --train-run $TR --transformer $POL --out $OUT
+fi

@@ -10,4 +10,5 @@
 # Exp 1 HoD arm, generation G: from-scratch search (CPU only).  sbatch --export=ALL,G=<gen> experiments/01dec_exp1/search.sub
 set -euo pipefail
 cd /share/portal/kk837/gen_mechanics
+G=${G:-$SLURM_ARRAY_TASK_ID}
 .venv_isaacsim/bin/python experiments/01dec_exp1/hod_search.py --gen $G --workers ${SLURM_CPUS_PER_TASK:-32}
