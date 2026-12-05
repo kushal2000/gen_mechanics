@@ -16,6 +16,7 @@ Outputs:
   loo_curves.csv         holdout, train_hand ('mean' = all 7), steps_B, goals_per_episode (0.02 B bins)
   run_status.csv         per run: last step, wandb state of the newest segment, matching slurm job (if queued)
     .venv_isaacsim/bin/python plot_figures/data/zero_shot_transfer/_build/build_finetune.py      (repo root)"""
+import os
 import csv, subprocess, sys
 from pathlib import Path
 import numpy as np
@@ -34,7 +35,7 @@ def binned(x, y, w=BIN):
     return (ub + 0.5) * w, np.array([y[b == k].mean() for k in ub])
 
 
-TARGET_B = 5.0          # every single-hand run is meant to reach 5 B steps
+TARGET_B = float(os.environ.get("FT_MAX_B", 5.0))   # runs are meant to reach 5 B; FT_MAX_B=4 cuts every curve at 4 B (4 Dec, the user: "push results till 4B")
 PLATEAU_WINDOW = 0.25   # B steps
 PLATEAU_TOL = 2.0       # goals/ep
 
@@ -139,6 +140,8 @@ def main():
             if k not in Rn:
                 continue
             x, y = Rn[k]
+            keep = x <= TARGET_B + 1e-9                          # cut at FT_MAX_B
+            x, y = x[keep], y[keep]
             bx, by = binned(x, y)
             curves += [{"hand": h, "mode": m, "steps_B": round(float(a), 3), "goals_per_episode": round(float(b), 3),
                         "extrapolated": False} for a, b in zip(bx, by)]

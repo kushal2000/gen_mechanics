@@ -24,7 +24,7 @@ HANDS = ["wuji", "allegro", "leap", "xhand", "tesollo", "dex3", "shadow", "sharp
 NAME = {"wuji": "Wuji", "allegro": "Allegro", "leap": "LEAP", "xhand": "XHand", "tesollo": "Tesollo", "dex3": "Dex3",
         "shadow": "Shadow", "sharpa": "SHARPA"}
 COL = {"finetune": ps.COLORS["hero"], "scratch": ps.COLORS["foil"]}
-XMAX = 5.0
+XMAX = float(__import__("os").environ.get("FT_MAX_B", 5.0))   # FT_MAX_B=4: plot to 4 B
 ps.configure(scale=0.9)
 fig, axes = plt.subplots(3, 3, figsize=(ps.TEXT_WIDTH * 0.75, 4.6), sharex=True, sharey=True)
 for ax, h in zip(axes.flat, HANDS + ["mean"]):

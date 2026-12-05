@@ -84,10 +84,13 @@ if [ "$TRAINED" = 0 ]; then
 fi
 
 $P $C next --run "$RUN"
-if (( G + 1 < ${MAX_GEN:-30} )); then   # 4 Dec: default 30 (the user: "run learning progress on both v15 and v16 till gen 30")
+# 4 Dec evening (the user: "continue running v15 and v16 till 50 gens", "even the learning progress ones"): a per-run
+# $RUN/MAX_GEN file overrides the MAX_GEN exported at submission (resubmissions inherit that env, so it cannot change).
+MAXG=$(cat "$RUN/MAX_GEN" 2>/dev/null || echo "${MAX_GEN:-30}")
+if (( G + 1 < $MAXG )); then   # 4 Dec: default 30 (the user: "run learning progress on both v15 and v16 till gen 30")
   # 3 Dec (the user: "cycle the 3 runs in 2 slots"): the next generation is submitted HELD and off portal-compute-01;
   # experiments/03dec_slots/slot_scheduler.py releases held co-evolution jobs round-robin, at most 2 at a time.
   sbatch --hold --exclude=portal-compute-01 --job-name="CO15E_$NAME" --export=ALL,RUN="$RUN" "$SUB"
 else
-  echo "[coevolve] $NAME: reached MAX_GEN=${MAX_GEN:-30}"
+  echo "[coevolve] $NAME: reached MAX_GEN=$MAXG"
 fi
