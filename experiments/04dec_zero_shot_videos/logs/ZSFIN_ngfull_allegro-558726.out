@@ -1,0 +1,9 @@
+NVIDIA RTX 6000 Ada Generation
+[blender] frame 0/346: 1.94 s
+[blender] frame 50/346: 0.71 s
+[blender] frame 100/346: 0.70 s
+[blender] frame 150/346: 0.69 s
+[blender] frame 200/346: 0.72 s
+[blender] frame 250/346: 0.73 s
+[blender] frame 300/346: 0.70 s
+[blender] 346 frames, 0.732 s/frame (first 1.94 s, build 6 s) -> experiments/04dec_zero_shot_videos/frames_nogoal/allegro_gen23_ep048_6goals

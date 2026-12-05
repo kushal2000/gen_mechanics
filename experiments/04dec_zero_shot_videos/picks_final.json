@@ -1,0 +1,202 @@
+[
+ {
+  "hand": "wuji",
+  "display": "Wuji",
+  "gen": 23,
+  "npz": "experiments/04dec_zero_shot_videos/replays/wuji_gen23/wuji_gen23_ep107_33goals.npz",
+  "frames": "experiments/04dec_zero_shot_videos/frames/wuji_gen23_ep107_33goals",
+  "base_rate": {
+   "episodes": 128,
+   "goals_per_episode": 5.133,
+   "share_with_goal": 0.953,
+   "histogram": {
+    "0": 6,
+    "1": 25,
+    "2": 15,
+    "3": 14,
+    "4": 15,
+    "5": 5,
+    "6": 7,
+    "7": 7,
+    "8": 7,
+    "9": 9,
+    "10": 5,
+    "11": 1,
+    "12": 3,
+    "13": 3,
+    "14": 3,
+    "17": 1,
+    "19": 1,
+    "33": 1
+   }
+  },
+  "clip_frames": "experiments/04dec_zero_shot_videos/frames_clip/wuji_gen23_ep107_33goals",
+  "clip_start_s": -0.0167,
+  "clip_end_s": 13.1167
+ },
+ {
+  "hand": "shadow",
+  "display": "Shadow",
+  "gen": 23,
+  "npz": "experiments/04dec_zero_shot_videos/replays/shadow_gen23/shadow_gen23_ep058_9goals.npz",
+  "frames": "experiments/04dec_zero_shot_videos/frames/shadow_gen23_ep058_9goals",
+  "base_rate": {
+   "episodes": 128,
+   "goals_per_episode": 2.117,
+   "share_with_goal": 0.992,
+   "histogram": {
+    "0": 1,
+    "1": 56,
+    "2": 32,
+    "3": 25,
+    "4": 5,
+    "5": 3,
+    "6": 3,
+    "7": 2,
+    "9": 1
+   }
+  },
+  "clip_frames": "experiments/04dec_zero_shot_videos/frames_clip/shadow_gen23_ep058_9goals",
+  "clip_start_s": -0.0167,
+  "clip_end_s": 8.25
+ },
+ {
+  "hand": "sharpa",
+  "display": "SHARPA",
+  "gen": 23,
+  "npz": "experiments/04dec_zero_shot_videos/replays/sharpa_gen23/sharpa_gen23_ep061_18goals.npz",
+  "frames": "experiments/04dec_zero_shot_videos/frames/sharpa_gen23_ep061_18goals",
+  "base_rate": {
+   "episodes": 128,
+   "goals_per_episode": 2.586,
+   "share_with_goal": 0.773,
+   "histogram": {
+    "0": 29,
+    "1": 45,
+    "2": 13,
+    "3": 6,
+    "4": 8,
+    "5": 8,
+    "6": 7,
+    "7": 3,
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "11": 2,
+    "12": 2,
+    "16": 1,
+    "18": 1
+   }
+  },
+  "clip_frames": "experiments/04dec_zero_shot_videos/frames_clip/sharpa_gen23_ep061_18goals",
+  "clip_start_s": 0.0833,
+  "clip_end_s": 14.7833
+ },
+ {
+  "hand": "allegro",
+  "display": "Allegro",
+  "gen": 23,
+  "npz": "experiments/04dec_zero_shot_videos/replays/allegro_gen23/allegro_gen23_ep048_6goals.npz",
+  "frames": "experiments/04dec_zero_shot_videos/frames/allegro_gen23_ep048_6goals",
+  "base_rate": {
+   "episodes": 128,
+   "goals_per_episode": 1.594,
+   "share_with_goal": 0.938,
+   "histogram": {
+    "0": 8,
+    "1": 65,
+    "2": 37,
+    "3": 11,
+    "4": 5,
+    "6": 2
+   }
+  },
+  "clip_frames": "experiments/04dec_zero_shot_videos/frames_clip/allegro_gen23_ep048_6goals",
+  "clip_start_s": 0.4833,
+  "clip_end_s": 8.5833
+ },
+ {
+  "hand": "tesollo",
+  "display": "Tesollo DG-5F",
+  "gen": 25,
+  "npz": "experiments/04dec_zero_shot_videos/replays/tesollo_gen25/tesollo_gen25_ep088_4goals.npz",
+  "frames": "experiments/04dec_zero_shot_videos/frames/tesollo_gen25_ep088_4goals",
+  "base_rate": {
+   "episodes": 128,
+   "goals_per_episode": 0.672,
+   "share_with_goal": 0.547,
+   "histogram": {
+    "0": 58,
+    "1": 57,
+    "2": 11,
+    "3": 1,
+    "4": 1
+   }
+  },
+  "clip_frames": "experiments/04dec_zero_shot_videos/frames_clip/tesollo_gen25_ep088_4goals",
+  "clip_start_s": 1.8833,
+  "clip_end_s": 9.45
+ },
+ {
+  "hand": "leap",
+  "display": "LEAP",
+  "gen": 25,
+  "npz": "experiments/04dec_zero_shot_videos/replays/leap_gen25/leap_gen25_ep078_4goals.npz",
+  "frames": "experiments/04dec_zero_shot_videos/frames/leap_gen25_ep078_4goals",
+  "base_rate": {
+   "episodes": 128,
+   "goals_per_episode": 0.773,
+   "share_with_goal": 0.625,
+   "histogram": {
+    "0": 48,
+    "1": 65,
+    "2": 12,
+    "3": 2,
+    "4": 1
+   }
+  },
+  "clip_frames": "experiments/04dec_zero_shot_videos/frames_clip/leap_gen25_ep078_4goals",
+  "clip_start_s": -0.0167,
+  "clip_end_s": 13.2833
+ },
+ {
+  "hand": "xhand",
+  "display": "XHand",
+  "gen": 23,
+  "npz": "experiments/04dec_zero_shot_videos/replays/xhand_gen23/xhand_gen23_ep046_2goals.npz",
+  "frames": "experiments/04dec_zero_shot_videos/frames/xhand_gen23_ep046_2goals",
+  "base_rate": {
+   "episodes": 129,
+   "goals_per_episode": 0.364,
+   "share_with_goal": 0.326,
+   "histogram": {
+    "0": 87,
+    "1": 37,
+    "2": 5
+   }
+  },
+  "clip_frames": "experiments/04dec_zero_shot_videos/frames_clip/xhand_gen23_ep046_2goals",
+  "clip_start_s": 8.4833,
+  "clip_end_s": 18.0833
+ },
+ {
+  "hand": "dex3",
+  "display": "Dex3-1",
+  "gen": 25,
+  "npz": "experiments/04dec_zero_shot_videos/replays/dex3_gen25/dex3_gen25_ep127_2goals.npz",
+  "frames": "experiments/04dec_zero_shot_videos/frames/dex3_gen25_ep127_2goals",
+  "base_rate": {
+   "episodes": 256,
+   "goals_per_episode": 0.117,
+   "share_with_goal": 0.109,
+   "histogram": {
+    "0": 228,
+    "1": 26,
+    "2": 2
+   }
+  },
+  "clip_frames": "experiments/04dec_zero_shot_videos/frames_clip/dex3_gen25_ep127_2goals",
+  "clip_start_s": 3.6833,
+  "clip_end_s": 12.45
+ }
+]

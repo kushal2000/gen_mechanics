@@ -1,0 +1,25 @@
+NVIDIA RTX 6000 Ada Generation
+[blender] frame 0/1126: 1.81 s
+[blender] frame 50/1126: 0.75 s
+[blender] frame 100/1126: 0.79 s
+[blender] frame 150/1126: 0.76 s
+[blender] frame 200/1126: 0.75 s
+[blender] frame 250/1126: 0.76 s
+[blender] frame 300/1126: 0.79 s
+[blender] frame 350/1126: 0.78 s
+[blender] frame 400/1126: 0.78 s
+[blender] frame 450/1126: 0.82 s
+[blender] frame 500/1126: 0.76 s
+[blender] frame 550/1126: 0.75 s
+[blender] frame 600/1126: 0.76 s
+[blender] frame 650/1126: 0.75 s
+[blender] frame 700/1126: 0.76 s
+[blender] frame 750/1126: 0.76 s
+[blender] frame 800/1126: 0.75 s
+[blender] frame 850/1126: 0.78 s
+[blender] frame 900/1126: 0.78 s
+[blender] frame 950/1126: 0.75 s
+[blender] frame 1000/1126: 0.76 s
+[blender] frame 1050/1126: 0.81 s
+[blender] frame 1100/1126: 0.75 s
+[blender] 1126 frames, 0.778 s/frame (first 1.81 s, build 35 s) -> experiments/04dec_zero_shot_videos/frames_nogoal/wuji_gen23_ep107_33goals

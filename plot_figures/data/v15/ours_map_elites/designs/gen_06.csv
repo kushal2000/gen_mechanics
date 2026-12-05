@@ -2164,7 +2164,7 @@ g0006r05_032620,16,4,0.2914,151,0.169,f4_uniform_s60_steer_mid_knFA,debug_output
 g0006r05_050597,16,4,0.4295,156,0.226,f4_uniform_s60_steer_mid_knFA,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_050597/g0006r05_050597.spec.json
 g0006r05_050602,16,4,0.4969,161,0.1972,f4_uniform_s60_steer_mid_knFA,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_050602/g0006r05_050602.spec.json
 g0006r04_002381,8,4,0.0076,131,0.0462,f4_uniform_s60_steer_tiny_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r04_002381/g0006r04_002381.spec.json
-g0006r05_090707,8,4,0.0078,129,0.0155,f4_uniform_s60_steer_tiny_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_090707/g0006r05_090707.spec.json
+g0006r05_090707,20,5,0.0078,129,0.0155,f4_uniform_s60_steer_tiny_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_090707/g0006r05_090707.spec.json
 g0006r05_090718,16,4,0.0889,135,0.1037,f4_uniform_s60_steer_tiny_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_090718/g0006r05_090718.spec.json
 g0005r05_010062,16,4,0.0376,133,0.0382,f4_uniform_s60_steer_tiny_knAF,debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_010062/g0005r05_010062.spec.json
 g0006r04_040059,16,4,0.2828,145,0.1702,f4_uniform_s60_steer_tiny_knAF,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r04_040059/g0006r04_040059.spec.json
@@ -2445,7 +2445,7 @@ g0006r05_080106,16,5,0.2838,148,0.2158,f5_modular_s60_balanced_tiny_knAF,debug_o
 g0005r05_046335,20,5,0.1929,140,0.1679,f5_modular_s60_balanced_tiny_knFA,debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_046335/g0005r05_046335.spec.json
 g0006r05_016783,20,5,0.5,174,0.2808,f5_modular_s60_balanced_tiny_knFA,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_016783/g0006r05_016783.spec.json
 g0006r05_016850,20,5,0.2113,142,0.2199,f5_modular_s60_balanced_tiny_knFA,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_016850/g0006r05_016850.spec.json
-g0006r05_016859,20,5,0.219,137,0.1387,f5_modular_s60_balanced_tiny_knFA,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_016859/g0006r05_016859.spec.json
+g0006r05_016859,16,4,0.219,137,0.1387,f5_modular_s60_balanced_tiny_knFA,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_016859/g0006r05_016859.spec.json
 g0005r05_022550,20,5,0.0615,130,0.0672,f5_modular_s60_curl_large_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_022550/g0005r05_022550.spec.json
 g0006r04_085574,17,5,0.0078,129,0.0,f5_modular_s60_curl_large_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r04_085574/g0006r04_085574.spec.json
 g0006r05_085085,17,5,0.0305,131,0.0078,f5_modular_s60_curl_large_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_085085/g0006r05_085085.spec.json
@@ -2554,7 +2554,7 @@ g0006r05_042182,20,5,0.0077,130,0.0153,f5_mosaic_s120_steer_mid_kn1dof,debug_out
 g0005r05_042886,20,5,0.1594,138,0.0942,f5_mosaic_s120_steer_mid_knAF,debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_042886/g0005r05_042886.spec.json
 g0006r04_095669,17,5,0.0,128,0.0156,f5_mosaic_s120_steer_mid_knAF,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r04_095669/g0006r04_095669.spec.json
 g0006r05_002551,17,5,0.0,129,0.0388,f5_mosaic_s120_steer_mid_knAF,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_002551/g0006r05_002551.spec.json
-g0006r05_002553,17,5,0.0,129,0.0462,f5_mosaic_s120_steer_mid_knAF,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_002553/g0006r05_002553.spec.json
+g0006r05_002553,24,6,0.0,129,0.0462,f5_mosaic_s120_steer_mid_knAF,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_002553/g0006r05_002553.spec.json
 g0005r05_009625,20,5,0.3775,151,0.169,f5_mosaic_s120_steer_mid_knFA,debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_009625/g0005r05_009625.spec.json
 g0006r04_062201,20,5,0.5824,170,0.2639,f5_mosaic_s120_steer_mid_knFA,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r04_062201/g0006r04_062201.spec.json
 g0006r05_061852,20,5,0.6648,179,0.2987,f5_mosaic_s120_steer_mid_knFA,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_061852/g0006r05_061852.spec.json
@@ -2634,7 +2634,7 @@ g0006r05_097977,20,5,0.7212,208,0.4783,f5_mosaic_s240_steer_large_knFA,debug_out
 g0006r05_011894,15,5,0.2168,143,0.1667,f5_mosaic_s240_steer_mid_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_011894/g0006r05_011894.spec.json
 g0006r05_015374,15,5,0.2431,144,0.1957,f5_mosaic_s240_steer_mid_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_015374/g0006r05_015374.spec.json
 g0006r05_083816,15,5,0.2828,145,0.1655,f5_mosaic_s240_steer_mid_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_083816/g0006r05_083816.spec.json
-g0006r05_043486,20,5,0.3533,150,0.1844,f5_mosaic_s240_steer_mid_knAF,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_043486/g0006r05_043486.spec.json
+g0006r05_043486,15,5,0.3533,150,0.1844,f5_mosaic_s240_steer_mid_knAF,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_043486/g0006r05_043486.spec.json
 g0006r05_043502,20,5,0.2168,143,0.1915,f5_mosaic_s240_steer_mid_knAF,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_043502/g0006r05_043502.spec.json
 g0006r05_052970,20,5,0.4821,168,0.3247,f5_mosaic_s240_steer_mid_knAF,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_052970/g0006r05_052970.spec.json
 g0006r04_076162,20,5,0.3377,154,0.1203,f5_mosaic_s240_steer_mid_knFA,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r04_076162/g0006r04_076162.spec.json
@@ -2932,7 +2932,7 @@ g0006r05_084169,10,5,0.1143,140,0.1714,f5_uniform_s240_curl_large_kn1dof,debug_o
 g0005r05_064235,10,5,0.2158,139,0.1931,f5_uniform_s240_curl_mid_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_064235/g0005r05_064235.spec.json
 g0006r04_025866,10,5,0.2886,149,0.2587,f5_uniform_s240_curl_mid_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r04_025866/g0006r04_025866.spec.json
 g0006r05_011094,10,5,0.2759,145,0.2308,f5_uniform_s240_curl_mid_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_011094/g0006r05_011094.spec.json
-g0006r05_025755,10,5,0.3576,151,0.2183,f5_uniform_s240_curl_mid_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_025755/g0006r05_025755.spec.json
+g0006r05_025755,8,2,0.3576,151,0.2183,f5_uniform_s240_curl_mid_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_025755/g0006r05_025755.spec.json
 g0005r05_057152,10,5,0.0076,131,0.0155,f5_uniform_s240_curl_tiny_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_057152/g0005r05_057152.spec.json
 g0006r04_029364,10,5,0.2671,146,0.1773,f5_uniform_s240_curl_tiny_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r04_029364/g0006r04_029364.spec.json
 g0006r05_029175,10,5,0.3423,149,0.2695,f5_uniform_s240_curl_tiny_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_029175/g0006r05_029175.spec.json
@@ -3808,7 +3808,7 @@ g0006r05_014669,18,6,0.0,128,0.0077,f6_uniform_s120_balanced_tiny_knAF,debug_out
 f6_uniform_s120_balanced_tiny_knFA_06,18,6,0.0234,128,0.0,f6_uniform_s120_balanced_tiny_knFA,debug_outputs/coevolve/v15/seeds_evo/hands/f6_uniform_s120_balanced_tiny_knFA_06/f6_uniform_s120_balanced_tiny_knFA_06.spec.json
 g0006r04_053729,18,6,0.4286,161,0.2603,f6_uniform_s120_balanced_tiny_knFA,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r04_053729/g0006r04_053729.spec.json
 g0006r05_022656,18,6,0.0543,129,0.0896,f6_uniform_s120_balanced_tiny_knFA,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_022656/g0006r05_022656.spec.json
-g0006r05_053351,18,6,0.3775,151,0.1831,f6_uniform_s120_balanced_tiny_knFA,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_053351/g0006r05_053351.spec.json
+g0006r05_053351,16,4,0.3775,151,0.1831,f6_uniform_s120_balanced_tiny_knFA,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_053351/g0006r05_053351.spec.json
 g0005r05_014711,24,6,0.0154,130,0.0746,f6_uniform_s120_curl_large_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_014711/g0005r05_014711.spec.json
 g0006r05_020842,24,6,0.2378,143,0.2,f6_uniform_s120_curl_large_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_020842/g0006r05_020842.spec.json
 g0006r05_020853,24,6,0.1343,134,0.1556,f6_uniform_s120_curl_large_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_020853/g0006r05_020853.spec.json
@@ -4045,7 +4045,7 @@ g0006r05_013298,18,6,0.0,127,0.0,f6_uniform_s60_balanced_tiny_knAF,debug_outputs
 g0006r05_013316,18,6,0.0,127,0.0,f6_uniform_s60_balanced_tiny_knAF,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_013316/g0006r05_013316.spec.json
 g0006r05_013375,18,6,0.0,129,0.0077,f6_uniform_s60_balanced_tiny_knAF,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_013375/g0006r05_013375.spec.json
 g0005r05_051496,18,6,0.2238,143,0.084,f6_uniform_s60_balanced_tiny_knFA,debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_051496/g0005r05_051496.spec.json
-g0006r04_045757,18,6,0.2817,142,0.0827,f6_uniform_s60_balanced_tiny_knFA,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r04_045757/g0006r04_045757.spec.json
+g0006r04_045757,16,4,0.2817,142,0.0827,f6_uniform_s60_balanced_tiny_knFA,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r04_045757/g0006r04_045757.spec.json
 g0006r05_045346,18,6,0.2143,140,0.1194,f6_uniform_s60_balanced_tiny_knFA,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_045346/g0006r05_045346.spec.json
 g0006r05_045352,18,6,0.2482,141,0.0909,f6_uniform_s60_balanced_tiny_knFA,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_045352/g0006r05_045352.spec.json
 f6_uniform_s60_curl_large_kn1dof_04,24,6,0.0154,130,0.0,f6_uniform_s60_curl_large_kn1dof,debug_outputs/coevolve/v15/seeds_evo/hands/f6_uniform_s60_curl_large_kn1dof_04/f6_uniform_s60_curl_large_kn1dof_04.spec.json
@@ -4058,7 +4058,7 @@ g0006r05_094497,24,6,0.0,127,0.0,f6_uniform_s60_curl_mid_kn1dof,debug_outputs/co
 g0006r05_094545,24,6,0.0078,129,0.0077,f6_uniform_s60_curl_mid_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_094545/g0006r05_094545.spec.json
 g0001r01_086654,12,6,0.0,127,0.0,f6_uniform_s60_curl_tiny_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0001r01_086654/g0001r01_086654.spec.json
 g0006r05_027877,18,6,0.0,130,0.0,f6_uniform_s60_curl_tiny_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_027877/g0006r05_027877.spec.json
-g0006r05_027895,18,6,0.0078,129,0.0,f6_uniform_s60_curl_tiny_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_027895/g0006r05_027895.spec.json
+g0006r05_027895,11,3,0.0078,129,0.0,f6_uniform_s60_curl_tiny_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_027895/g0006r05_027895.spec.json
 g0006r05_027913,18,6,0.0,128,0.0,f6_uniform_s60_curl_tiny_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_027913/g0006r05_027913.spec.json
 g0006r05_000096,24,6,0.0,128,0.0,f6_uniform_s60_steer_large_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_000096/g0006r05_000096.spec.json
 g0006r05_000107,24,6,0.0,130,0.0,f6_uniform_s60_steer_large_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0006r05_000107/g0006r05_000107.spec.json

@@ -1,0 +1,7 @@
+NVIDIA RTX 6000 Ada Generation
+[blender] frame 0/248: 1.81 s
+[blender] frame 50/248: 0.76 s
+[blender] frame 100/248: 0.76 s
+[blender] frame 150/248: 0.76 s
+[blender] frame 200/248: 0.76 s
+[blender] 248 frames, 0.857 s/frame (first 1.81 s, build 9 s) -> experiments/04dec_zero_shot_videos/frames_clip_nogoal/shadow_gen23_ep058_9goals

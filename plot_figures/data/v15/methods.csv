@@ -1,5 +1,5 @@
 method,label,run_dir,generations_trained,last_generation,selection
-ours_map_elites,Ours (MAP-Elites),debug_outputs/coevolve/v15/evo_xsec,26,25,"MAP-Elites over the v15 evolutionary niches, ranked by goals/episode (fitness); K=5 search rounds"
+ours_map_elites,Ours (MAP-Elites),debug_outputs/coevolve/v15/evo_xsec,29,28,"MAP-Elites over the v15 evolutionary niches, ranked by goals/episode (fitness); K=5 search rounds"
 no_evolution,No evolution (House of Dextra-style),debug_outputs/coevolve/v15/noevo_xsec,20,19,"the same 4,096 gen-0 designs every generation; only the shared policy keeps training"
 no_map_elites_greedy,No MAP-Elites (greedy),debug_outputs/coevolve/v15/noniche_greedy,20,19,the top designs by goals/episode regardless of niche (no diversity maintenance)
-learning_progress,"MAP-Elites ranked by learning progress (ablation, out of the paper)",debug_outputs/coevolve/v15/evo_xsec_lp,24,23,"MAP-Elites as ours, but ranked by the change in goals/episode within the generation"
+learning_progress,"MAP-Elites ranked by learning progress (ablation, out of the paper)",debug_outputs/coevolve/v15/evo_xsec_lp,27,26,"MAP-Elites as ours, but ranked by the change in goals/episode within the generation"

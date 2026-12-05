@@ -1,0 +1,4 @@
+NVIDIA RTX 6000 Ada Generation
+[blender] frame 0/377: 1.69 s
+[blender] frame 50/377: 0.73 s
+[2026-12-04T21:51:28.291] error: *** JOB 584052 ON portal-compute-04 CANCELLED AT 2026-12-04T21:51:28 DUE to SIGNAL Terminated ***

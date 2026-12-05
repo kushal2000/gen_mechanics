@@ -331,7 +331,7 @@ g0006r05_000429,15,4,1.0174,172,0.9034,f4_modular_s240_balanced_mid_knFA,debug_o
 g0006r05_000430,15,4,1.0233,172,0.9681,f4_modular_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000430/g0006r05_000430.spec.json
 g0006r05_000431,15,4,1.0471,170,0.9709,f4_modular_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000431/g0006r05_000431.spec.json
 g0006r05_000436,15,4,1.0052,193,0.9196,f4_modular_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000436/g0006r05_000436.spec.json
-g0006r05_000463,15,4,1.0246,203,0.964,f4_modular_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000463/g0006r05_000463.spec.json
+g0006r05_000463,20,5,1.0246,203,0.964,f4_modular_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000463/g0006r05_000463.spec.json
 g0006r05_000491,15,4,1.0294,170,0.9774,f4_modular_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000491/g0006r05_000491.spec.json
 g0006r05_000496,14,4,0.9898,197,0.7208,f4_modular_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000496/g0006r05_000496.spec.json
 g0006r05_000497,15,4,1.0054,186,0.9341,f4_modular_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000497/g0006r05_000497.spec.json
@@ -1087,7 +1087,7 @@ g0006r05_002009,14,4,0.9563,183,0.8235,f4_modular_s240_balanced_tiny_knFA,debug_
 g0006r05_002028,14,4,0.9707,205,0.7172,f4_modular_s240_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_002028/g0006r05_002028.spec.json
 g0006r05_002058,15,4,1.0209,191,0.9732,f4_modular_s240_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_002058/g0006r05_002058.spec.json
 g0006r05_002074,15,4,1.0105,191,0.9894,f4_modular_s240_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_002074/g0006r05_002074.spec.json
-g0006r05_002165,14,4,0.9628,188,0.8441,f4_modular_s240_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_002165/g0006r05_002165.spec.json
+g0006r05_002165,16,4,0.9628,188,0.8441,f4_modular_s240_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_002165/g0006r05_002165.spec.json
 g0006r05_002171,14,4,0.9731,186,0.7134,f4_modular_s240_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_002171/g0006r05_002171.spec.json
 g0006r05_002218,14,4,1.0324,216,0.8166,f4_modular_s240_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_002218/g0006r05_002218.spec.json
 g0006r05_002219,14,4,1.0,220,0.8505,f4_modular_s240_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_002219/g0006r05_002219.spec.json
@@ -1483,7 +1483,7 @@ g0006r05_000147,15,4,0.9789,190,0.9596,f4_modular_s360_balanced_mid_knFA,debug_o
 g0006r05_000202,15,4,0.9701,201,0.9948,f4_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000202/g0006r05_000202.spec.json
 g0006r05_000210,15,4,1.0219,183,0.9412,f4_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000210/g0006r05_000210.spec.json
 g0006r05_000244,15,4,0.9667,180,0.9538,f4_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000244/g0006r05_000244.spec.json
-g0006r05_000246,15,4,0.9641,195,0.908,f4_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000246/g0006r05_000246.spec.json
+g0006r05_000246,20,5,0.9641,195,0.908,f4_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000246/g0006r05_000246.spec.json
 g0006r05_000252,8,4,0.9851,202,0.9701,f4_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000252/g0006r05_000252.spec.json
 g0006r05_000254,15,4,1.0412,194,0.9786,f4_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000254/g0006r05_000254.spec.json
 g0006r05_000287,15,4,1.0,213,0.9762,f4_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000287/g0006r05_000287.spec.json
@@ -1633,7 +1633,7 @@ g0006r05_005397,15,4,1.0249,201,0.9541,f4_modular_s360_balanced_mid_knFA,debug_o
 g0006r05_005493,15,4,1.0263,190,1.024,f4_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_005493/g0006r05_005493.spec.json
 g0006r05_005495,15,4,0.9774,177,0.9861,f4_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_005495/g0006r05_005495.spec.json
 g0006r05_005598,15,4,1.0663,166,0.963,f4_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_005598/g0006r05_005598.spec.json
-g0006r05_005605,15,4,1.0,171,0.9943,f4_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_005605/g0006r05_005605.spec.json
+g0006r05_005605,16,4,1.0,171,0.9943,f4_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_005605/g0006r05_005605.spec.json
 g0006r05_006061,15,4,0.9515,206,0.9375,f4_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_006061/g0006r05_006061.spec.json
 g0006r05_006136,14,4,0.9798,248,0.755,f4_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_006136/g0006r05_006136.spec.json
 g0006r05_006435,8,2,1.0146,205,0.8247,f4_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_006435/g0006r05_006435.spec.json
@@ -1807,7 +1807,7 @@ g0006r05_004361,15,4,1.0111,180,0.9455,f4_modular_s360_balanced_tiny_knFA,debug_
 g0006r05_004601,15,4,1.0124,241,0.9838,f4_modular_s360_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_004601/g0006r05_004601.spec.json
 g0006r05_004609,15,4,1.0093,214,0.962,f4_modular_s360_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_004609/g0006r05_004609.spec.json
 g0006r05_004654,15,4,1.0056,180,1.0,f4_modular_s360_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_004654/g0006r05_004654.spec.json
-g0006r05_004693,14,4,0.9912,228,0.8436,f4_modular_s360_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_004693/g0006r05_004693.spec.json
+g0006r05_004693,16,4,0.9912,228,0.8436,f4_modular_s360_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_004693/g0006r05_004693.spec.json
 g0006r05_004719,14,4,0.9612,206,0.8066,f4_modular_s360_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_004719/g0006r05_004719.spec.json
 g0006r05_004830,14,4,0.9615,182,0.8443,f4_modular_s360_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_004830/g0006r05_004830.spec.json
 g0006r05_004833,15,4,1.0,170,0.9281,f4_modular_s360_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_004833/g0006r05_004833.spec.json
@@ -1856,7 +1856,7 @@ g0006r05_034734,15,4,1.0104,193,0.9454,f4_modular_s360_balanced_tiny_knFA,debug_
 g0006r05_039254,14,4,0.9619,210,0.785,f4_modular_s360_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_039254/g0006r05_039254.spec.json
 g0006r05_049227,14,4,0.9685,222,0.8154,f4_modular_s360_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_049227/g0006r05_049227.spec.json
 g0006r05_051899,14,4,1.0149,201,0.8818,f4_modular_s360_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_051899/g0006r05_051899.spec.json
-g0006r05_058551,15,4,1.0,228,1.0037,f4_modular_s360_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_058551/g0006r05_058551.spec.json
+g0006r05_058551,20,5,1.0,228,1.0037,f4_modular_s360_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_058551/g0006r05_058551.spec.json
 g0006r05_078926,14,4,0.9535,215,0.7796,f4_modular_s360_balanced_tiny_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_078926/g0006r05_078926.spec.json
 g0006r03_000093,15,4,1.0456,241,0.9962,f4_mosaic_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r03_000093/g0006r03_000093.spec.json
 g0006r03_007856,15,4,0.974,192,0.886,f4_mosaic_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r03_007856/g0006r03_007856.spec.json
@@ -1929,7 +1929,7 @@ g0006r05_000193,15,4,0.984,188,0.9844,f4_mosaic_s240_balanced_mid_knFA,debug_out
 g0006r05_000197,16,4,0.9322,177,0.8834,f4_mosaic_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000197/g0006r05_000197.spec.json
 g0006r05_000199,15,4,0.9497,199,0.956,f4_mosaic_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000199/g0006r05_000199.spec.json
 g0006r05_000201,15,4,1.0,180,0.9471,f4_mosaic_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000201/g0006r05_000201.spec.json
-g0006r05_000352,15,4,0.3214,140,0.1481,f4_mosaic_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000352/g0006r05_000352.spec.json
+g0006r05_000352,24,6,0.3214,140,0.1481,f4_mosaic_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000352/g0006r05_000352.spec.json
 g0006r05_000359,15,4,0.3311,151,0.0465,f4_mosaic_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000359/g0006r05_000359.spec.json
 g0006r05_000366,15,4,0.2553,141,0.0465,f4_mosaic_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000366/g0006r05_000366.spec.json
 g0006r05_000499,15,4,1.05,200,0.981,f4_mosaic_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_000499/g0006r05_000499.spec.json
@@ -2882,7 +2882,7 @@ g0006r05_017749,19,5,1.0114,175,0.9351,f5_modular_s240_balanced_mid_knFA,debug_o
 g0006r05_018085,19,5,0.4138,145,0.3904,f5_modular_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_018085/g0006r05_018085.spec.json
 g0006r05_018150,19,5,0.8118,186,0.7366,f5_modular_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_018150/g0006r05_018150.spec.json
 g0006r05_018190,19,5,0.9753,162,0.8563,f5_modular_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_018190/g0006r05_018190.spec.json
-g0006r05_018625,19,5,0.5159,157,0.472,f5_modular_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_018625/g0006r05_018625.spec.json
+g0006r05_018625,8,2,0.5159,157,0.472,f5_modular_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_018625/g0006r05_018625.spec.json
 g0006r05_020087,19,5,0.8387,186,0.7857,f5_modular_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_020087/g0006r05_020087.spec.json
 g0006r05_020840,19,5,0.9188,197,0.8226,f5_modular_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_020840/g0006r05_020840.spec.json
 g0006r05_020911,18,5,0.8698,192,0.5139,f5_modular_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_020911/g0006r05_020911.spec.json
@@ -3847,7 +3847,7 @@ g0006r05_003226,23,6,0.8521,169,0.6774,f6_modular_s360_balanced_mid_knFA,debug_o
 g0006r05_003227,23,6,0.7771,166,0.6732,f6_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_003227/g0006r05_003227.spec.json
 g0006r05_003228,23,6,0.8382,173,0.6964,f6_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_003228/g0006r05_003228.spec.json
 g0006r05_003350,23,6,0.7796,186,0.6273,f6_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_003350/g0006r05_003350.spec.json
-g0006r05_003351,23,6,0.7469,162,0.6728,f6_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_003351/g0006r05_003351.spec.json
+g0006r05_003351,20,5,0.7469,162,0.6728,f6_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_003351/g0006r05_003351.spec.json
 g0006r05_003355,23,6,0.8333,186,0.7151,f6_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_003355/g0006r05_003355.spec.json
 g0006r05_003357,23,6,0.8674,181,0.6337,f6_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_003357/g0006r05_003357.spec.json
 g0006r05_003372,23,6,0.8961,154,0.7358,f6_modular_s360_balanced_mid_knFA,debug_outputs/coevolve/v15/noniche_greedy/hands/g0006r05_003372/g0006r05_003372.spec.json

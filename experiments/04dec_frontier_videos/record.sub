@@ -1,0 +1,14 @@
+#!/bin/bash
+#SBATCH --job-name=FRREC
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=60000
+#SBATCH --partition=portal
+#SBATCH --gres=gpu:1
+#SBATCH --time=02:00:00
+#SBATCH --output=/share/portal/kk837/gen_mechanics/experiments/04dec_frontier_videos/logs/%x-%j.out
+# Record frontier corners (record_frontier.sh) on one GPU.
+#   sbatch --export=ALL,GEN=25,IDS="g0025r05_042584" experiments/04dec_frontier_videos/record.sub
+cd /share/portal/kk837/gen_mechanics
+GEN="${GEN:-25}" IDS="${IDS:-}" experiments/04dec_frontier_videos/record_frontier.sh

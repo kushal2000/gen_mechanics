@@ -1,0 +1,15 @@
+NVIDIA RTX 6000 Ada Generation
+[blender] frame 0/613: 1.68 s
+[blender] frame 50/613: 0.70 s
+[blender] frame 100/613: 0.70 s
+[blender] frame 150/613: 0.69 s
+[blender] frame 200/613: 0.71 s
+[blender] frame 250/613: 0.72 s
+[blender] frame 300/613: 0.69 s
+[blender] frame 350/613: 0.73 s
+[blender] frame 400/613: 0.69 s
+[blender] frame 450/613: 0.69 s
+[blender] frame 500/613: 0.73 s
+[blender] frame 550/613: 1.27 s
+[blender] frame 600/613: 0.69 s
+[blender] 613 frames, 0.711 s/frame (first 1.68 s, build 13 s) -> experiments/04dec_zero_shot_videos/frames_nogoal/sharpa_gen23_ep061_18goals

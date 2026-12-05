@@ -34,11 +34,15 @@ API
       table: "tslot" = black anodised aluminium T-slot plate (the reference look), "matte" = warm grey bench top,
       "studio" = seamless curved paper sweep, "shadow" = invisible shadow catcher (use with background="transparent"),
       "none". The table top sits at z = table_z. background "hdri_blur" shows a softened HDRI behind the scene.
-  add_urdf(urdf_path, colours="vendor"|"jointkind"|"single", name=None, q=None, base_pose=None, axles=None,
+  add_urdf(urdf_path, colours="vendor"|"jointkind"|"paper"|"single", name=None, q=None, base_pose=None, axles=None,
            single_colour="#D9D6CF", palette=None) -> Robot
       colours="vendor": URDF <material> rgba first, then the mesh's own .mtl / .dae material colours, else a neutral
       grey. "jointkind": grammar look (flexion blue, abduction red, roll green links on an anodised palm, dark axles
       at the joints; links coloured by the joint that moves them, kinds by descriptors_v3.joint_kinds' rule).
+      "paper" (added 4 Dec evening): the palette of the paper's new figures (Vatsal's Fig. 1 insets / Fig. 3),
+      same kind rule, matte plastics: flexion links charcoal #3A3A46, abduction vermillion #D55E00, roll bluish
+      green #009E73, fingertip links (every non-palm link with no moving joint below it: the grammar's tip caps, a
+      vendor hand's distal link) gold #F6C636, palm light grey #9E9EA3, black axle caps. Edit PAPER_HEX to change.
       Poses the robot at joint positions q (dict joint -> rad, default 0) with the root at base_pose (4x4, default I).
   Robot.links            {link name: Blender Empty}; meshes are parented to these
   Robot.objects          {link name: [mesh objects]}
@@ -83,6 +87,9 @@ HDRI_DIR = ASSETS / "hdri"
 KIND_HEX = {"flex": "#2E63B8", "abd": "#C8402F", "roll": "#3E9461", None: "#A9A9AE"}
 PALM_HEX = "#9C9EA3"          # bead-blasted anodised aluminium
 AXLE_HEX = "#1F2124"          # black anodised
+# colours="paper": the paper figures' grammar palette (Okabe-Ito vermillion / bluish green + charcoal, gold tips)
+PAPER_HEX = {"flex": "#3A3A46", "abd": "#D55E00", "roll": "#009E73", "tip": "#F6C636", "palm": "#9E9EA3",
+             None: "#3A3A46"}
 VENDOR_FALLBACK_HEX = "#B8B8BC"
 _LAST_ROBOT = [None]
 
@@ -480,9 +487,18 @@ def add_urdf(urdf_path, colours="vendor", name=None, q=None, base_pose=None, axl
     """Load a URDF as posable PBR objects (see the module docstring)."""
     bpy = _bpy(); kin = Hand(urdf_path); pre = (name or kin.name) + ":"
     pal = dict(KIND_HEX, **(palette or {}))
-    axles = (colours == "jointkind") if axles is None else axles
+    axles = (colours in ("jointkind", "paper")) if axles is None else axles
     palm_m = pbr("palm", PALM_HEX, "metal", rough=0.42)
     kind_m = {k: pbr(f"kind_{k}", h, "plastic") for k, h in pal.items()}
+    if colours == "paper":                                  # matte plastics; tip links override their joint kind
+        pp = dict(PAPER_HEX, **(palette or {}))
+        palm_m = pbr("paper_palm", pp["palm"], "plastic", rough=0.6)
+        kind_m = {k: pbr(f"paper_{k}", pp[k], "plastic", rough=0.55) for k in ("flex", "abd", "roll", None)}
+        kind_m["tip"] = pbr("paper_tip", pp["tip"], "plastic", rough=0.5)
+        mov = set(kin.moving())
+        tips = {l for l in kin.links if l not in kin.palm_links
+                and not any(n in mov for t in kin.subtree(l) for n in kin.children.get(t, []))}
+        kin.link_kind_paper = {l: ("tip" if l in tips else kin.link_kind.get(l)) for l in kin.links}
     axle_m = pbr("axle", AXLE_HEX, "metal", rough=0.3)
     links, objects = {}, {}
     for l, vis in kin.links.items():
@@ -520,6 +536,8 @@ def add_urdf(urdf_path, colours="vendor", name=None, q=None, base_pose=None, axl
 def _choose_mat(colours, link, kin, urdf_rgba, mesh_rgba, palm_m, kind_m, single):
     if colours == "jointkind":
         return palm_m if link in kin.palm_links else kind_m[kin.link_kind.get(link)]
+    if colours == "paper":
+        return palm_m if link in kin.palm_links else kind_m[kin.link_kind_paper.get(link)]
     if colours == "single":
         return pbr("single", single, "plastic")
     rgba = urdf_rgba if urdf_rgba is not None else mesh_rgba

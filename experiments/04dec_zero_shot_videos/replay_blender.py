@@ -51,6 +51,8 @@ class Replay:
         self.Z = Z; self.meta = json.loads(str(Z["meta"]))
         self.name = self.meta["name"]
         self.urdf = hand_urdf or HERE / "render_urdfs" / f"{self.name}.urdf"
+        if hand_urdf is None and not self.urdf.exists():         # a grammar design: its own URDF (meta["urdf"])
+            self.urdf = REPO / self.meta["urdf"]
         self.kin = bl.Hand(self.urdf)
         self.bodies = [str(b) for b in Z["body_names"]]
         self.joints = [str(j) for j in Z["joint_names"]]
@@ -79,6 +81,7 @@ def main() -> None:
     ap.add_argument("--start", type=float, default=0.0); ap.add_argument("--end", type=float, default=1e9)
     ap.add_argument("--frames", default=None, help="comma list of output-frame indices (stills only)")
     ap.add_argument("--table-size", default="sim", help="table top x,y (m); 'sim' = the recorded env table (0.8 x 0.8)")
+    ap.add_argument("--no-goal", action="store_true", help="hide the goal ghost (same camera: the fit ignores it)")
     ap.add_argument("--no-floor", action="store_true", help="no floor at z = 0 under the table (the sim's ground plane)")
     ap.add_argument("--fit-margin", type=float, default=0.06,
                     help="world view: margin kept free around the hand + pen extent (fraction of the half-frame)")
@@ -101,9 +104,16 @@ def main() -> None:
     ap.add_argument("--fig1-lens", type=float, default=38.0,
                     help="fig1 views: 16:9 lens giving the Fig. 1 tiles' framing (matched by eye, fig1_angle_match.png)")
     ap.add_argument("--skip-existing", action="store_true")
+    ap.add_argument("--urdf", default=None, help="hand URDF (default render_urdfs/<name>.urdf, else the npz's own)")
+    ap.add_argument("--colours", default=None, choices=("vendor", "jointkind", "paper", "single"),
+                    help="default: vendor for render_urdfs/ hands, jointkind (the grammar look) otherwise")
+    ap.add_argument("--look", default=None, help="AgX look (default blender_look's 'AgX - Medium High Contrast')")
+    ap.add_argument("--exposure", type=float, default=0.0)
+    ap.add_argument("--pen-hex", default=PEN_HEX, help=f"pen colour (default the sim's {PEN_HEX})")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    rp = Replay(Path(a.npz)); Z = rp.Z
+    rp = Replay(Path(a.npz), Path(a.urdf) if a.urdf else None); Z = rp.Z
+    colours = a.colours or ("vendor" if rp.urdf.parent == HERE / "render_urdfs" else "jointkind")
     T = len(Z["t"]); stride = max(1, int(round(1.0 / (a.fps * rp.dt))))
     steps = [s for s in range(0, T, stride) if a.start <= s * rp.dt < a.end]
     top = float(Z["table_top"])
@@ -112,18 +122,22 @@ def main() -> None:
     bl.setup_scene(preset=a.preset, resolution=(W, H), table=a.table, table_z=top, hdri=a.hdri,
                    table_size=(tuple(float(v) for v in Z["table_size"][:2]) if a.table_size == "sim"
                                else tuple(float(v) for v in a.table_size.split(","))),
-                   light_target=(0, 0, top + 0.08), samples=a.samples)
+                   light_target=(0, 0, top + 0.08), samples=a.samples,
+                   **({"look": a.look} if a.look else {}), exposure=a.exposure)
     if not a.no_floor:                    # the sim's ground plane: a warm grey studio floor at z = 0, far under the table
         V = np.array([[-6, -6, 0], [6, -6, 0], [6, 6, 0], [-6, 6, 0]], float)
         bl._mesh_obj("floor", V, [[0, 1, 2, 3]], bl.pbr("floor", "#5E5A56", "rubber", rough=0.8))
-    hand = bl.add_urdf(rp.urdf, colours="vendor")
+    hand = bl.add_urdf(rp.urdf, colours=colours)
     L, D = float(Z["pen_length"]), float(Z["pen_diameter"])
     if str(Z["pen_shape"]) == "capsule":
         pen = bl.add_pen(length=L - D, radius=D / 2, colour=PEN_HEX, cap_colour=PEN_HEX)
         goal = bl.add_goal_marker(length=L - D, radius=D / 2, style="ghost", colour=GOAL_HEX)
     else:
-        pen = box_obj("pen", (L, D, D), PEN_HEX)
+        pen = box_obj("pen", (L, D, D), a.pen_hex)
         goal = box_obj("goal", (L, D, D), GOAL_HEX, alpha=0.35, shadow=False, rough=0.25)
+    if a.no_goal:                        # user, 4 Dec: a version with no goal ghost (hand, pen, table, scene only)
+        for ob in [o for g_ in (goal if isinstance(goal, (list, tuple)) else [goal]) for o in [g_, *g_.children_recursive]]:
+            ob.hide_render = True; ob.hide_viewport = True
     if a.view == "fig1_hand":            # the Fig. 1 offset's elevation and distance, its azimuth from the hand's frame
         spec = json.loads((REPO / rp.meta["hand"]).read_text())
         tips = [t for t in spec["fingertip_body_names"] if t in rp.kin.links]

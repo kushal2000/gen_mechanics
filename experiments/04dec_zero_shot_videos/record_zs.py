@@ -46,13 +46,21 @@ def main() -> None:
     ap.add_argument("--deterministic", action="store_true",
                     help="the policy mean (zero_shot_multi.py --deterministic): the videos' setting since 4 Dec (smoother); "
                          "the paper's numbers stay sampled")
+    ap.add_argument("--env", default="base", choices=("base", "allfingers"),
+                    help="allfingers: the v12+ training env (all-fingers gate, ALLF_* from the run's config.json) -- the "
+                         "in-distribution setting for the run's own designs (frontier videos, 4 Dec); base: the zero-shot "
+                         "transfer setting (gate off)")
+    ap.add_argument("--out-root", default=str(HERE / "replays"), help="replays go to <out-root>/<name>_gen<G>/")
+    ap.add_argument("--first-only", action="store_true",
+                    help="count only each env's FIRST episode and stop once every env has finished one (an unbiased "
+                         "sample: --episodes is then ignored, the sample is --envs episodes)")
     a = ap.parse_args()
     sys.path.insert(0, str(REPO))
     run = (REPO / a.run).resolve()
     S = json.loads((run / "state.json").read_text())
     tr = Path(S["train_runs"][str(a.gen)]); tr = tr if tr.is_absolute() else REPO / tr
     hyd = tr / ".hydra/config.yaml" if (tr / ".hydra/config.yaml").exists() else tr / "rank_0/.hydra/config.yaml"
-    out = HERE / "replays" / f"{a.name}_gen{a.gen}"
+    out = Path(a.out_root) / f"{a.name}_gen{a.gen}"
     out.mkdir(parents=True, exist_ok=True)
 
     from isaaclab.app import AppLauncher
@@ -64,6 +72,12 @@ def main() -> None:
     import isaacsimenvs  # noqa: F401
     from coevolution.eval.rl_player import RlPlayer
     from isaacsimenvs.inhand_olympics.env import InHandOlympicsEnv
+    if a.env == "allfingers":
+        C = json.loads((run / "config.json").read_text())
+        os.environ.update(ALLF_ON=str(C.get("allf_on", 1)), ALLF_DIST=str(C.get("allf_dist", 0.02)),
+                          ALLF_WINDOW=str(C.get("allf_window", 1.0)), ALLF_GUIDE="0")
+        sys.path.insert(0, str(REPO / "experiments/28nov_all_fingers"))
+        from allfingers_env import AllFingersOlympicsEnv as InHandOlympicsEnv  # noqa: F811
     from isaacsimenvs.inhand_olympics.env_cfg import InHandOlympicsEnvCfg
 
     ref = f"multi:finger:{a.hand}"
@@ -100,7 +114,8 @@ def main() -> None:
                           env.successes.float()[:, None]], 1).detach().cpu()
     rec = [snap()]
     start, eps, step, t0 = [0] * N, [], 0, time.time()
-    while len(eps) < a.episodes and step < a.max_steps:
+    seen = [False] * N
+    while ((not all(seen)) if a.first_only else len(eps) < a.episodes) and step < a.max_steps:
         with torch.no_grad():
             act = player.get_normalized_action(obs["policy"], deterministic_actions=a.deterministic)
         obs, _, term, trunc, extras = env.step(act); step += 1
@@ -109,6 +124,9 @@ def main() -> None:
         if done:
             fin = extras["episode_final"]
             for i in done:
+                if a.first_only and seen[i]:
+                    start[i] = step; continue
+                seen[i] = True
                 g = int(float(fin["successes"][i])); why = next((r for r in REASONS if bool(fin[f"done_{r}"][i])), "?")
                 eps.append({"id": len(eps), "env": i, "first": start[i], "last": step - 1, "goals": g, "ended": why,
                             "seconds": round((step - start[i]) * float(env.step_dt), 2)})
@@ -145,7 +163,8 @@ def main() -> None:
             pen_diameter=pen.diameter, meta=json.dumps(meta))
         e["npz"] = fn.name
         print(f"[rec] saved {fn.name} ({e['seconds']} s, ended {e['ended']})", flush=True)
-    summ = {"hand": a.hand, "name": a.name, "generation": a.gen, "seed": a.seed, "deterministic": a.deterministic, "envs": N, "episodes": len(eps),
+    summ = {"hand": a.hand, "name": a.name, "generation": a.gen, "seed": a.seed, "deterministic": a.deterministic, "envs": N, "env": a.env,
+            "first_only": a.first_only, "episodes": len(eps),
             "goals_per_episode": round(float(goals.mean()), 3), "share_with_goal": round(float((goals > 0).mean()), 3),
             "goal_histogram": {int(k): int((goals == k).sum()) for k in np.unique(goals)},
             "chosen": chosen, "all_episodes": eps}

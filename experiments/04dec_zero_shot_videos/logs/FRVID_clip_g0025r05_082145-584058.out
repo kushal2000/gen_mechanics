@@ -1,0 +1,6 @@
+NVIDIA RTX A6000
+[blender] frame 0/434: 5.76 s
+[blender] frame 50/434: 1.27 s
+[blender] frame 100/434: 1.29 s
+[blender] frame 150/434: 1.28 s
+[2026-12-04T21:51:28.292] error: *** JOB 584058 ON portal-compute-01 CANCELLED AT 2026-12-04T21:51:28 DUE to SIGNAL Terminated ***

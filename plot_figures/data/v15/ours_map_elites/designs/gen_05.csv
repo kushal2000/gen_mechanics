@@ -1621,7 +1621,7 @@ g0005r05_019711,13,4,0.1128,133,0.0,f4_mosaic_s240_balanced_mid_kn1dof,debug_out
 g0005r05_032970,13,4,0.0977,133,0.0079,f4_mosaic_s240_balanced_mid_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_032970/g0005r05_032970.spec.json
 g0005r05_032992,13,4,0.0597,134,0.0157,f4_mosaic_s240_balanced_mid_kn1dof,debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_032992/g0005r05_032992.spec.json
 f4_mosaic_s240_balanced_mid_knAF_03,14,4,0.0,128,0.0078,f4_mosaic_s240_balanced_mid_knAF,debug_outputs/coevolve/v15/seeds_evo/hands/f4_mosaic_s240_balanced_mid_knAF_03/f4_mosaic_s240_balanced_mid_knAF_03.spec.json
-g0005r05_067277,16,4,0.1212,132,0.0312,f4_mosaic_s240_balanced_mid_knAF,debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_067277/g0005r05_067277.spec.json
+g0005r05_067277,20,5,0.1212,132,0.0312,f4_mosaic_s240_balanced_mid_knAF,debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_067277/g0005r05_067277.spec.json
 g0005r05_067286,16,4,0.1128,133,0.0462,f4_mosaic_s240_balanced_mid_knAF,debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_067286/g0005r05_067286.spec.json
 g0005r05_067310,16,4,0.0741,135,0.0385,f4_mosaic_s240_balanced_mid_knAF,debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_067310/g0005r05_067310.spec.json
 g0005r05_006049,16,4,0.1655,139,0.0909,f4_mosaic_s240_balanced_mid_knFA,debug_outputs/coevolve/v15/evo_xsec/hands/g0005r05_006049/g0005r05_006049.spec.json

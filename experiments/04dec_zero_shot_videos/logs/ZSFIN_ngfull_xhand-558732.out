@@ -1,0 +1,13 @@
+NVIDIA RTX 6000 Ada Generation
+[blender] frame 0/543: 1.79 s
+[blender] frame 50/543: 0.80 s
+[blender] frame 100/543: 0.80 s
+[blender] frame 150/543: 0.90 s
+[blender] frame 200/543: 0.95 s
+[blender] frame 250/543: 0.81 s
+[blender] frame 300/543: 0.89 s
+[blender] frame 350/543: 0.79 s
+[blender] frame 400/543: 0.78 s
+[blender] frame 450/543: 0.87 s
+[blender] frame 500/543: 1.20 s
+[blender] 543 frames, 0.848 s/frame (first 1.79 s, build 9 s) -> experiments/04dec_zero_shot_videos/frames_nogoal/xhand_gen23_ep046_2goals

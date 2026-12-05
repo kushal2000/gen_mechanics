@@ -1,0 +1,8 @@
+NVIDIA RTX 6000 Ada Generation
+[blender] frame 0/263: 1.74 s
+[blender] frame 50/263: 0.72 s
+[blender] frame 100/263: 0.76 s
+[blender] frame 150/263: 0.73 s
+[blender] frame 200/263: 0.73 s
+[blender] frame 250/263: 0.73 s
+[blender] 263 frames, 0.742 s/frame (first 1.74 s, build 3 s) -> experiments/04dec_zero_shot_videos/frames_clip_nogoal/dex3_gen25_ep127_2goals
