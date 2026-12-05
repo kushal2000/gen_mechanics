@@ -10,7 +10,15 @@
   "still": "stills/g0025r04_096698_gen25_still.png",
   "still_t_s": 3.4,
   "clip_frames": "experiments/04dec_zero_shot_videos/frames_frontier_clip/g0025r04_096698_gen25_ep042_3goals",
-  "s_per_frame_clip": 0.786
+  "s_per_frame_clip": 0.786,
+  "episode": 42,
+  "goals_in_episode": 3,
+  "episode_s": 9.8,
+  "ended": "dropped",
+  "full": "extended/g0025r04_096698_gen25_ep042_3goals_full.mp4",
+  "npz": "experiments/04dec_zero_shot_videos/replays_frontier/g0025r04_096698_gen25/g0025r04_096698_gen25_ep042_3goals.npz",
+  "frames": "experiments/04dec_zero_shot_videos/frames_frontier/g0025r04_096698_gen25_ep042_3goals",
+  "s_per_frame": 0.765
  },
  {
   "hand": "g0025r05_025386",
@@ -23,7 +31,15 @@
   "still": "stills/g0025r05_025386_gen25_still.png",
   "still_t_s": 2.07,
   "clip_frames": "experiments/04dec_zero_shot_videos/frames_frontier_clip/g0025r05_025386_gen25_ep127_2goals",
-  "s_per_frame_clip": 0.772
+  "s_per_frame_clip": 0.772,
+  "episode": 127,
+  "goals_in_episode": 2,
+  "episode_s": 12.6,
+  "ended": "dropped",
+  "full": "extended/g0025r05_025386_gen25_ep127_2goals_full.mp4",
+  "npz": "experiments/04dec_zero_shot_videos/replays_frontier/g0025r05_025386_gen25/g0025r05_025386_gen25_ep127_2goals.npz",
+  "frames": "experiments/04dec_zero_shot_videos/frames_frontier/g0025r05_025386_gen25_ep127_2goals",
+  "s_per_frame": 0.774
  },
  {
   "hand": "g0024r05_015706",
@@ -36,7 +52,15 @@
   "still": "stills/g0024r05_015706_gen25_still.png",
   "still_t_s": 6.3,
   "clip_frames": "experiments/04dec_zero_shot_videos/frames_frontier_clip/g0024r05_015706_gen25_ep115_16goals",
-  "s_per_frame_clip": 0.812
+  "s_per_frame_clip": 0.812,
+  "episode": 115,
+  "goals_in_episode": 16,
+  "episode_s": 15.0,
+  "ended": "dropped",
+  "full": "extended/g0024r05_015706_gen25_ep115_16goals_full.mp4",
+  "npz": "experiments/04dec_zero_shot_videos/replays_frontier/g0024r05_015706_gen25/g0024r05_015706_gen25_ep115_16goals.npz",
+  "frames": "experiments/04dec_zero_shot_videos/frames_frontier/g0024r05_015706_gen25_ep115_16goals",
+  "s_per_frame": 0.804
  },
  {
   "hand": "g0025r05_077455",
@@ -49,7 +73,15 @@
   "still": "stills/g0025r05_077455_gen25_still.png",
   "still_t_s": 8.03,
   "clip_frames": "experiments/04dec_zero_shot_videos/frames_frontier_clip/g0025r05_077455_gen25_ep127_50goals",
-  "s_per_frame_clip": 0.812
+  "s_per_frame_clip": 0.812,
+  "episode": 127,
+  "goals_in_episode": 50,
+  "episode_s": 38.0,
+  "ended": "max_successes",
+  "full": "extended/g0025r05_077455_gen25_ep127_50goals_full.mp4",
+  "npz": "experiments/04dec_zero_shot_videos/replays_frontier/g0025r05_077455_gen25/g0025r05_077455_gen25_ep127_50goals.npz",
+  "frames": "experiments/04dec_zero_shot_videos/frames_frontier/g0025r05_077455_gen25_ep127_50goals",
+  "s_per_frame": 0.824
  },
  {
   "hand": "g0025r05_053266",
@@ -62,7 +94,15 @@
   "still": "stills/g0025r05_053266_gen25_still.png",
   "still_t_s": 11.0,
   "clip_frames": "experiments/04dec_zero_shot_videos/frames_frontier_clip/g0025r05_053266_gen25_ep127_50goals",
-  "s_per_frame_clip": 0.754
+  "s_per_frame_clip": 0.754,
+  "episode": 127,
+  "goals_in_episode": 50,
+  "episode_s": 30.4,
+  "ended": "max_successes",
+  "full": "extended/g0025r05_053266_gen25_ep127_50goals_full.mp4",
+  "npz": "experiments/04dec_zero_shot_videos/replays_frontier/g0025r05_053266_gen25/g0025r05_053266_gen25_ep127_50goals.npz",
+  "frames": "experiments/04dec_zero_shot_videos/frames_frontier/g0025r05_053266_gen25_ep127_50goals",
+  "s_per_frame": 0.756
  },
  {
   "hand": "g0025r05_082145",
@@ -75,7 +115,15 @@
   "still": "stills/g0025r05_082145_gen25_still.png",
   "still_t_s": 10.07,
   "clip_frames": "experiments/04dec_zero_shot_videos/frames_frontier_clip/g0025r05_082145_gen25_ep127_50goals",
-  "s_per_frame_clip": 0.766
+  "s_per_frame_clip": 0.766,
+  "episode": 127,
+  "goals_in_episode": 50,
+  "episode_s": 27.2,
+  "ended": "max_successes",
+  "full": "extended/g0025r05_082145_gen25_ep127_50goals_full.mp4",
+  "npz": "experiments/04dec_zero_shot_videos/replays_frontier/g0025r05_082145_gen25/g0025r05_082145_gen25_ep127_50goals.npz",
+  "frames": "experiments/04dec_zero_shot_videos/frames_frontier/g0025r05_082145_gen25_ep127_50goals",
+  "s_per_frame": 0.77
  },
  {
   "hand": "g0025r05_042580",
@@ -88,7 +136,15 @@
   "still": "stills/g0025r05_042580_gen25_still.png",
   "still_t_s": 8.23,
   "clip_frames": "experiments/04dec_zero_shot_videos/frames_frontier_clip/g0025r05_042580_gen25_ep127_50goals",
-  "s_per_frame_clip": 0.83
+  "s_per_frame_clip": 0.83,
+  "episode": 127,
+  "goals_in_episode": 50,
+  "episode_s": 23.6,
+  "ended": "max_successes",
+  "full": "extended/g0025r05_042580_gen25_ep127_50goals_full.mp4",
+  "npz": "experiments/04dec_zero_shot_videos/replays_frontier/g0025r05_042580_gen25/g0025r05_042580_gen25_ep127_50goals.npz",
+  "frames": "experiments/04dec_zero_shot_videos/frames_frontier/g0025r05_042580_gen25_ep127_50goals",
+  "s_per_frame": 0.822
  },
  {
   "hand": "g0025r05_042584",
@@ -101,7 +157,15 @@
   "still": "stills/g0025r05_042584_gen25_still.png",
   "still_t_s": 7.13,
   "clip_frames": "experiments/04dec_zero_shot_videos/frames_frontier_clip/g0025r05_042584_gen25_ep127_50goals",
-  "s_per_frame_clip": 0.781
+  "s_per_frame_clip": 0.781,
+  "episode": 127,
+  "goals_in_episode": 50,
+  "episode_s": 22.4,
+  "ended": "max_successes",
+  "full": "extended/g0025r05_042584_gen25_ep127_50goals_full.mp4",
+  "npz": "experiments/04dec_zero_shot_videos/replays_frontier/g0025r05_042584_gen25/g0025r05_042584_gen25_ep127_50goals.npz",
+  "frames": "experiments/04dec_zero_shot_videos/frames_frontier/g0025r05_042584_gen25_ep127_50goals",
+  "s_per_frame": 0.785
  },
  {
   "hand": "g0021r05_096886",
@@ -114,6 +178,14 @@
   "still": "stills/g0021r05_096886_gen25_still.png",
   "still_t_s": 11.0,
   "clip_frames": "experiments/04dec_zero_shot_videos/frames_frontier_clip/g0021r05_096886_gen25_ep127_50goals",
-  "s_per_frame_clip": 1.371
+  "s_per_frame_clip": 1.371,
+  "episode": 127,
+  "goals_in_episode": 50,
+  "episode_s": 26.9,
+  "ended": "max_successes",
+  "full": "extended/g0021r05_096886_gen25_ep127_50goals_full.mp4",
+  "npz": "experiments/04dec_zero_shot_videos/replays_frontier/g0021r05_096886_gen25/g0021r05_096886_gen25_ep127_50goals.npz",
+  "frames": "experiments/04dec_zero_shot_videos/frames_frontier/g0021r05_096886_gen25_ep127_50goals",
+  "s_per_frame": 1.338
  }
 ]

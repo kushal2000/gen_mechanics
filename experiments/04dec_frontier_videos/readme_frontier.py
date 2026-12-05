@@ -72,7 +72,7 @@ the longest). Episodes end at 50 goals (`max_successes`) or when the pen drops.
 
 Materials are matte plastic (roughness 0.5-0.6). The tone mapping is AgX "Punchy", so rendered pixels are not these
 hexes exactly: lit faces come out lighter, shaded faces darker. Code: `blender_look.add_urdf(..., colours="paper",
-palette={"abd": "#F08A24", "tip": "#E8B020", "palm": "#6A6A72"})` over `blender_look.PAPER_HEX`.
+palette={{"abd": "#F08A24", "tip": "#E8B020", "palm": "#6A6A72"}})` over `blender_look.PAPER_HEX`.
 
 ## Designs (simple -> complex)
 
