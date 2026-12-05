@@ -107,6 +107,9 @@ def main() -> None:
     ap.add_argument("--urdf", default=None, help="hand URDF (default render_urdfs/<name>.urdf, else the npz's own)")
     ap.add_argument("--colours", default=None, choices=("vendor", "jointkind", "paper", "single"),
                     help="default: vendor for render_urdfs/ hands, jointkind (the grammar look) otherwise")
+    ap.add_argument("--palette", default="",
+                    help="colours='paper' overrides for the 3D render, e.g. tip=#E0A410,palm=#74747A (lit surfaces "
+                         "read lighter than the figures' flat fills)")
     ap.add_argument("--look", default=None, help="AgX look (default blender_look's 'AgX - Medium High Contrast')")
     ap.add_argument("--exposure", type=float, default=0.0)
     ap.add_argument("--pen-hex", default=PEN_HEX, help=f"pen colour (default the sim's {PEN_HEX})")
@@ -127,7 +130,8 @@ def main() -> None:
     if not a.no_floor:                    # the sim's ground plane: a warm grey studio floor at z = 0, far under the table
         V = np.array([[-6, -6, 0], [6, -6, 0], [6, 6, 0], [-6, 6, 0]], float)
         bl._mesh_obj("floor", V, [[0, 1, 2, 3]], bl.pbr("floor", "#5E5A56", "rubber", rough=0.8))
-    hand = bl.add_urdf(rp.urdf, colours=colours)
+    pal = dict(kv.split("=") for kv in a.palette.replace("+", ",").split(",") if kv) or None   # "+" also separates (sbatch --export splits on commas)
+    hand = bl.add_urdf(rp.urdf, colours=colours, palette=pal)
     L, D = float(Z["pen_length"]), float(Z["pen_diameter"])
     if str(Z["pen_shape"]) == "capsule":
         pen = bl.add_pen(length=L - D, radius=D / 2, colour=PEN_HEX, cap_colour=PEN_HEX)

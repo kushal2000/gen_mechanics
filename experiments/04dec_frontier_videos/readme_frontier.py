@@ -8,7 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; REPO = HERE.parents[1]
 V = REPO / "plot_figures/01_splash/pareto_frontier_insets/videos"
 ap = argparse.ArgumentParser(); ap.add_argument("--gen", type=int, required=True)
-ap.add_argument("--pen", default="#56B4E9"); a = ap.parse_args(); PEN = a.pen
+ap.add_argument("--pen", default="#C40F1E"); a = ap.parse_args(); PEN = a.pen
 picks = {p["hand"]: p for p in json.loads((HERE / f"picks_gen{a.gen}.json").read_text())}
 res = {r["hand"]: r for r in json.loads((V / "picks_resolved.json").read_text())}
 spf = [r[k] for r in res.values() for k in ("s_per_frame", "s_per_frame_clip") if r.get(k)]
@@ -43,16 +43,36 @@ the longest). Episodes end at 50 goals (`max_successes`) or when the pen drops.
 - The same pipeline as `../../zero_shot/videos/`: Isaac records the link poses and Blender re-renders them (Cycles,
   `plot_figures/_tools/blender_look.py` "fast", 1920x1080, 30 fps).
 - The paper figures' grammar palette (`colours='paper'` in `blender_look.py`, the palette of the Fig. 1 insets and
-  Fig. 3): flexion links charcoal #3A3A46, abduction links vermillion #D55E00, roll links bluish green #009E73,
-  fingertip links gold #F6C636, palm light grey #9E9EA3, black axle caps. The tone mapping is AgX "Punchy" (more
-  saturated than the zero-shot videos' default look), so the lit colours stay close to the flat figure colours.
-- The pen is sky blue {PEN}: the sim's red-orange merged with the vermillion links (`check/`). The goal ghost
-  (translucent green) keeps the sim's colour.
+  Fig. 3: flexion charcoal #3A3A46, abduction vermillion #D55E00, roll bluish green #009E73, fingertip gold #F6C636,
+  palm light grey #9E9EA3, black axle caps), with the user's changes for the videos (4 Dec night):
+  - the abduction orange is lighter, #F08A24, so it stays clear of the red pen;
+  - for the lit 3D render, the gold is darkened to #E8B020 and the palm to #6A6A72, so they read like the figures'
+    flat fills.
+  The tone mapping is AgX "Punchy", more saturated than the zero-shot videos' default look. See `check/`.
+- The pen is a deeper crimson, {PEN}: still the red pen of the zero-shot videos (#E62E1F there), but with less
+  orange in it. The goal ghost (translucent green) keeps the sim's colour.
 - The camera is Fig. 1's world-frame direction (0.30, -0.30, 0.14), with a 38 mm lens. Its target is an EMA (0.08 per
   frame) of the palm/pen midpoint. The distance is fitted so the hand and pen never leave the frame: to the clip
   window for the clips and stills, and to the whole episode for `extended/`.
 - The table sits at the sim's height (top at z = 0.40 m).
 - Render time: about {sum(spf) / max(len(spf), 1):.1f} s per 1080p frame on one RTX 6000 Ada.
+
+## Exact colours (for matching the figures)
+
+| Element | Hex in the 3D render | Note |
+|---|---|---|
+| Flexion links | `#3A3A46` charcoal | as in the figures |
+| Abduction links | `#F08A24` orange | the figures' vermillion `#D55E00`, lightened for the videos (user, 4 Dec) |
+| Roll links | `#009E73` bluish green | as in the figures (no frontier corner has a roll joint) |
+| Fingertip links (tip caps) | `#E8B020` gold | the figures' flat `#F6C636`, darkened so the lit render reads like it |
+| Palm | `#6A6A72` grey | the figures' flat `#9E9EA3`, darkened so the lit render reads like it |
+| Axle caps | `#1F2124` black | `blender_look.AXLE_HEX` |
+| Pen | `#C40F1E` crimson | the zero-shot videos' sim red is `#E62E1F` |
+| Goal ghost | `#1AE633` at 35% opacity | the sim's goal colour, unchanged |
+
+Materials are matte plastic (roughness 0.5-0.6). The tone mapping is AgX "Punchy", so rendered pixels are not these
+hexes exactly: lit faces come out lighter, shaded faces darker. Code: `blender_look.add_urdf(..., colours="paper",
+palette={"abd": "#F08A24", "tip": "#E8B020", "palm": "#6A6A72"})` over `blender_look.PAPER_HEX`.
 
 ## Designs (simple -> complex)
 
