@@ -1,0 +1,17 @@
+NVIDIA RTX 6000 Ada Generation
+[blender] frame 0/707: 1.84 s
+[blender] frame 50/707: 0.84 s
+[blender] frame 100/707: 0.80 s
+[blender] frame 150/707: 0.79 s
+[blender] frame 200/707: 0.82 s
+[blender] frame 250/707: 0.79 s
+[blender] frame 300/707: 0.78 s
+[blender] frame 350/707: 0.82 s
+[blender] frame 400/707: 0.80 s
+[blender] frame 450/707: 0.79 s
+[blender] frame 500/707: 0.80 s
+[blender] frame 550/707: 0.77 s
+[blender] frame 600/707: 0.77 s
+[blender] frame 650/707: 0.79 s
+[blender] frame 700/707: 0.79 s
+[blender] 707 frames, 0.804 s/frame (first 1.84 s, build 15 s) -> experiments/04dec_zero_shot_videos/frames_frontier_nogoal/g0025r05_042580_gen25_ep127_50goals

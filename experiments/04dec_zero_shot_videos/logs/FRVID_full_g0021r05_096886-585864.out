@@ -1,0 +1,19 @@
+NVIDIA RTX A6000
+[blender] frame 0/806: 2.56 s
+[blender] frame 50/806: 1.34 s
+[blender] frame 100/806: 1.34 s
+[blender] frame 150/806: 1.27 s
+[blender] frame 200/806: 1.24 s
+[blender] frame 250/806: 1.35 s
+[blender] frame 300/806: 1.34 s
+[blender] frame 350/806: 1.35 s
+[blender] frame 400/806: 1.37 s
+[blender] frame 450/806: 1.39 s
+[blender] frame 500/806: 1.43 s
+[blender] frame 550/806: 1.39 s
+[blender] frame 600/806: 1.41 s
+[blender] frame 650/806: 1.35 s
+[blender] frame 700/806: 1.33 s
+[blender] frame 750/806: 1.37 s
+[blender] frame 800/806: 1.35 s
+[blender] 806 frames, 1.338 s/frame (first 2.56 s, build 42 s) -> experiments/04dec_zero_shot_videos/frames_frontier/g0021r05_096886_gen25_ep127_50goals
