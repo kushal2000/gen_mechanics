@@ -1,0 +1,95 @@
+{
+ "gpu": "NVIDIA RTX 6000 Ada Generation",
+ "rows": [
+  {
+   "setting": "accurate",
+   "nworld": 4096,
+   "template-100": 395265.8141095909,
+   "switch_all_ms": 2.0546788000501692,
+   "switch_10pct_ms": 1.9949870998971164,
+   "switch_10pct_rows_only_ms": 0.42539530113572255,
+   "template-1": 592465.8510143391,
+   "build_batched_model_s": 0.39507751099881716,
+   "own-1": 1031614.537753475
+  },
+  {
+   "setting": "accurate",
+   "nworld": 8192,
+   "template-100": 458401.29045021033,
+   "switch_all_ms": 3.1754127994645387,
+   "switch_10pct_ms": 3.101325900934171,
+   "switch_10pct_rows_only_ms": 0.43714349885703996,
+   "template-1": 627596.1730536413,
+   "build_batched_model_s": 0.6846602589939721,
+   "own-1": 1158369.1865505606
+  },
+  {
+   "setting": "accurate",
+   "nworld": 16384,
+   "template-100": 470764.3313886807,
+   "switch_all_ms": 5.840570300642867,
+   "switch_10pct_ms": 5.597190199478064,
+   "switch_10pct_rows_only_ms": 0.43230250012129545,
+   "template-1": 630745.9730065883,
+   "build_batched_model_s": 1.2959269550046884,
+   "own-1": 1117021.6377518836
+  },
+  {
+   "setting": "accurate",
+   "nworld": 24576,
+   "template-100": 480027.1536913103,
+   "switch_all_ms": 8.539472200209275,
+   "switch_10pct_ms": 8.054110099328682,
+   "switch_10pct_rows_only_ms": 0.43344740115571767,
+   "template-1": 619894.5468969402,
+   "build_batched_model_s": 1.9307197079906473,
+   "own-1": 1100846.3268163523
+  },
+  {
+   "setting": "fast",
+   "nworld": 4096,
+   "template-100": 387698.85375852865,
+   "switch_all_ms": 2.0579828007612377,
+   "switch_10pct_ms": 2.0074171989108436,
+   "switch_10pct_rows_only_ms": 0.43615350004984066,
+   "template-1": 586688.3972184331,
+   "build_batched_model_s": 0.38070321100531146,
+   "own-1": 1017520.7180431962
+  },
+  {
+   "setting": "fast",
+   "nworld": 8192,
+   "template-100": 448106.84046791156,
+   "switch_all_ms": 3.2094804002554156,
+   "switch_10pct_ms": 3.190363000612706,
+   "switch_10pct_rows_only_ms": 0.4376775003038347,
+   "template-1": 613661.446942381,
+   "build_batched_model_s": 0.6881020319997333,
+   "own-1": 1148404.928769997
+  },
+  {
+   "setting": "fast",
+   "nworld": 16384,
+   "template-100": 467498.29606944753,
+   "switch_all_ms": 5.878589799976908,
+   "switch_10pct_ms": 5.679049401078373,
+   "switch_10pct_rows_only_ms": 0.43267540022497997,
+   "template-1": 621325.5374554821,
+   "build_batched_model_s": 1.3038330949930241,
+   "own-1": 1114769.5474393032
+  },
+  {
+   "setting": "fast",
+   "nworld": 24576,
+   "template-100": 471607.9487749304,
+   "switch_all_ms": 8.700642200710718,
+   "switch_10pct_ms": 8.207308099372312,
+   "switch_10pct_rows_only_ms": 0.43378539994591847,
+   "template-1": 615105.2307582692,
+   "build_batched_model_s": 2.051511584999389,
+   "own-1": 1096839.8012849884
+  }
+ ],
+ "add_hand_ms_accurate": 80.55635470082052,
+ "add_hand_ms_fast": 77.77852180006448
+}
