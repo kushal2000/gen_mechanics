@@ -1068,7 +1068,15 @@ class A2CBase(BaseAlgorithm):
             
             mb_obs[:,:, -self.intr_reward_coef_embd.shape[-1]:] = torch.roll(self.intr_reward_coef_embd, self.intr_coef_block_size*r_k, dims=0)
             last_obs_and_states['obs'][:,-self.intr_reward_coef_embd.shape[-1]:] = torch.roll(self.intr_reward_coef_embd, self.intr_coef_block_size*r_k, dims=0)
-            
+            # 17 Dec 2026: with a central value, get_values reads 'states', whose coefficient columns were left at the
+            # data's own block, so the off-policy values/returns came from the wrong block's value function. Opt-in
+            # (config cv_offpolicy_coef_fix), restored below; symmetric runs have no 'states' and are unaffected.
+            fix_states = self.config.get('cv_offpolicy_coef_fix', False) and mb_states is not None
+            if fix_states:
+                rolled = torch.roll(self.intr_reward_coef_embd, self.intr_coef_block_size*r_k, dims=0)
+                mb_states[:,:, -self.intr_reward_coef_embd.shape[-1]:] = rolled
+                last_obs_and_states['states'][:,-self.intr_reward_coef_embd.shape[-1]:] = rolled
+
             flattened_rnn_states = [rnn_s.transpose(0, 1).reshape(rnn_s.transpose(0, 1).shape[0], -1, *rnn_s.shape[3:]) for rnn_s in mb_rnn_states] if mb_rnn_states is not None else None
 
             flattened_mb_obs = mb_obs.reshape(-1, *mb_obs.shape[2:])
@@ -1104,6 +1112,9 @@ class A2CBase(BaseAlgorithm):
         # reset obs and last obs in extras
         extras['obs'][:,:, -self.intr_reward_coef_embd.shape[-1]:] = self.intr_reward_coef_embd
         extras['last_obs']['obs'][:,-self.intr_reward_coef_embd.shape[-1]:] = self.intr_reward_coef_embd
+        if self.config.get('cv_offpolicy_coef_fix', False) and extras['states'] is not None:
+            extras['states'][:,:, -self.intr_reward_coef_embd.shape[-1]:] = self.intr_reward_coef_embd
+            extras['last_obs']['states'][:,-self.intr_reward_coef_embd.shape[-1]:] = self.intr_reward_coef_embd
 
         return new_batch_dict
 

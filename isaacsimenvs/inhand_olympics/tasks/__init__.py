@@ -10,14 +10,15 @@ wide whatever the number of tasks, so adding one does not change the observation
 from __future__ import annotations
 
 from .pen_flip import PenFlipAir
+from .pen_insert import PenInsert
 from .pen_lift import PenLift
 from .pen_repose import PenRepose
 from .pen_spin import PenSpin, PenSpinAir
 from .pen_twist import PenTwist
 
-TASK_NAMES = ("pen_spin", "pen_lift", "pen_spin_air", "pen_flip_air", "pen_repose", "pen_twist")
+TASK_NAMES = ("pen_spin", "pen_lift", "pen_spin_air", "pen_flip_air", "pen_repose", "pen_twist", "pen_insert")
 TASK_CLASSES = {"pen_spin": PenSpin, "pen_lift": PenLift, "pen_spin_air": PenSpinAir, "pen_flip_air": PenFlipAir,
-                "pen_repose": PenRepose, "pen_twist": PenTwist}
+                "pen_repose": PenRepose, "pen_twist": PenTwist, "pen_insert": PenInsert}
 NUM_TASK_SLOTS = 8
 assert len(TASK_NAMES) <= NUM_TASK_SLOTS
 

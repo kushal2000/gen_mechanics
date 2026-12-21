@@ -6,11 +6,17 @@ then hand; quaternions are xyzw in the observation; the palm frame is the canoni
 Differences from in-hand: the object is the pen, its keypoints 4 points along its long axis (tip to tail, so the
 keypoint fields keep in-hand's width of 12); ``keypoints_rel_goal`` is the full 6D residual (goals are poses, not
 orientations); ``closest_fingertip_dist`` is per fingertip as there; and ``task_onehot`` is new.
+
+Sensing randomisation (cfg.dr, 17 Dec 2026, SimToolReal's; off by default): the actor's pen fields come from a delayed,
+noisy pen pose, its joint velocities get noise and its whole observation a delay (``_actor_dr``); the critic's state
+stays clean. The queues live on the env (``_dr_*``), made at the first call and refilled in envs just reset.
 """
 from __future__ import annotations
 
+import math
+
 import torch
-from isaaclab.utils.math import convert_quat, quat_mul
+from isaaclab.utils.math import convert_quat, quat_from_angle_axis, quat_mul
 
 from isaacsimenvs.common.obs_geometry import (
     apply_local_offset, joint_link_geometry_obs, normalize_joint_pos, object_keypoints_rel_joint, quat_apply_broadcast,
@@ -121,7 +127,81 @@ def build_observations(env) -> dict[str, torch.Tensor]:
     }
     clamp = env.cfg.obs.clamp_abs_observations
 
-    def stack(names):
-        return torch.cat([fields[f].reshape(env.num_envs, -1) for f in names], dim=-1).clamp(-clamp, clamp)
+    def stack(names, src=fields):
+        return torch.cat([src[f].reshape(env.num_envs, -1) for f in names], dim=-1).clamp(-clamp, clamp)
 
-    return {"policy": stack(env.cfg.obs.obs_list), "critic": stack(env.cfg.obs.state_list)}
+    dr = getattr(env.cfg, "dr", None)
+    if dr is None or not (dr.use_object_pose_delay_noise or dr.use_obs_delay or dr.joint_vel_noise_std > 0
+                          or dr.wrist_vel_noise_std > 0):
+        return {"policy": stack(env.cfg.obs.obs_list), "critic": stack(env.cfg.obs.state_list)}
+    geom = (palm_rot, ee_pos, kp_goal, joint_origins, valid, ones)
+    policy = _actor_dr(env, dr, fields, pen_pos, pen_quat, geom, stack)
+    return {"policy": policy, "critic": stack(env.cfg.obs.state_list)}
+
+
+# ------------------------------------------------------------------ sensing randomisation (cfg.dr, SimToolReal's)
+
+
+def _delayed(queue: torch.Tensor, values: torch.Tensor, flush: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    """Push ``values`` into the (N, L, D) queue (newest first; envs in ``flush`` refilled with it first) and return
+    the queue and one entry per env picked uniformly: a delay of 0 .. L - 1 steps."""
+    if flush.any():
+        queue[flush] = values[flush].unsqueeze(1).expand(-1, queue.shape[1], -1)
+    queue = torch.roll(queue, shifts=1, dims=1)
+    queue[:, 0] = values
+    n = values.shape[0]
+    idx = torch.randint(0, queue.shape[1], (n,), device=values.device)
+    return queue, queue[torch.arange(n, device=values.device), idx]
+
+
+def _queue(env, name: str, length: int, values: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    """The env's queue ``name`` (made, filled with ``values``, at the first call) and the envs to refill: those reset
+    in this step (DirectRLEnv.step resets before it observes)."""
+    q = getattr(env, name, None)
+    if q is None or q.shape[1] != length or q.shape[2] != values.shape[1]:
+        q = values.unsqueeze(1).repeat(1, length, 1)
+        setattr(env, name, q)
+    return q, env.reset_buf.bool()
+
+
+def _rotation_noise(q_wxyz: torch.Tensor, max_deg: float) -> torch.Tensor:
+    """q rotated by an angle uniform in +-max_deg about a uniformly random axis (SimToolReal's sample_delta_quat)."""
+    n = q_wxyz.shape[0]
+    axis = torch.nn.functional.normalize(torch.randn(n, 3, device=q_wxyz.device), dim=-1)
+    angle = torch.empty(n, device=q_wxyz.device).uniform_(-max_deg, max_deg) * (math.pi / 180.0)
+    return quat_mul(quat_from_angle_axis(angle, axis), q_wxyz)
+
+
+def _actor_dr(env, dr, fields: dict, pen_pos, pen_quat, geom, stack) -> torch.Tensor:
+    """The actor's observation under cfg.dr: pen fields from the observed (delayed, noisy) pen pose, noisy joint
+    velocities, then the whole vector delayed."""
+    palm_rot, ee_pos, kp_goal, joint_origins, valid, ones = geom
+    pol = dict(fields)
+    if dr.use_object_pose_delay_noise:
+        vel = torch.cat([env.pen.data.root_lin_vel_w, env.pen.data.root_ang_vel_w], dim=-1)
+        state = torch.cat([pen_pos, pen_quat, vel], dim=-1)
+        q, flush = _queue(env, "_dr_pen_queue", int(dr.object_pose_delay_max), state)
+        env._dr_pen_queue, seen = _delayed(q, state, flush)
+        pos = seen[:, 0:3] + torch.randn_like(seen[:, 0:3]) * dr.object_pose_xyz_noise_std
+        quat = _rotation_noise(seen[:, 3:7], dr.object_pose_rotation_noise_deg)
+        kp = keypoints(pos, quat, env.pen_offsets)
+        pol.update({
+            "keypoints_rel_ee": rotate_into(palm_rot, kp - ee_pos.unsqueeze(1)),
+            "keypoints_rel_goal": kp - kp_goal,
+            "keypoints_rel_palm": kp - ee_pos.unsqueeze(1),
+            "object_rot": convert_quat(quat, to="xyzw"),
+            "object_vel": seen[:, 7:13],
+            "object_keypoints_rel_joint": object_keypoints_rel_joint(kp, joint_origins, palm_rot, ones, valid),
+            "pen_pose": torch.cat([pos, convert_quat(quat, to="xyzw")], dim=-1),
+        })
+    if dr.joint_vel_noise_std > 0 or dr.wrist_vel_noise_std > 0:
+        n_wrist = len(env.wrist_ids)                     # canonical order: the wrist's joints, then the hand's
+        std = torch.full((pol["joint_vel"].shape[1],), float(dr.joint_vel_noise_std), device=env.device)
+        std[:n_wrist] = float(dr.wrist_vel_noise_std)
+        for f in ("joint_vel", "prev_joint_vel"):
+            pol[f] = pol[f] + torch.randn_like(pol[f]) * std
+    policy = stack(env.cfg.obs.obs_list, pol)
+    if dr.use_obs_delay:
+        q, flush = _queue(env, "_dr_obs_queue", int(dr.obs_delay_max), policy)
+        env._dr_obs_queue, policy = _delayed(q, policy, flush)
+    return policy

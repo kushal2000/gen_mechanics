@@ -35,6 +35,7 @@ from .wrist import WRIST_JOINTS, build_wrist_urdf, palm_down_rotation, palm_fram
 ROBOT_PATH = "/World/envs/env_.*/Robot"
 TABLE_PATH = "/World/envs/env_.*/Table"
 PEN_PATH = "/World/envs/env_.*/Pen"
+SOCKET_PATH = "/World/envs/env_.*/Socket"
 
 
 def _actuators(spec, cfg) -> dict:
@@ -153,6 +154,9 @@ def setup_scene(env) -> None:
         _twist_pen(env, cfg, layer, pen_init)
     else:
         _rigid_pen(env, cfg, layer, pen_init, handle, density)
+        if "pen_insert" in cfg.task.names and cfg.pen_insert.peg == "round":      # off unless the task and the flag are on
+            _round_peg(cfg, layer, density)
+    env.socket = _socket(env, cfg, layer) if "pen_insert" in cfg.task.names else None   # off unless the task is on
     spawn_ground_plane("/World/ground", GroundPlaneCfg())
     # A multi-hand scene clones by COPY: inheriting clones (copy_from_source=False) compose env_0's own hand
     # reference into every env, and an inherited opinion beats an env's own reference, so every env got env_0's hand
@@ -220,6 +224,8 @@ def setup_scene(env) -> None:
     env.scene.filter_collisions(global_prim_paths=["/World/ground"])
     env.scene.articulations["robot"] = env.robot
     env.scene.rigid_objects["table"] = env.table
+    if isinstance(env.socket, RigidObject):                 # a TableSocket is the table, registered above
+        env.scene.rigid_objects["socket"] = env.socket
     if cfg.pen.twist:
         env.scene.articulations["pen"] = env.pen
     else:
@@ -259,6 +265,184 @@ def _twist_pen(env, cfg, layer, pen_init: dict) -> None:
         actuators={"twist": ImplicitActuatorCfg(joint_names_expr=[JOINT], stiffness=0.0, damping=pen.twist_damping,
                                                 effort_limit_sim=pen.twist_friction_torque)},
     ))
+
+
+def _socket(env, cfg, layer) -> RigidObject:
+    """pen_insert's socket (env_cfg.PenInsertCfg), into env_0 (clone_environments copies it): one kinematic body, its
+    origin at the floor's centre on the table top -- a plate, and four walls from the table to the rim around a square
+    hole the pen's section + 2 x clearance wide (its sides along the body's x and y). The task moves it at every reset."""
+    from isaacsimenvs.common.author_objects import _shape_prim
+    from pxr import Gf
+    c = cfg.pen_insert
+    if c.peg == "round":
+        return _round_socket(env, cfg, layer)
+    a = cfg.pen.diameter / 2 + c.clearance                 # the hole's half-width
+    w, h = c.wall, c.plate + c.depth                       # walls from the table up to the rim
+    with Sdf.ChangeBlock():
+        mat = author_physics_material(layer, "/World/PhysicsMaterials/socket",
+                                      static_friction=c.friction, dynamic_friction=c.friction)
+        body = _socket_body(layer, cfg)
+        boxes = {"plate": ((2 * a, 2 * a, c.plate), (0.0, 0.0, c.plate / 2)),
+                 "wall_px": ((w, 2 * a + 2 * w, h), (a + w / 2, 0.0, h / 2)),
+                 "wall_nx": ((w, 2 * a + 2 * w, h), (-(a + w / 2), 0.0, h / 2)),
+                 "wall_py": ((2 * a, w, h), (0.0, a + w / 2, h / 2)),
+                 "wall_ny": ((2 * a, w, h), (0.0, -(a + w / 2), h / 2))}
+        for name, (size, xyz) in boxes.items():
+            sh = _shape_prim(layer, f"{body}/collisions/{name}", size, xyz, (0.0, 0.0, 0.0), material_path=mat)
+            attr(sh, "primvars:displayColor", Sdf.ValueTypeNames.Color3fArray, [Gf.Vec3f(0.25, 0.35, 0.55)])
+    return _socket_object(env, cfg)
+
+
+def _socket_body(layer, cfg) -> str:
+    """The prim the socket's shapes go under (``<it>/collisions/...``), its frame the socket's: the floor's centre on
+    the table top. Default: the socket's own kinematic body. PenInsertCfg.socket_on_table: an Xform under the table's
+    body at the table's top centre, so the socket's shapes are the table body's (no second kinematic body touching
+    the table: with one, the pen fell through the table in ~90% of envs at >= ~11k envs per GPU, 18 Dec 2026)."""
+    if getattr(cfg.pen_insert, "socket_on_table", False):
+        body = "/World/envs/env_0/Table/socket"
+        set_xform(define(layer, body, "Xform"), (0.0, 0.0, cfg.table.size[2] / 2))
+    else:
+        root = "/World/envs/env_0/Socket"
+        body = f"{root}/object_root"
+        define(layer, root, "Xform")
+        b = define(layer, body, "Xform", ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI"])
+        attr(b, "physics:kinematicEnabled", Sdf.ValueTypeNames.Bool, True)
+        attr(b, "physxRigidBody:disableGravity", Sdf.ValueTypeNames.Bool, True)
+        attr(b, "physics:mass", Sdf.ValueTypeNames.Float, 1.0)
+    define(layer, f"{body}/collisions", "Xform")
+    return body
+
+
+def _socket_object(env, cfg):
+    """env.socket: the socket's RigidObject, or (socket_on_table) a TableSocket that moves the table."""
+    if getattr(cfg.pen_insert, "socket_on_table", False):
+        return TableSocket(env.table, cfg.table.size[2] / 2)
+    c = cfg.pen_insert
+    return RigidObject(RigidObjectCfg(prim_path=SOCKET_PATH, spawn=None, init_state=RigidObjectCfg.InitialStateCfg(
+        pos=(c.socket_x_range[1], c.centre_xy[1], cfg.table.top_height))))
+
+
+class TableSocket:
+    """PenInsertCfg.socket_on_table's env.socket: the socket is shapes of the table's kinematic body, its origin (the
+    floor's centre) at the table's top centre, so placing the socket places the table under it (the table is 0.8 m
+    square; the socket moves cm). The RigidObject calls pen_insert and the viewers use; yaw-only poses (the origin is
+    straight above the table's)."""
+
+    def __init__(self, table: RigidObject, half_thickness: float):
+        self.table, self.dz = table, float(half_thickness)
+
+    def write_root_pose_to_sim(self, pose: torch.Tensor, env_ids=None) -> None:
+        p = pose.clone()
+        p[:, 2] -= self.dz
+        self.table.write_root_pose_to_sim(p, env_ids)
+
+    def write_root_velocity_to_sim(self, vel: torch.Tensor, env_ids=None) -> None:
+        self.table.write_root_velocity_to_sim(vel, env_ids)
+
+    @property
+    def data(self) -> "TableSocket":
+        return self
+
+    @property
+    def root_pos_w(self) -> torch.Tensor:
+        p = self.table.data.root_pos_w.clone()
+        p[:, 2] += self.dz
+        return p
+
+    @property
+    def root_quat_w(self) -> torch.Tensor:
+        return self.table.data.root_quat_w
+
+
+def _convex_prism(layer, path: str, points, counts, idx, material_path: str, contact_offset: float, colour) -> None:
+    """One convex collider (convexHull of a prism's points, inside GPU PhysX's 64-vertex limit), rest offset 0, the
+    material bound on it, coloured for the renders."""
+    from pxr import Gf, Vt
+    pts = [Gf.Vec3f(*(float(v) for v in p)) for p in points]
+    mesh = define(layer, path, "Mesh", ["PhysicsCollisionAPI", "PhysxCollisionAPI", "PhysicsMeshCollisionAPI",
+                                        "MaterialBindingAPI"])
+    attr(mesh, "points", Sdf.ValueTypeNames.Point3fArray, Vt.Vec3fArray(pts))
+    attr(mesh, "faceVertexCounts", Sdf.ValueTypeNames.IntArray, Vt.IntArray([int(v) for v in counts]))
+    attr(mesh, "faceVertexIndices", Sdf.ValueTypeNames.IntArray, Vt.IntArray([int(v) for v in idx]))
+    lo, hi = np.min(points, axis=0), np.max(points, axis=0)
+    attr(mesh, "extent", Sdf.ValueTypeNames.Float3Array, [Gf.Vec3f(*map(float, lo)), Gf.Vec3f(*map(float, hi))])
+    attr(mesh, "physics:approximation", Sdf.ValueTypeNames.Token, "convexHull")
+    for name, value in (("contactOffset", float(contact_offset)), ("restOffset", 0.0),
+                        ("torsionalPatchRadius", 0.0), ("minTorsionalPatchRadius", 0.0)):
+        attr(mesh, f"physxCollision:{name}", Sdf.ValueTypeNames.Float, value)
+    attr(mesh, "primvars:displayColor", Sdf.ValueTypeNames.Color3fArray, [Gf.Vec3f(*colour)])
+    binding = Sdf.RelationshipSpec(mesh, "material:binding:physics", custom=False)
+    binding.targetPathList.explicitItems.append(Sdf.Path(material_path))
+
+
+def _round_socket(env, cfg, layer) -> RigidObject:
+    """pen_insert's round socket (PenInsertCfg.peg = "round"; peg_geometry.round_geometry, mjfit's construction): one
+    kinematic body, its origin at the floor's centre on the table top -- a floor slab ``plate`` thick and the plate
+    around the circumscribed n-gon hole, one convex wedge prism per hole edge, from the floor up peg_length (the rim)."""
+    from isaacsimenvs.common.author_objects import _shape_prim
+    from pxr import Gf
+    from .peg_geometry import prism, round_geometry
+    c = cfg.pen_insert
+    g = round_geometry(cfg.pen.diameter, c.peg_diameter, c.clearance, c.wall, c.peg_max_error)
+    colour = (0.25, 0.35, 0.55)
+    with Sdf.ChangeBlock():
+        mat = author_physics_material(layer, "/World/PhysicsMaterials/socket",
+                                      static_friction=c.friction, dynamic_friction=c.friction)
+        body = _socket_body(layer, cfg)
+        floor = _shape_prim(layer, f"{body}/collisions/floor", (2 * g["half"], 2 * g["half"], c.plate),
+                            (0.0, 0.0, c.plate / 2), (0.0, 0.0, 0.0), material_path=mat)
+        floor.attributes["physxCollision:contactOffset"].default = float(c.peg_contact_offset)
+        attr(floor, "primvars:displayColor", Sdf.ValueTypeNames.Color3fArray, [Gf.Vec3f(*colour)])
+        for k, w in enumerate(g["wedges"]):
+            pts, counts, idx = prism(w, c.plate, c.plate + c.peg_length)
+            _convex_prism(layer, f"{body}/collisions/wedge_{k:02d}", pts, counts, idx, mat, c.peg_contact_offset,
+                          colour)
+    print(f"[pen_insert] round socket: hole r {g['r_hole'] * 1000:.2f} mm as a {g['n']}-gon (corners "
+          f"{g['hole_corner_error'] * 1000:.3f} mm out), {len(g['wedges'])} wedges {c.peg_length * 1000:.0f} mm deep; "
+          f"peg corners at r {g['peg_corner_radius'] * 1000:.3f} mm (fits at any roll: {g['any_roll_fits']}; on the "
+          f"table's body: {bool(getattr(c, 'socket_on_table', False))})", flush=True)
+    return _socket_object(env, cfg)
+
+
+def _round_peg(cfg, layer, density: float) -> None:
+    """The round peg (PenInsertCfg.peg = "round") on the pen body's tip (+x) end, coaxial: the mjfit peg polygon (the
+    hole offset inward by the clearance) in the pen's (y, z) plane, extruded along +x from the box's end for
+    peg_length, as convex fan sectors. The body's mass, centre of mass and inertia become the box's plus the peg's
+    (the pen's density; the peg's inertia as a cylinder of the polygon's area)."""
+    from pxr import Gf
+    from .peg_geometry import prism, round_geometry
+    c, pen = cfg.pen_insert, cfg.pen
+    g = round_geometry(pen.diameter, c.peg_diameter, c.clearance, c.wall, c.peg_max_error)
+    body = "/World/envs/env_0/Pen/object_root"
+    x0 = pen.length / 2
+    with Sdf.ChangeBlock():
+        for k, sec in enumerate(g["peg_sectors"]):
+            pts, counts, idx = prism(sec, x0, x0 + c.peg_length)        # along the prism's z; (x, y, z) -> (z, x, y)
+            _convex_prism(layer, f"{body}/collisions/peg_{k}", pts[:, [2, 0, 1]], counts, idx,
+                          "/World/PhysicsMaterials/pen", c.peg_contact_offset, (0.15, 0.15, 0.18))
+        poly = g["peg"]
+        area = 0.5 * float(np.sum(poly[:, 0] * np.roll(poly[:, 1], -1) - np.roll(poly[:, 0], -1) * poly[:, 1]))
+        L, D = pen.length, pen.diameter
+        m_box, m_peg = pen.mass, density * area * c.peg_length
+        r2 = area / math.pi                                  # the equal-area cylinder's radius squared
+        x_peg = x0 + c.peg_length / 2
+        m = m_box + m_peg
+        com = m_peg * x_peg / m
+        ixx = m_box * (2 * D * D) / 12 + m_peg * r2 / 2
+        iyy = (m_box * (L * L + D * D) / 12 + m_box * com ** 2
+               + m_peg * (3 * r2 + c.peg_length ** 2) / 12 + m_peg * (x_peg - com) ** 2)
+        spec = layer.GetPrimAtPath(body)
+        for name, tn, value in (("physics:mass", Sdf.ValueTypeNames.Float, float(m)),
+                                ("physics:diagonalInertia", Sdf.ValueTypeNames.Float3,
+                                 Gf.Vec3f(float(ixx), float(iyy), float(iyy))),
+                                ("physics:centerOfMass", Sdf.ValueTypeNames.Point3f, Gf.Vec3f(float(com), 0.0, 0.0))):
+            if name in spec.attributes:
+                spec.attributes[name].default = value
+            else:
+                attr(spec, name, tn, value)
+    print(f"[pen_insert] round peg: {g['n']}-gon, flats at r {g['r_peg'] * 1000:.2f} mm, {c.peg_length * 1000:.0f} mm "
+          f"long, {len(g['peg_sectors'])} convex sectors; pen {m_box * 1000:.1f} g + peg {m_peg * 1000:.1f} g, "
+          f"COM x {com * 1000:.2f} mm", flush=True)
 
 
 def _rigid_pen(env, cfg, layer, pen_init: dict, handle, density) -> None:

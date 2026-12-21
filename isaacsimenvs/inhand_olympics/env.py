@@ -42,7 +42,7 @@ from isaaclab.utils.math import quat_apply, quat_apply_inverse, quat_from_matrix
 
 from . import action_map
 from .env_cfg import InHandOlympicsEnvCfg
-from .goals import keypoints, pen_keypoint_offsets
+from .goals import keypoints, pen_corner_offsets, pen_keypoint_offsets
 from .observations import build_observations, field_sizes, width
 from .scene import setup_scene
 from .tasks import NUM_TASK_SLOTS, TASK_NAMES, make_tasks
@@ -72,11 +72,48 @@ class InHandOlympicsEnv(DirectRLEnv):
         from .pose_viewer import OlympicsPoseViewer
         return OlympicsPoseViewer
 
+    def _reupload_rigid_shapes(self):
+        """cfg.sim_fixes.reupload_rigid_shapes (see SimFixesCfg): collision off, then on, for every collision shape
+        of every env's dynamic (non-kinematic) rigid bodies outside the Robot (today: the pen), in two change blocks
+        with no step between. Each flag change re-uploads the shape's GPU record, which un-sticks shapes whose GPU
+        transform stopped following their body in large scenes. Kinematic bodies (table, socket) are left alone:
+        toggling every non-articulation shape at once (~252k at 6,144 envs) brought the bug back."""
+        from pxr import Sdf, Usd, UsdPhysics
+        stage = self.sim.stage
+        shapes = []
+        for env_path in self.scene.env_prim_paths:
+            for child in stage.GetPrimAtPath(env_path).GetChildren():
+                if child.GetName() == "Robot":
+                    continue
+                for q in Usd.PrimRange(child):
+                    if not q.HasAPI(UsdPhysics.CollisionAPI):
+                        continue
+                    body = q
+                    while body.IsValid() and not body.HasAPI(UsdPhysics.RigidBodyAPI):
+                        body = body.GetParent()
+                    if not body.IsValid():
+                        continue                                            # static collider
+                    kin = UsdPhysics.RigidBodyAPI(body).GetKinematicEnabledAttr()
+                    if kin and kin.Get():
+                        continue                                            # kinematic: table, socket
+                    shapes.append(UsdPhysics.CollisionAPI(q))
+        with Sdf.ChangeBlock():
+            for c in shapes:
+                attr = c.GetCollisionEnabledAttr()
+                attr.Set(False) if attr else c.CreateCollisionEnabledAttr(False)
+        with Sdf.ChangeBlock():
+            for c in shapes:
+                c.GetCollisionEnabledAttr().Set(True)
+        print(f"[olympics] sim_fixes.reupload_rigid_shapes: {len(shapes)} dynamic rigid-body collision shapes re-uploaded",
+              flush=True)
+
     def __init__(self, cfg: InHandOlympicsEnvCfg, render_mode: str | None = None, **kwargs):
         cfg.episode_length_s = cfg.goal.seconds_per_goal
         if cfg.hand.robot_spec.startswith("multi:"):
             cfg.scene.replicate_physics = False         # different hands in different envs
         super().__init__(cfg, render_mode, **kwargs)
+        if getattr(getattr(cfg, "sim_fixes", None), "reupload_rigid_shapes", False):
+            self._reupload_rigid_shapes()
         n, dev = self.num_envs, self.device
         if self.hand_set is not None:
             self.robot.resolve()                        # each hand's real joints and bodies onto the slots
@@ -173,7 +210,16 @@ class InHandOlympicsEnv(DirectRLEnv):
                                                 and i != self.palm_body], device=dev, dtype=torch.long)
             self.reset_link_valid = torch.ones(n, len(self.reset_link_idx), dtype=torch.bool, device=dev)
         self.reset_lifts, self.reset_lift_sum = 0, 0.0
-        self.pen_offsets = pen_keypoint_offsets(self.cfg.pen.length, dev)
+        # goal_offsets: the reward's and the success test's keypoints (pen.keypoints); pen_offsets: the observations'
+        # (pen.obs_keypoints; None: the same tensor).
+        kinds = {"axis": lambda: pen_keypoint_offsets(self.cfg.pen.length, dev),
+                 "corners": lambda: pen_corner_offsets(self.cfg.pen.length, self.cfg.pen.diameter, self.cfg.pen.diameter,
+                                                       dev)}
+        for k in (self.cfg.pen.keypoints, self.cfg.pen.obs_keypoints or "axis"):
+            assert k in kinds, f"pen.keypoints / pen.obs_keypoints: axis | corners, not {k!r}"
+        self.goal_offsets = kinds[self.cfg.pen.keypoints]()
+        self.pen_offsets = (self.goal_offsets if not self.cfg.pen.obs_keypoints
+                            else kinds[self.cfg.pen.obs_keypoints]())
         # The twist pen: two objects, each with a 6D goal -- the pen (its barrel's frame: goal_pos / goal_quat) and
         # the cap (cap_goal_pos / cap_goal_quat). Keypoints, for the reward and success only: the pen's and the cap's
         # each fix its whole 6D pose (twist_pen.*_keypoint_offsets); the goal distance is the worse of the two.
@@ -185,6 +231,7 @@ class InHandOlympicsEnv(DirectRLEnv):
             self.barrel_body, self.cap_body = self.pen.body_names.index("barrel"), self.pen.body_names.index("cap")
             self.cap_centre = torch.tensor([(a + b) / 2, 0.0, 0.0], device=dev)   # in the cap's frame
             self.pen_offsets = barrel_keypoint_offsets(p.length, p.cap_length, p.twist_keypoint_radius, dev)
+            self.goal_offsets = self.pen_offsets
             self.cap_offsets = cap_keypoint_offsets(p.twist_keypoint_radius, b - a, dev)
             self.cap_goal_pos = torch.zeros(n, 3, device=dev)
             self.cap_goal_quat = torch.zeros(n, 4, device=dev)
@@ -482,8 +529,8 @@ class InHandOlympicsEnv(DirectRLEnv):
 
     def _goal_distance(self) -> torch.Tensor:
         pos, quat = self.pen_pose()
-        kp = keypoints(pos, quat, self.pen_offsets)
-        kp_goal = keypoints(self.goal_pos, self.goal_quat, self.pen_offsets)
+        kp = keypoints(pos, quat, self.goal_offsets)
+        kp_goal = keypoints(self.goal_pos, self.goal_quat, self.goal_offsets)
         d = (kp - kp_goal).norm(dim=-1).amax(dim=-1)
         if self.two_part:
             _, _, cap_pos, cap_quat = self.pen_part_poses()

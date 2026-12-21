@@ -151,6 +151,14 @@ class PenCfg:
     its cap takes grip friction."""
 
     shape: str = "capsule"
+    # The pen's 4 keypoints (obs keypoints_*, reward, success): "axis" (goals.pen_keypoint_offsets, on the long axis:
+    # roll-blind; every run up to v16) or "corners" (goals.pen_corner_offsets: bounding-box corners, as Play2Perfect /
+    # SimToolReal; the full 6D pose). Same observation width.
+    keypoints: str = "axis"
+    # The observations' keypoints only (keypoints_rel_ee / keypoints_rel_goal / ...), when they should differ from the
+    # reward's and success's (``keypoints``): "axis" | "corners"; "" (or None): the same as ``keypoints`` (17 Dec
+    # diagnosis). Not None by default: Isaac Lab's from_dict rejects an override onto a None default.
+    obs_keypoints: str = ""
 
     length: float = 0.10                     # m
     diameter: float = 0.03                   # m
@@ -335,6 +343,58 @@ class PenTwistCfg:
 
 
 @configclass
+class PenInsertCfg:
+    """Insert the pen into a matched square slot (tasks/pen_insert.py; 17 Dec 2026), modelled on Play2Perfect's
+    tight_insertion (precise_assembly, goal_mode preInsertAndFinal, no retract). The socket (scene.py) exists only when
+    "pen_insert" is in task.names: one kinematic body, a plate and four walls around a square hole matched to the box
+    pen's section with ``clearance`` per side, ``depth`` deep. The actor's observations are v16's: its keypoints lie on
+    the pen's axis, so it must find the roll alignment by feel. Goals: A pre-insert (upright over the hole, lower end
+    pre_insert_gap above the rim, its roll the hole's), B inserted (lower end floor_gap above the floor); the episode
+    ends at B (the task sets goal.max_successes)."""
+
+    # Placement, env frame: the pen starts flat at centre_xy +- pen_jitter at a random yaw; the socket's centre is
+    # uniform in the x / y ranges, redrawn while closer than min_socket_distance to the pen's start; its yaw uniform in
+    # +-socket_yaw_range_deg (0: the hole's sides along the world axes, as Play2Perfect's default).
+    centre_xy: tuple[float, float] = (0.0, 0.0)
+    pen_jitter: float = 0.01                 # m
+    socket_x_range: tuple[float, float] = (-0.04, 0.08)
+    socket_y_range: tuple[float, float] = (-0.09, 0.09)
+    min_socket_distance: float = 0.085       # m: pen start to socket centre (pen corner 5.2 cm + socket corner 2.9 cm)
+    socket_yaw_range_deg: float = 0.0
+    clearance: float = 0.0005                # m per side (Play2Perfect hole_tol0p5mm)
+    depth: float = 0.05                      # m: floor to rim (Play2Perfect: the peg 4.9 cm in)
+    plate: float = 0.01                      # m: the floor's thickness (the inserted pen stays this far off the table)
+    wall: float = 0.005                      # m
+    friction: float = 0.5
+    pre_insert: bool = True                  # goal A (False: B is the only goal)
+    pre_insert_gap: float = 0.001            # m: goal A's lower end above the rim (Play2Perfect: 1 mm)
+    # Goal A's tolerance (m, max keypoint distance), tighter than the env's first-goal one (goal.first_goal_tolerance,
+    # 3 cm in v16), so the insert phase starts from a pose aligned over the hole. 0 (or None): the env's (as before).
+    pre_insert_tolerance: float = 0.0
+    # Goal roll: the hole-compatible one (hole yaw + k quarter turns) nearest the pen's orientation when the goal is set;
+    # False: k = 0. Matters only with pen.keypoints="corners" (axis keypoints cannot see roll).
+    snap_roll: bool = True
+    floor_gap: float = 0.001                 # m: goal B's lower end above the floor (Play2Perfect: 1 mm)
+    hold_steps: int = 6                      # consecutive steps within tolerance for every goal after the first
+    # The round peg (17 Dec; built as mjfit builds pegs: peg_geometry.py). "none": the box pen into the square slot
+    # above. "round": a round peg, peg_diameter x peg_length, coaxial on the pen's tip (+x) end -- always the insert
+    # end -- and the socket's hole the mjfit round hole: radius peg_diameter / 2 + clearance as a CIRCUMSCRIBED n-gon
+    # (n: the fewest sides with corners within peg_max_error of the circle; None: clearance / 10), the plate cut into one
+    # convex wedge per hole edge, peg_length deep, on a ``plate``-thick floor (``depth`` and ``snap_roll`` unused). The
+    # peg: the hole offset inward by the clearance (a convex prism, in fan sectors for GPU PhysX's hull limit). Goal
+    # roll: the pen's own when the goal is set (roll is free: the peg fits the hole at any roll).
+    peg: str = "none"
+    peg_diameter: float = 0.02               # m
+    peg_length: float = 0.03                 # m
+    peg_max_error: float = 0.0               # m (0 or None: clearance / 10)
+    peg_contact_offset: float = 0.0001       # m: PhysX contactOffset of the peg's and the round socket's shapes (rest 0)
+    # The socket as shapes of the table's kinematic body (pen_insert moves the table under it) instead of its own
+    # kinematic body: with its own body, the pen fell through the table in ~90% of envs at >= ~11k envs per GPU (none
+    # at 4k; not PhysX buffer sizes; 18 Dec 2026).
+    socket_on_table: bool = False
+
+
+@configclass
 class PenLiftCfg:
     """Lift the pen flat and hold it (tasks/pen_lift.py). The goal: the pen at its starting yaw, flat, centred at
     ``centre_xy``, ``lift_height`` above where it rests on the table. A goal counts after ``hold_steps``
@@ -366,6 +426,36 @@ class PerturbCfg:
     decay_interval: float = 0.08             # s
     # "Lifted": the pen's centre this far above its resting height (m).
     lifted_height: float = 0.02
+
+
+@configclass
+class DomainRandomizationCfg:
+    """SENSING randomisation of the ACTOR's observation, as SimToolReal (17 Dec 2026; arXiv 2602.16863 Table I;
+    simtoolreal/isaacgymenvs/tasks/simtoolreal/env.py:2858-2887, 3119-3139, 3186-3196; ported as
+    isaacsimenvs/pose_reaching_6d/obs_utils/observations.py). Everything is OFF by default, so a config without
+    env.dr.* builds exactly the observations it always did (no extra random draws either). Only obs["policy"] changes:
+    the critic's state_list, the reward, success and terminations all read the clean, current simulator state.
+    Delays follow SimToolReal: a queue of the last ``*_delay_max`` samples (newest first), one picked uniformly per env
+    at every step, so a delay of 0 .. max - 1 steps (obs 0-2, pen pose 0-9 at 60 Hz with the defaults); queues are
+    refilled with the current sample in envs that were just reset. Action latency is env.action (use_action_delay,
+    action_delay_max = 2 gives SimToolReal's 0-2 steps)."""
+
+    # The pen's pose as a tracker would report it: delayed (pose and velocity together), then position noise
+    # N(0, xyz_noise_std) per axis and a rotation by an angle uniform in +-rotation_noise_deg about a random axis, fresh
+    # every step. Every pen-derived actor field is recomputed from it: keypoints_rel_ee, keypoints_rel_goal,
+    # keypoints_rel_palm, object_rot, object_vel (delayed, no noise), object_keypoints_rel_joint, pen_pose.
+    use_object_pose_delay_noise: bool = False
+    object_pose_delay_max: int = 10
+    object_pose_xyz_noise_std: float = 0.01              # m
+    object_pose_rotation_noise_deg: float = 5.0
+    # The whole actor observation delayed (after the pen-pose delay and the noise below).
+    use_obs_delay: bool = False
+    obs_delay_max: int = 3
+    # Gaussian noise on the actor's joint_vel and prev_joint_vel, fresh every step: hand joints (rad/s), and the dummy
+    # wrist's joints separately (m/s for x / y / z, rad/s for roll / pitch / yaw; SimToolReal's arm was revolute, so
+    # its 0.1 rad/s has no direct counterpart for a prismatic wrist).
+    joint_vel_noise_std: float = 0.0                     # rad/s, hand joints
+    wrist_vel_noise_std: float = 0.0
 
 
 @configclass
@@ -422,6 +512,23 @@ class TerminationCfg:
 
 
 @configclass
+class SimFixesCfg:
+    """PhysX workarounds, task-independent; all off by default.
+
+    ``reupload_rigid_shapes``: after the sim starts, switch collision off and back on for every collision shape of
+    the dynamic, non-articulation rigid bodies (everything in an env except the Robot and kinematic bodies: today
+    the pen). That re-uploads each shape's GPU record. Found 18 Dec 2026 (PhysX 5.6.1, GPU): in large scenes some rigid bodies' shapes
+    stopped following their body after the first step (GPU transform cache / bounds never refreshed), so the
+    narrowphase kept seeing the reset pose: pens sank through the socket and table with no contact force. The
+    affected envs were a lexicographic tail of env names (multi:template) or a mod-8 / mod-16 stripe (single USD):
+    6,144 envs 51%, 10,880 92%, 24,576 75%. With the toggle: 0 at 6,144 / 10,880 / 24,576, and it survives env
+    resets. Articulation links are not affected (they take another path). Toggling the kinematic table and socket
+    too (all ~252k non-articulation shapes at 6,144 envs in one go) did not heal, so they are skipped.
+    """
+    reupload_rigid_shapes: bool = False
+
+
+@configclass
 class InHandOlympicsEnvCfg(DirectRLEnvCfg):
     decimation: int = 2
     episode_length_s: float = 10.0          # set from goal.seconds_per_goal by the env (after any override)
@@ -450,9 +557,12 @@ class InHandOlympicsEnvCfg(DirectRLEnvCfg):
     pen_flip_air: PenFlipAirCfg = PenFlipAirCfg()
     pen_repose: PenReposeCfg = PenReposeCfg()
     pen_twist: PenTwistCfg = PenTwistCfg()
+    pen_insert: PenInsertCfg = PenInsertCfg()
     perturb: PerturbCfg = PerturbCfg()
+    dr: DomainRandomizationCfg = DomainRandomizationCfg()     # actor sensing DR (SimToolReal), all off by default
     goal: GoalCfg = GoalCfg()
     reward: RewardCfg = RewardCfg()
     termination: TerminationCfg = TerminationCfg()
+    sim_fixes: SimFixesCfg = SimFixesCfg()   # PhysX workarounds, all off by default
     contact_offset: float = 0.002            # as in-hand (PhysicsCfg)
     rest_offset: float = 0.0
