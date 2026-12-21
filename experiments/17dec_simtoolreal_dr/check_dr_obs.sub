@@ -1,0 +1,26 @@
+#!/bin/bash
+#SBATCH --job-name=T1_check_obs
+#SBATCH --partition=portal
+#SBATCH --exclude=portal-compute-01
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=48000
+#SBATCH --time=01:00:00
+#SBATCH --gres=gpu:1
+#SBATCH --output=/share/portal/kk837/gen_mechanics/debug_outputs/17dec_simtoolreal_dr/checks/%x-%j.log
+# Both env classes (experiments/01dec_v16's and coevolution/coevolve's) through check_dr_obs.py, one after the other.
+set -uo pipefail
+cd /share/portal/kk837/gen_mechanics
+export OMNI_KIT_ACCEPT_EULA=YES
+O=debug_outputs/17dec_simtoolreal_dr/checks
+for E in promoted v16; do
+  .venv_isaacsim/bin/python -u experiments/17dec_simtoolreal_dr/check_dr_obs.py --env $E --out $O/first_obs_$E.pt 2>&1 | grep -v "^\[Warning\]" | grep -E "\[check\]|Error|error|Traceback|File " | head -60
+done
+.venv_isaacsim/bin/python - <<'PY'
+import torch
+a, b = (torch.load(f"debug_outputs/17dec_simtoolreal_dr/checks/first_obs_{e}.pt") for e in ("promoted", "v16"))
+for k in a:
+    print(f"[check] 3. first obs {k}: shapes {tuple(a[k].shape)} vs {tuple(b[k].shape)}, max |promoted - v16 class| = "
+          f"{float((a[k] - b[k]).abs().max()):.3g}")
+PY

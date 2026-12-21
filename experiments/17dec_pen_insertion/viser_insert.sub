@@ -1,0 +1,16 @@
+#!/bin/bash
+#SBATCH --job-name=T2_viser
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=32000
+#SBATCH --time=24:00:00
+#SBATCH --partition=portal
+#SBATCH --gres=gpu:1
+#SBATCH --output=/share/portal/kk837/gen_mechanics/debug_outputs/17dec_pen_insertion/logs/%x-%j.log
+# v16 zero-shot on pen_insert in viser (17 Dec 2026): sbatch [--export=ALL,PORT=8099] experiments/17dec_pen_insertion/viser_insert.sub
+set -uo pipefail
+cd /share/portal/kk837/gen_mechanics
+export OMNI_KIT_ACCEPT_EULA=YES
+echo "[viser-insert] node $(hostname) port ${PORT:-8099}"
+exec nice -n 5 .venv_isaacsim/bin/python -u experiments/17dec_pen_insertion/viser_insert.py --port "${PORT:-8099}" --envs "${ENVS:-16}" ${EXTRA:-}
