@@ -45,6 +45,12 @@ def _rot(q) -> np.ndarray:
                      [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
 
 
+# SHELL_ROTATE_BY_RANK=1 (21 Dec 2026, default off): with fewer than 6 envs per design on a GPU (e.g. 4 x 12,288 envs for
+# 4,096 designs: 3 copies each), every rank used to draw copies 0-2 only (the 15-19 mm fingers, never the wider shells).
+# On: rank r starts at copy r * copies-per-rank, so the ranks together cover all six shapes.
+ROTATE_BY_RANK = os.environ.get("SHELL_ROTATE_BY_RANK", "0") == "1"
+
+
 CAP_WIDTHS = tuple(float(v) for v in os.environ.get("SHELL_CAP_WIDTHS", "37,35,33,31,29,27,25,23,21,19,17,15").split(","))
 
 
@@ -124,7 +130,10 @@ class ShellOlympicsEnv(X.XSectionOlympicsEnv):
             e = int(env_path.rsplit("_", 1)[1]); h = int(hoe[e])
             if h not in base:
                 base[h] = layer.GetPrimAtPath(f"{env_path}/Robot").referenceList.explicitItems[0].assetPath
-        count = np.zeros(n_hands, int); env_key = [None] * len(hoe); env_w = np.zeros(len(hoe)); env_shape = np.zeros((len(hoe), 3))
+        count = np.zeros(n_hands, int)
+        if ROTATE_BY_RANK:
+            count += int(os.environ.get("RANK", "0")) * (len(hoe) // n_hands)
+        env_key = [None] * len(hoe); env_w = np.zeros(len(hoe)); env_shape = np.zeros((len(hoe), 3))
         for e, h in enumerate(hoe):
             h = int(h); k = count[h] % len(X.WIDTHS_MM); count[h] += 1
             cap = cap_of[h]; w = min(X.WIDTHS_MM[k], cap)                 # v15's width rule (cap >= v15's)

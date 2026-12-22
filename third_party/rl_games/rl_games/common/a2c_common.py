@@ -498,7 +498,9 @@ class A2CBase(BaseAlgorithm):
 
         with torch.no_grad(), torch.amp.autocast("cuda", enabled=self.rollout_autocast, dtype=self.amp_dtype):
             res_dict = self.model(input_dict)
-            if self.has_central_value:
+            # 22 Dec 2026 diagnostic (opt-in cv_gae_from_actor): keep the separate critic training, but take the rollout
+            # values / GAE from the actor's own value head, as a symmetric run does.
+            if self.has_central_value and not self.config.get('cv_gae_from_actor', False):
                 states = obs['states']
                 input_dict = {
                     'is_train': False,
@@ -510,7 +512,7 @@ class A2CBase(BaseAlgorithm):
 
     def get_values(self, obs, rnn_states):
         with torch.no_grad(), torch.amp.autocast("cuda", enabled=self.rollout_autocast, dtype=self.amp_dtype):
-            if self.has_central_value:
+            if self.has_central_value and not self.config.get('cv_gae_from_actor', False):
                 states = obs['states']
                 self.central_value_net.eval()
                 input_dict = {
